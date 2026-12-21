@@ -10,8 +10,7 @@ Get-Service -Name 'MSSQL*' | ForEach-Object { try { Start-Service $_.Name } catc
 Start-Sleep -Seconds 20
 Add-Type -AssemblyName System.Data
 function Sql($srv, $q, $db = 'master') {
-  $cs = "Server=$srv;Database=$db;User Id=sa;Password=$($args[1]);TrustServerCertificate=True;Connect Timeout=60"
-  $cn = New-Object System.Data.SqlClient.SqlConnection ("Server=$srv;Database=$db;User Id=sa;Password=nankoh2011;TrustServerCertificate=True;Connect Timeout=60")
+  $cn = New-Object System.Data.SqlClient.SqlConnection ("Server=$srv;Database=$db;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=60")
   $cn.Open()
   $cm = $cn.CreateCommand(); $cm.CommandText = $q; $cm.CommandTimeout = 300
   $t = New-Object System.Data.DataTable
@@ -22,11 +21,13 @@ function Sql($srv, $q, $db = 'master') {
 $srv = 'localhost\SQLEXPRESS'
 try { Sql $srv 'SELECT @@VERSION' | Format-List | Out-String } catch { "connect failed: $($_.Exception.Message)" }
 "databases:"; try { Sql $srv 'SELECT name, state_desc FROM sys.databases' | Format-Table -AutoSize | Out-String } catch { "err $_" }
+$dbSrc = Join-Path $env:GITHUB_WORKSPACE 'db'
+"dbSrc=$dbSrc"; Get-ChildItem $dbSrc -ErrorAction SilentlyContinue | Select-Object Name, Length | Format-Table -AutoSize | Out-String
 $dd = (Get-ChildItem 'C:\Program Files\Microsoft SQL Server' -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'MSSQL*' } | Select-Object -First 1)
 $dataDir = Join-Path $dd.FullName 'MSSQL\DATA'
 "dataDir=$dataDir exists=" + (Test-Path $dataDir)
 foreach ($db in 'RanUser', 'RanGame1', 'RanShop', 'RanLog') {
-  $bak = "C:\ran\db\$db.bak"
+  $bak = Join-Path $dbSrc "$db.bak"
   if (-not (Test-Path $bak)) { "missing $bak"; continue }
   try {
     $fl = Sql $srv "RESTORE FILELISTONLY FROM DISK='$bak'"
@@ -55,4 +56,10 @@ try { Sql $srv 'SELECT TOP 30 ChaNum, ChaName, ChaSchool, ChaLevel, ChaMapID, Ch
 try { Sql $srv "SELECT COLUMN_NAME, DATA_TYPE FROM RanGame1.INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME='ChaInfo' ORDER BY ORDINAL_POSITION" | Format-Table -AutoSize | Out-String -Width 200 } catch { "err $_" }
 "### user columns"
 try { Sql $srv "SELECT COLUMN_NAME, DATA_TYPE FROM RanUser.INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME='UserInfo' ORDER BY ORDINAL_POSITION" | Format-Table -AutoSize | Out-String -Width 200 } catch { "err $_" }
+"### enable mixed mode + sa"
+try {
+  Sql $srv "EXEC xp_instance_regwrite N'HKEY_LOCAL_MACHINE', N'Software\Microsoft\MSSQLServer\MSSQLServer', N'LoginMode', REG_DWORD, 2" | Out-Null
+  Sql $srv "ALTER LOGIN sa ENABLE; ALTER LOGIN sa WITH PASSWORD = 'nankoh2011';" | Out-Null
+  "sa enabled"
+} catch { "sa setup err $($_.Exception.Message)" }
 "done"
