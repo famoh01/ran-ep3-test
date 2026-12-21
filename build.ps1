@@ -24,13 +24,12 @@ $mfcHit = Get-ChildItem (Join-Path $vsPath 'VC\Tools\MSVC') -Directory -ErrorAct
 
 "=== 1) source tree"
 if (-not (Test-Path (Join-Path $SrcRoot 'ep7.sln'))) {
-  New-Item -ItemType Directory -Force -Path 'C:\src\dl' | Out-Null
-  python fetch_client.py $env:SRC_ZIP_ID 'C:\src\dl\src.zip'
-  if ($LASTEXITCODE -ne 0) { "SOURCE DOWNLOAD FAILED"; exit 1 }
+  $zip = 'srcpkg\ep7_source.zip'
+  "source zip = $zip (" + (Get-Item $zip).Length + ' bytes)'
   $sz = 'C:\Program Files\7-Zip\7z.exe'; if (-not (Test-Path $sz)) { $sz = '7z' }
   New-Item -ItemType Directory -Force -Path $SrcRoot | Out-Null
-  & $sz x -y "-o$SrcRoot" 'C:\src\dl\src.zip' | Select-Object -Last 3
-  Remove-Item -Force 'C:\src\dl\src.zip' -ErrorAction SilentlyContinue
+  & $sz x -y "-o$SrcRoot" $zip | Select-Object -Last 3
+  if (-not (Test-Path (Join-Path $SrcRoot 'ep7.sln'))) { "SOURCE EXTRACT FAILED"; exit 1 }
 } else { "source already extracted (cache)" }
 "ep7.sln   = " + (Test-Path (Join-Path $SrcRoot 'ep7.sln'))
 "projects  = " + (Get-ChildItem $SrcRoot -Filter *.vcproj -Recurse -ErrorAction SilentlyContinue).Count
