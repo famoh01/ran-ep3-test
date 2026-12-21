@@ -1,0 +1,79 @@
+name: probe5
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: editors with data
+        shell: pwsh
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          $c = 'C:\ran\client'
+          New-Item -ItemType Directory -Force -Path C:\ran\ed | Out-Null
+          Copy-Item tools\*.exe C:\ran\ed\ -Force
+          Copy-Item "$c\*.dll" C:\ran\ed\ -Force -ErrorAction SilentlyContinue
+          # data next to the editors so they can find it
+          New-Item -ItemType Directory -Force -Path C:\ran\ed\data | Out-Null
+          cmd /c mklink /J C:\ran\ed\data_link "$c\data" | Out-Null
+          Get-ChildItem C:\ran\ed | Select-Object Name | Format-Table -AutoSize
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Snap($p) {
+            $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $b = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+            $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0,0,0,0,$b.Size)
+            $b.Save($p, [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $b.Dispose()
+          }
+          function Act($procName) {
+            $p = Get-Process -Name $procName -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+            if ($p) { [void](New-Object -ComObject WScript.Shell).AppActivate($p.Id); return $true }
+            return $false
+          }
+
+          "########## REditor: open a town map ##########"
+          $r = Start-Process -FilePath 'C:\ran\ed\REditor.exe' -WorkingDirectory 'C:\ran\ed' -PassThru
+          Start-Sleep -Seconds 8
+          Snap 'C:\ran\ed\1_open.png'
+          [void](Act 'REditor'); Start-Sleep -Milliseconds 700
+          [System.Windows.Forms.SendKeys]::SendWait('^o')
+          Start-Sleep -Seconds 3
+          Snap 'C:\ran\ed\2_dialog.png'
+          [System.Windows.Forms.SendKeys]::SendWait('C:\ran\client\data\map\w_sibuya_new.Lev')
+          Start-Sleep -Milliseconds 800
+          [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+          Start-Sleep -Seconds 20
+          Snap 'C:\ran\ed\3_townmap.png'
+          Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String
+          Get-Process -Name REditor -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch {} }
+
+          "########## ItemEdit: item list (shop items) ##########"
+          $i = Start-Process -FilePath 'C:\ran\ed\ItemEdit.exe' -WorkingDirectory 'C:\ran\ed' -PassThru
+          Start-Sleep -Seconds 10
+          Snap 'C:\ran\ed\4_itemedit.png'
+          [void](Act 'ItemEdit'); Start-Sleep -Milliseconds 500
+          [System.Windows.Forms.SendKeys]::SendWait('{TAB}{TAB}{DOWN}{DOWN}{ENTER}')
+          Start-Sleep -Seconds 6
+          Snap 'C:\ran\ed\5_itemedit2.png'
+          Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String
+          Get-Process -Name ItemEdit -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch {} }
+
+          "########## RanViewer ##########"
+          $v = Start-Process -FilePath 'C:\ran\ed\RanViewer.exe' -WorkingDirectory 'C:\ran\ed' -PassThru
+          Start-Sleep -Seconds 12
+          Snap 'C:\ran\ed\6_ranviewer.png'
+          Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String
+          Get-Process -Name RanViewer -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch {} }
+          "done"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe5
+          path: C:\ran\ed\*.png
