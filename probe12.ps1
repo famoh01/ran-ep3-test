@@ -55,7 +55,7 @@ function RunVariant($tag, $seconds) {
   return $p
 }
 "### A baseline"
-$p = RunVariant 'A_baseline' 10
+$p = @(RunVariant 'A_baseline' 10)[-1]
 $p.Refresh()
 if (-not $p.HasExited) {
   "  dumping hung process for offline stack analysis"
@@ -76,13 +76,13 @@ if (-not $p.HasExited) {
 }
 "### B no HackWilldie.dll"
 Rename-Item "$c\HackWilldie.dll" 'HackWilldie.dll.bak' -Force -ErrorAction SilentlyContinue
-$p2 = RunVariant 'B_noHackWilldie' 10
+$p2 = @(RunVariant 'B_noHackWilldie' 10)[-1]
 if ($p2 -and -not $p2.HasExited) { try { $p2.Kill() } catch {} }
 Rename-Item "$c\HackWilldie.dll.bak" 'HackWilldie.dll' -Force -ErrorAction SilentlyContinue
 "### C no HackWilldie + no HackShield folder"
 Rename-Item "$c\HackWilldie.dll" 'HackWilldie.dll.bak' -Force -ErrorAction SilentlyContinue
 Rename-Item "$c\HackShield" 'HackShield.bak' -Force -ErrorAction SilentlyContinue
-$p3 = RunVariant 'C_noHackShield_noHW' 10
+$p3 = @(RunVariant 'C_noHackShield_noHW' 10)[-1]
 if ($p3 -and -not $p3.HasExited) { try { $p3.Kill() } catch {} }
 Rename-Item "$c\HackWilldie.dll.bak" 'HackWilldie.dll' -Force -ErrorAction SilentlyContinue
 Rename-Item "$c\HackShield.bak" 'HackShield' -Force -ErrorAction SilentlyContinue
