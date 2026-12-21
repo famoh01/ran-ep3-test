@@ -1,0 +1,81 @@
+name: probe7
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: launcher + bugtrap details
+        shell: pwsh
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          $c = 'C:\ran\client'
+          New-Item -ItemType Directory -Force -Path C:\ran\out | Out-Null
+          New-Item -ItemType Directory -Force -Path "$c\patch" | Out-Null
+          Copy-Item patcher\patch\* "$c\patch\" -Force
+          Copy-Item patcher\patch\patch.exe "$c\" -Force
+          Get-ChildItem "$c\patch" | Select-Object Name, Length | Format-Table -AutoSize
+
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing, UIAutomationClient, UIAutomationTypes
+          function Snap($p) {
+            $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $b = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+            $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0,0,0,0,$b.Size)
+            $b.Save($p, [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $b.Dispose()
+          }
+          function DumpUI($tag) {
+            "--- UI tree: $tag ---"
+            $root = [System.Windows.Automation.AutomationElement]::RootElement
+            $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Window)
+            $wins = $root.FindAll([System.Windows.Automation.TreeScope]::Children, $cond)
+            foreach ($w in $wins) {
+              "WINDOW: " + $w.Current.Name
+              $all = $w.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+              foreach ($e in $all) {
+                $n = $e.Current.Name; if ($n) { "   [" + $e.Current.ControlType.ProgrammaticName + "] " + $n }
+              }
+            }
+          }
+
+          "########## A) run the launcher (patch.exe) ##########"
+          $p = Start-Process -FilePath "$c\patch.exe" -WorkingDirectory $c -PassThru
+          for ($i=1; $i -le 12; $i++) { Start-Sleep -Seconds 2; Snap ("C:\ran\out\L{0:d2}.png" -f $i) }
+          Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, Id, MainWindowTitle | Format-Table -AutoSize | Out-String
+          DumpUI 'after launcher'
+          try { Get-Process -Name patch,MiniA -ErrorAction SilentlyContinue | ForEach-Object { $_.Kill() } } catch {}
+
+          "########## B) run MiniA and read BugTrap details ##########"
+          $q = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList '/app_run' -PassThru
+          Start-Sleep -Seconds 12
+          Snap 'C:\ran\out\B_bugtrap.png'
+          DumpUI 'bugtrap'
+          # try to press "More..." via UIA
+          $root = [System.Windows.Automation.AutomationElement]::RootElement
+          $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+          foreach ($e in $all) {
+            if ($e.Current.Name -match 'More') {
+              "clicking: " + $e.Current.Name
+              $pat = $e.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+              try { $pat.Invoke() } catch { "invoke failed: $_" }
+            }
+          }
+          Start-Sleep -Seconds 4
+          Snap 'C:\ran\out\B_bugtrap_more.png'
+          DumpUI 'bugtrap more'
+          Get-Process -Name MiniA -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch {} }
+          "########## C) any bugtrap log files ##########"
+          Get-ChildItem $c -Recurse -Include *.log,*.dmp,*.txt -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-10) } | Select-Object FullName, Length | Format-Table -AutoSize | Out-String
+          "done"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe7
+          path: C:\ran\out\**

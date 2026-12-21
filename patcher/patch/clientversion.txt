@@ -1,0 +1,9 @@
+[version]
+ver=2.3.0
+[patchlist]
+2.0.2=patch.exe
+2.2.7=patchmap.exe
+2.2.8=patchmap1.exe
+2.2.9=patchpet.exe
+2.3.0=Patchupdate.exe
+
