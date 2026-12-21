@@ -86,8 +86,6 @@
     <ClCompile Include="ExLibs\Bubble.cpp" />
     <ClCompile Include="ExLibs\CheckListBoxLog.cpp" />
     <ClCompile Include="ExLibs\CJFlatComboBox.cpp" />
-    <ClCompile Include="ExLibs\CompactFdi.Cpp" />
-    <ClCompile Include=".\ExLibs\CoolDialogBar.cpp" />
     <ClCompile Include=".\ExLibs\DIB.cpp" />
     <ClCompile Include="ExLibs\DxControlFunc.cpp" />
     <ClCompile Include=".\ExLibs\EtcFunction.cpp" />
@@ -97,13 +95,10 @@
     <ClCompile Include="ExLibs\MacButtons.cpp" />
     <ClCompile Include="ExLibs\MacProgressCtrl.cpp" />
     <ClCompile Include=".\ExLibs\memdc.cpp" />
-    <ClCompile Include="ExLibs\MultiSlider.cpp" />
-    <ClCompile Include=".\ExLibs\ReportCtrl.cpp" />
     <ClCompile Include="ExLibs\Separator.cpp" />
     <ClCompile Include="ExLibs\SoundSourceMan.cpp" />
     <ClCompile Include="ExLibs\StColor.cpp" />
     <ClCompile Include=".\ExLibs\ToolBarEx.cpp" />
-    <ClCompile Include="ExLibs\webbrowser2.cpp" />
     <ClCompile Include="ExLibs\WusDV_Util.cpp" />
     <ClCompile Include=".\DaumParam\DaumGameParameter.cpp" />
     <ClCompile Include=".\rol_clipboard.cpp" />
@@ -127,7 +122,6 @@
     <ClInclude Include="ExLibs\Bubble.h" />
     <ClInclude Include="ExLibs\CheckListBoxLog.h" />
     <ClInclude Include="ExLibs\CJFlatComboBox.h" />
-    <ClInclude Include="ExLibs\CompactFdi.h" />
     <ClInclude Include=".\ExLibs\CoolDialogBar.h" />
     <ClInclude Include=".\ExLibs\DIB.h" />
     <ClInclude Include="ExLibs\DxControlFunc.h" />

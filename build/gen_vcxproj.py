@@ -115,7 +115,14 @@ def esc(s):
              .replace('"', '&quot;'))
 
 
-def convert(vcproj, out_path, guid, name_override=None):
+def load_excludes():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exclude.json')
+    if os.path.exists(path):
+        return json.load(open(path))
+    return {}
+
+
+def convert(vcproj, out_path, guid, name_override=None, excludes=()):
     root = load(vcproj)
     projname = name_override or root.get('Name')
     projdir = os.path.dirname(os.path.abspath(vcproj))
@@ -254,8 +261,13 @@ def convert(vcproj, out_path, guid, name_override=None):
     w('  </ItemDefinitionGroup>')
 
     groups = {'ClCompile': [], 'ClInclude': [], 'ResourceCompile': [], 'Image': [], 'Text': [], 'None': []}
+    exlow = [x.lower() for x in excludes]
+    skipped = 0
     for rel, per in files:
         if rel in excluded:
+            continue
+        if exlow and any(x in rel.lower().replace('/', '\\') for x in exlow):
+            skipped += 1
             continue
         ext = os.path.splitext(rel)[1].lower()
         tag = 'None'
@@ -288,7 +300,7 @@ def convert(vcproj, out_path, guid, name_override=None):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     open(out_path, 'w', encoding='utf-8', newline='\r\n').write('\n'.join(L) + '\n')
     return {'name': projname, 'dir': os.path.relpath(projdir, os.path.dirname(os.path.abspath(vcproj_out_root))).replace('\\', '/') if False else '', 'type': ptype,
-            'ncompile': len(groups['ClCompile']), 'nfiles': sum(len(v) for v in groups.values()),
+            'ncompile': len(groups['ClCompile']), 'nfiles': sum(len(v) for v in groups.values()), 'skipped': skipped,
             'projdir': projdir}
 
 
@@ -318,16 +330,18 @@ def main():
     vcproj_out_root = args.out
     only = [x for x in args.only.split(',') if x]
 
+    excludes = load_excludes()
     copymap = {}
     for name, rel, guid, deps in CHAIN:
         if only and name not in only:
             continue
         vc = os.path.join(args.src, rel)
-        info = convert(vc, os.path.join(args.out, name + '.vcxproj'), guid, name_override=name)
+        info = convert(vc, os.path.join(args.out, name + '.vcxproj'), guid, name_override=name,
+                       excludes=excludes.get(name, []))
         subdir = os.path.relpath(info['projdir'], args.src).replace(os.sep, '/')
         copymap[name + '.vcxproj'] = subdir
-        print('%-16s type=%s files=%4d compile=%4d -> %s\\%s.vcxproj' %
-              (name, info['type'], info['nfiles'], info['ncompile'], subdir, name))
+        print('%-16s type=%s files=%4d compile=%4d skipped=%d -> %s\\%s.vcxproj' %
+              (name, info['type'], info['nfiles'], info['ncompile'], info['skipped'], subdir, name))
 
     sln = ['Microsoft Visual Studio Solution File, Format Version 12.00',
            '# Visual Studio Version 17',
