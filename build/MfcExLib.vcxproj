@@ -98,7 +98,6 @@
     <ClCompile Include="ExLibs\Separator.cpp" />
     <ClCompile Include="ExLibs\SoundSourceMan.cpp" />
     <ClCompile Include="ExLibs\StColor.cpp" />
-    <ClCompile Include=".\ExLibs\ToolBarEx.cpp" />
     <ClCompile Include="ExLibs\WusDV_Util.cpp" />
     <ClCompile Include=".\DaumParam\DaumGameParameter.cpp" />
     <ClCompile Include=".\rol_clipboard.cpp" />

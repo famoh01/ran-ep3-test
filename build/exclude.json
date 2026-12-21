@@ -1,9 +1,10 @@
 {
-  "MfcExLib": [
-    "ExLibs\\CoolDialogBar.cpp",
-    "ExLibs\\MultiSlider.cpp",
-    "ExLibs\\ReportCtrl.cpp",
-    "ExLibs\\CompactFdi",
-    "ExLibs\\webbrowser2.cpp"
-  ]
+ "MfcExLib": [
+  "ExLibs\\CoolDialogBar.cpp",
+  "ExLibs\\MultiSlider.cpp",
+  "ExLibs\\ReportCtrl.cpp",
+  "ExLibs\\CompactFdi",
+  "ExLibs\\webbrowser2.cpp",
+  "ExLibs\\ToolBarEx.cpp"
+ ]
 }
