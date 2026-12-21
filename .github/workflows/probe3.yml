@@ -1,0 +1,69 @@
+name: probe3
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: dump the crashing client
+        shell: pwsh
+        timeout-minutes: 30
+        run: |
+          $c = 'C:\ran\client'
+          New-Item -ItemType Directory -Force -Path C:\ran\out | Out-Null
+          Invoke-WebRequest -Uri 'https://download.sysinternals.com/files/Procdump.zip' -OutFile C:\pd.zip -UseBasicParsing
+          Expand-Archive C:\pd.zip -DestinationPath C:\pd -Force
+
+          function Snap($path) {
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $bmp = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0,0,0,0,$bmp.Size)
+            $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $bmp.Dispose()
+          }
+
+          "===== run 1: normal, dump on demand ====="
+          $p = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList '/app_run' -PassThru
+          Start-Sleep -Seconds 12
+          $p.Refresh()
+          if ($p.HasExited) { "exited early $($p.ExitCode)" } else {
+            "alive pid=$($p.Id) -> dumping"
+            Snap 'C:\ran\out\crash_dialog.png'
+            & C:\pd\procdump.exe -accepteula -ma $p.Id C:\ran\out\crash.dmp 2>&1 | Out-String
+            Get-Process -Id $p.Id -ErrorAction SilentlyContinue | Select-Object Id, @{n='threads';e={$_.Threads.Count}}, @{n='modules';e={$_.Modules.Count}} | Format-List | Out-String
+            try { $p.Kill() } catch {}
+          }
+          Get-ChildItem C:\ran\out | Select-Object Name, Length | Format-Table -AutoSize
+
+          "===== run 2: HackShield disabled ====="
+          Rename-Item "$c\HackShield" "$c\HackShield_off" -ErrorAction SilentlyContinue
+          if (Test-Path "$c\HackShield_off") { "renamed ok" } else { "rename failed" }
+          $q = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList '/app_run' -PassThru
+          Start-Sleep -Seconds 15
+          $q.Refresh()
+          if ($q.HasExited) { "HS-off: EXITED $($q.ExitCode)" } else { "HS-off: alive -> dumping"; & C:\pd\procdump.exe -accepteula -ma $q.Id C:\ran\out\crash_hsoff.dmp 2>&1 | Out-String }
+          Snap 'C:\ran\out\hsoff.png'
+          try { $q.Kill() } catch {}
+          Rename-Item "$c\HackShield_off" "$c\HackShield" -ErrorAction SilentlyContinue
+
+          "===== hshield log tail ====="
+          if (Test-Path "$c\HackShield\hshield.log") {
+            Copy-Item "$c\HackShield\hshield.log" C:\ran\out\hshield.log -Force
+            Get-Content C:\ran\out\hshield.log -Tail 25 | Out-String
+          }
+          "===== audio devices ====="
+          Get-CimInstance Win32_SoundDevice | Select-Object Name, Status | Format-Table -AutoSize | Out-String
+          "===== gpu ====="
+          Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion | Format-Table -AutoSize | Out-String
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe3
+          path: C:\ran\out\**
