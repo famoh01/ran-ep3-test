@@ -129,6 +129,19 @@ def main(root):
               '#endif',
               'HashCommon QWORD typedef guarded')
 
+    # SAnimation.cpp uses for_each(bind2nd(mem_fun(...), x)); both bind2nd and mem_fun are
+    # gone from the modern standard library. Replace the two lines with plain loops.
+    ani = os.path.join(root, 'enginelib', 'Meshs', 'SAnimation.cpp')
+    if os.path.exists(ani):
+        patch(ani,
+              '\t\tstd::for_each(m_listAniUPBODY.begin(),m_listAniUPBODY.end(),std::bind2nd(std::mem_fun(&SAnimation::SetMix),fCurMixTime));',
+              '\t\tfor ( SANILIST_ITER _itA = m_listAniUPBODY.begin(); _itA != m_listAniUPBODY.end(); ++_itA ) (*_itA)->SetMix(fCurMixTime); // [ep3build] bind2nd/mem_fun removed',
+              'SAnimation UPBODY SetMix loop')
+        patch(ani,
+              '\t\tstd::for_each(m_listAnimation.begin(),m_listAnimation.end(),std::bind2nd(std::mem_fun(&SAnimation::SetMix),fCurMixTime));',
+              '\t\tfor ( SANILIST_ITER _itB = m_listAnimation.begin(); _itB != m_listAnimation.end(); ++_itB ) (*_itB)->SetMix(fCurMixTime); // [ep3build] bind2nd/mem_fun removed',
+              'SAnimation SetMix loop')
+
     # DebugSet.cpp formats cCurTime.GetDay without the call parentheses (C3867).
     dbg = os.path.join(root, 'enginelib', 'DxCommon', 'DebugSet.cpp')
     if os.path.exists(dbg):
