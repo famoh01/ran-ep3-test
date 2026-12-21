@@ -1,0 +1,63 @@
+name: probe
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: client from cache
+        id: cc
+        uses: actions/cache@v4
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: probe launch
+        shell: pwsh
+        timeout-minutes: 25
+        run: |
+          $c = 'C:\ran\client'
+          $before = (Get-ChildItem $c -Recurse -File -ErrorAction SilentlyContinue | Measure-Object).Count
+          "files before: $before"
+          $t0 = Get-Date
+          foreach ($arg in @('/app_run','')) {
+            "===== launching with args: '$arg' ====="
+            if ($arg -eq '') { $p = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -PassThru }
+            else { $p = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList $arg -PassThru }
+            "pid=$($p.Id)"
+            for ($i=0; $i -lt 8; $i++) {
+              Start-Sleep -Seconds 3
+              $p.Refresh()
+              if ($p.HasExited) { "  EXITED after $((3*($i+1)))s code=$($p.ExitCode) (0x{0:X8})" -f $p.ExitCode; break }
+            }
+            if (-not $p.HasExited) {
+              "  still running after 24s -> screenshot"
+              Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+              $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+              $bmp = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+              $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0,0,0,0,$bmp.Size)
+              New-Item -ItemType Directory -Force -Path C:\ran\probe | Out-Null
+              $bmp.Save("C:\ran\probe\run_$([bool]$arg).png", [System.Drawing.Imaging.ImageFormat]::Png)
+              $g.Dispose(); $bmp.Dispose()
+              try { $p.Kill() } catch {}
+            }
+            Start-Sleep -Seconds 2
+          }
+          "===== files created/changed in client dir ====="
+          Get-ChildItem $c -Recurse -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.LastWriteTime -gt $t0 } | Select-Object FullName, Length, LastWriteTime |
+            Format-Table -AutoSize | Out-String -Width 220
+          "===== event log: application errors ====="
+          Get-WinEvent -LogName Application -MaxEvents 60 -ErrorAction SilentlyContinue |
+            Where-Object { $_.ProviderName -match 'Application Error|Application Hang|\.NET Runtime|Windows Error Reporting' } |
+            Select-Object TimeCreated, ProviderName, Id, @{n='Msg';e={($_.Message -replace "`r`n",' | ')}} |
+            Format-List | Out-String -Width 250
+          "===== WER reports ====="
+          Get-ChildItem "$env:ProgramData\Microsoft\Windows\WER\ReportArchive","$env:LOCALAPPDATA\Microsoft\Windows\WER" -Recurse -File -ErrorAction SilentlyContinue |
+            Select-Object -First 10 FullName, Length, LastWriteTime | Format-Table -AutoSize
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe
+          path: C:\ran\probe\**
