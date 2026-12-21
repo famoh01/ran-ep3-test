@@ -28,7 +28,9 @@ EXTRA_DEFINES = ['_CRT_SECURE_NO_WARNINGS', '_CRT_NONSTDC_NO_DEPRECATE',
                  '_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING',
                  'BOOST_ALLOW_DEPRECATED_HEADERS', 'BOOST_BIND_GLOBAL_PLACEHOLDERS',
                  'WIN32_LEAN_AND_MEAN', '_SCL_SECURE_NO_WARNINGS',
-                 'TBB_USE_EXCEPTIONS=0']
+                 'TBB_USE_EXCEPTIONS=0',
+                 # keep std::bind2nd / std::mem_fun / CTime::* adaptors alive (C++14/17 removals)
+                 '_HAS_AUTO_PTR_ETC=1']
 DISABLE_WARN = ['4996', '4267', '4244', '4305', '4311', '4312', '4800', '4100',
                 '4700', '4701', '4702', '4703', '4706', '4211', '4355', '4018',
                 '4623', '4625', '4626', '4571', '4838', '4456', '4457', '4458',

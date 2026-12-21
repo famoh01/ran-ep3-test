@@ -87,6 +87,11 @@ typedef D3DMATERIAL9             D3DMATERIAL8;
 typedef D3DLIGHT9                D3DLIGHT8;
 typedef D3DVIEWPORT9             D3DVIEWPORT8;
 typedef D3DADAPTER_IDENTIFIER9   D3DADAPTER_IDENTIFIER8;
+typedef D3DCAPS9                 D3DCAPS8;
+#endif
+// D3D8-only render state, removed from d3d9types.h; the engine still toggles it
+#ifndef D3DRS_SOFTWAREVERTEXPROCESSING
+#define D3DRS_SOFTWAREVERTEXPROCESSING ((D3DRENDERSTATETYPE)256)
 #endif
 '@
 Set-Content -Path (Join-Path $SrcRoot '_ep3compat.h') -Value $compat -Encoding ASCII

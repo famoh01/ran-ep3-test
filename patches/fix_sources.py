@@ -33,6 +33,36 @@ def patch(path, old, new, note, count=1):
     print('  [ok]   %s (%s)' % (note, os.path.basename(path)))
 
 
+
+def dedupe_statics(path):
+    """DxStaticMeshSaveLoad.cpp declares s_fStartTime/s_fEndTime twice in the same
+    function body (once unconditionally, once again inside #ifndef NDEBUG).
+    Modern MSVC rejects the redefinition -> drop the copies inside the #ifndef block."""
+    with open(path, 'rb') as f:
+        raw = f.read()
+    txt = raw.decode('cp949', 'replace')
+    lines = txt.split('\r\n')
+    out, i, dropped = [], 0, 0
+    while i < len(lines):
+        out.append(lines[i])
+        if lines[i].strip() == '#ifndef  NDEBUG':
+            j = i + 1
+            while j < len(lines) and lines[j].strip() == '':
+                out.append(lines[j]); j += 1
+            k = j
+            while k < len(lines) and lines[k].lstrip().startswith('static float s_f'):
+                dropped += 1; k += 1
+            i = k
+            continue
+        i += 1
+    if dropped:
+        with open(path, 'wb') as f:
+            f.write('\r\n'.join(out).encode('cp949', 'replace'))
+        print('  [ok]   dropped %d duplicate static declarations (%s)' % (dropped, os.path.basename(path)))
+    else:
+        print('  [skip] no duplicate statics (%s)' % os.path.basename(path))
+
+
 def main(root):
     basic = os.path.join(root, 'Basic', 'Basic.cpp')
     wnd = os.path.join(root, 'Basic', 'BasicWnd.cpp')
@@ -71,6 +101,37 @@ def main(root):
               'typedef struct __declspec(intrin_type) __declspec(align(16)) __m128 {\r\n   float m128_f32[4];\r\n} __m128;',
               '/* [ep3build] __m128 is a compiler builtin now; the manual typedef clashes */',
               '__m128 typedef removed')
+
+    # BugTrap's InPlaceNew.h re-implements placement new/delete, which <new> already
+    # declares on every modern toolchain (C2084 / C3615).
+    ipn = os.path.join(root, 'BugTrap', 'InPlaceNew.h')
+    if os.path.exists(ipn):
+        patch(ipn, '#ifndef _NEW_',
+              '#if 0 // [ep3build] <new> already provides placement new/delete',
+              'InPlaceNew.h placement new disabled')
+
+    # tmschema.h disappeared from the Windows SDK; vssym32.h is its successor.
+    txp = os.path.join(root, 'BugTrap', 'ThemeXP.h')
+    if os.path.exists(txp):
+        patch(txp, '#include <tmschema.h>', '#include <vssym32.h>',
+              'tmschema.h -> vssym32.h')
+
+    # HashCommon.h typedefs QWORD as signed __int64 while windef.h already defines it
+    # as unsigned __int64 (C2371). Reuse the platform type.
+    hashc = os.path.join(root, 'enginelib', 'Hash', 'HashCommon.h')
+    if os.path.exists(hashc):
+        patch(hashc,
+              'typedef __int64 QWORD, *LPQWORD;',
+              '#ifdef _WINDEF_\r\n'
+              'typedef QWORD *LPQWORD; // [ep3build] QWORD already comes from windef.h\r\n'
+              '#else\r\n'
+              'typedef unsigned __int64 QWORD, *LPQWORD;\r\n'
+              '#endif',
+              'HashCommon QWORD typedef guarded')
+
+    dsm = os.path.join(root, 'enginelib', 'DxEffect', 'DxStaticMeshSaveLoad.cpp')
+    if os.path.exists(dsm):
+        dedupe_statics(dsm)
 
     if FAILED:
         print('\nPATCH FAILURES:')

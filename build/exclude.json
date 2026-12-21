@@ -6,5 +6,15 @@
   "ExLibs\\CompactFdi",
   "ExLibs\\webbrowser2.cpp",
   "ExLibs\\ToolBarEx.cpp"
+ ],
+ "EngineLib": [
+  "Meshs\\DxSkinMesh.cpp",
+  "Meshs\\DxSkinMeshLoad.cpp",
+  "Meshs\\DxSkinMeshDraw.cpp",
+  "Meshs\\SMeshContainer.cpp",
+  "Meshs\\ReplaceContainer.cpp"
+ ],
+ "NetClientLib": [
+  "s_CHttpPatch.cpp"
  ]
 }
