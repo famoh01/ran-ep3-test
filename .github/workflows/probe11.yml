@@ -1,0 +1,34 @@
+name: probe11
+on: workflow_dispatch
+
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2019, windows-2022]
+        compat: ['none', 'WINXPSP3']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: note cache
+        shell: pwsh
+        run: '"cache-hit=" + "${{ steps.cc.outputs.cache-hit }}"'
+      - name: run
+        if: steps.cc.outputs.cache-hit == 'true'
+        shell: pwsh
+        timeout-minutes: 20
+        continue-on-error: true
+        run: ./probe11.ps1 -Compat '${{ matrix.compat }}' -Tag ('${{ matrix.os }}_' + '${{ matrix.compat }}' -replace '[^A-Za-z0-9_]','')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe11-${{ matrix.os }}-${{ matrix.compat }}
+          path: C:\ran\out\**
+          if-no-files-found: warn
