@@ -222,11 +222,18 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
       % ';'.join(DISABLE_WARN))
     w('      <TreatWarningAsError>false</TreatWarningAsError>')
     w('      <PrecompiledHeader>NotUsing</PrecompiledHeader>')
+    force = []
     if stdafx:
-        w('      <ForcedIncludeFiles>%s;%%(ForcedIncludeFiles)</ForcedIncludeFiles>' % stdafx)
+        force.append(stdafx)
+    force.append('$(SolutionDir)_ep3compat.h')
+    w('      <ForcedIncludeFiles>%s;%%(ForcedIncludeFiles)</ForcedIncludeFiles>' % ';'.join(force))
     extra = a(cc, 'AdditionalOptions')
+    # /Zc:forScope- : the 2003-era code relies on for-loop variables leaking into the
+    # enclosing scope (VS2003 default); _ep3compat.h carries the small ABI shims.
+    opts = '/Zc:forScope- /Zc:ternary-'
     if extra:
-        w('      <AdditionalOptions>%s %%(AdditionalOptions)</AdditionalOptions>' % esc(extra))
+        opts = extra + ' ' + opts
+    w('      <AdditionalOptions>%s %%(AdditionalOptions)</AdditionalOptions>' % esc(opts))
     w('      <SDLCheck>false</SDLCheck>')
     w('      <ConformanceMode>false</ConformanceMode>')
     w('      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>')
@@ -263,6 +270,7 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
     groups = {'ClCompile': [], 'ClInclude': [], 'ResourceCompile': [], 'Image': [], 'Text': [], 'None': []}
     exlow = [x.lower() for x in excludes]
     skipped = 0
+    missing = []
     for rel, per in files:
         if rel in excluded:
             continue
@@ -270,6 +278,9 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
             skipped += 1
             continue
         ext = os.path.splitext(rel)[1].lower()
+        if ext in ('.cpp', '.c', '.cxx', '.rc') and not os.path.exists(os.path.join(projdir, rel.replace('\\', '/'))):
+            missing.append(rel)
+            continue
         tag = 'None'
         if ext in ('.cpp', '.c', '.cxx'):
             tag = 'ClCompile'
@@ -300,7 +311,7 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     open(out_path, 'w', encoding='utf-8', newline='\r\n').write('\n'.join(L) + '\n')
     return {'name': projname, 'dir': os.path.relpath(projdir, os.path.dirname(os.path.abspath(vcproj_out_root))).replace('\\', '/') if False else '', 'type': ptype,
-            'ncompile': len(groups['ClCompile']), 'nfiles': sum(len(v) for v in groups.values()), 'skipped': skipped,
+            'ncompile': len(groups['ClCompile']), 'nfiles': sum(len(v) for v in groups.values()), 'skipped': skipped, 'missing': missing,
             'projdir': projdir}
 
 
@@ -340,8 +351,8 @@ def main():
                        excludes=excludes.get(name, []))
         subdir = os.path.relpath(info['projdir'], args.src).replace(os.sep, '/')
         copymap[name + '.vcxproj'] = subdir
-        print('%-16s type=%s files=%4d compile=%4d skipped=%d -> %s\\%s.vcxproj' %
-              (name, info['type'], info['nfiles'], info['ncompile'], info['skipped'], subdir, name))
+        print('%-16s type=%s compile=%4d skipped=%d missing=%s -> %s\\%s.vcxproj' %
+              (name, info['type'], info['ncompile'], info['skipped'], (','.join(info['missing']) or '-'), subdir, name))
 
     sln = ['Microsoft Visual Studio Solution File, Format Version 12.00',
            '# Visual Studio Version 17',

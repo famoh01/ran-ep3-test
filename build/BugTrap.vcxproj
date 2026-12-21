@@ -45,7 +45,8 @@
       <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;4250;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <ForcedIncludeFiles>StdAfx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles>StdAfx.h;$(SolutionDir)_ep3compat.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalOptions>/Zc:forScope- /Zc:ternary- %(AdditionalOptions)</AdditionalOptions>
       <SDLCheck>false</SDLCheck>
       <ConformanceMode>false</ConformanceMode>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -103,7 +104,6 @@
     <ClCompile Include="BugTrapUtils.cpp" />
     <ClCompile Include="ResManager.cpp" />
     <ClCompile Include="Globals.cpp" />
-    <ClCompile Include="stdafx.cpp" />
     <ClCompile Include=".\AssemblyInfo.cpp" />
     <ClCompile Include="Encoding.cpp" />
     <ClCompile Include="TextFormat.cpp" />

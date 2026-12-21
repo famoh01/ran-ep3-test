@@ -49,7 +49,7 @@ Copy-Item (Join-Path $SrcRoot '=DX_Include\d3dx9*.inl') $dxsdk -Force -ErrorActi
 $clash = @('DXGI.h','DXGIType.h','dxgiformat.h','dxgitype.h','D3D10.h','D3D10effect.h','D3D10shader.h',
            'D3DX10.h','D3DX10core.h','D3DX10math.h','D3DX10math.inl','D3DX10mesh.h','D3DX10tex.h',
            'd3d10.h','d3d10misc.h','d3d10sdklayers.h','d3dx10async.h','d3d9.h','d3d9caps.h','d3d9types.h',
-           'd3d8.h','d3d8caps.h','d3d8types.h','d3dcaps.h')
+           'd3dcaps.h')   # keep d3d8*.h: the engine still uses IDirect3DDevice8 types
 $removed = 0
 foreach ($d in @('enginelib\DxCommon9','enginelib\DxCommon','enginelib\dxframe','=DX_Include')) {
   $full = Join-Path $SrcRoot $d
@@ -60,6 +60,14 @@ foreach ($d in @('enginelib\DxCommon9','enginelib\DxCommon','enginelib\dxframe',
   }
 }
 "clashing DX headers removed = $removed"
+
+# tiny shim for API renames between the 2007 SDK headers and today's
+$compat = @'
+#pragma once
+// DXMATERIAL member was renamed between D3DX versions (code uses the old name)
+#define d3dMaterial MatD3D
+'@
+Set-Content -Path (Join-Path $SrcRoot '_ep3compat.h') -Value $compat -Encoding ASCII
 
 "=== 3) install the VS2022 projects into the source tree"
 $map = Get-Content build\copymap.json -Raw | ConvertFrom-Json

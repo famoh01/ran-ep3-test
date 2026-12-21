@@ -46,7 +46,8 @@
       <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;4250;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <ForcedIncludeFiles>StdAfx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles>StdAfx.h;$(SolutionDir)_ep3compat.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalOptions>/Zc:forScope- /Zc:ternary- %(AdditionalOptions)</AdditionalOptions>
       <SDLCheck>false</SDLCheck>
       <ConformanceMode>false</ConformanceMode>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -329,7 +330,6 @@
     <ClCompile Include=".\DxEffect\TextureSetDXT.cpp" />
     <ClCompile Include="DxEffect\Single\DxEffectBlurSys.cpp" />
     <ClCompile Include="DxEffect\Single\DxEffectCamera.cpp" />
-    <ClCompile Include="DxEffect\single\DxEffectDecal.cpp" />
     <ClCompile Include="DxEffect\Single\DxEffectGround.cpp" />
     <ClCompile Include="DxEffect\Single\DxEffectLighting.cpp" />
     <ClCompile Include="DxEffect\Single\DxEffectMesh.cpp" />
@@ -341,7 +341,6 @@
     <ClCompile Include=".\DxEffect\Single\DxEffectParticleSysPROP.cpp" />
     <ClCompile Include="DxEffect\Single\DxEffectParticleSysVer.cpp" />
     <ClCompile Include=".\DxEffect\Single\DxEffectPointLight.cpp" />
-    <ClCompile Include="DxEffect\single\DxEffectSequence.cpp" />
     <ClCompile Include=".\DxEffect\Single\DxEffectSkinMesh.cpp" />
     <ClCompile Include=".\DxEffect\Single\DxEffectWave.cpp" />
     <ClCompile Include="DxEffect\Single\DxEffGroupPlayer.cpp" />
@@ -400,7 +399,6 @@
     <ClCompile Include=".\Common\Unzipper.cpp" />
     <ClCompile Include="Common\BinTree.cpp" />
     <ClCompile Include=".\Common\BitSet.cpp" />
-    <ClCompile Include="Common\CSpreadSheet.cpp" />
     <ClCompile Include="Common\OutPutStream.cpp" />
     <ClCompile Include=".\dxframe\d3dapp.cpp" />
     <ClCompile Include="dxframe\dsutil.cpp" />
