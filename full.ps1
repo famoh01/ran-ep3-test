@@ -62,15 +62,23 @@ try { "chars:"; Q 'SELECT TOP 5 ChaNum, ChaName, ChaSchool, ChaLevel, ChaMapID, 
 "### 4 servers"
 $sz = 'C:\Program Files\7-Zip\7z.exe'; if (-not (Test-Path $sz)) { $sz = '7z' }
 & $sz x -y -oC:\srv srvpack.zip | Out-Null
+$i = 0
 foreach ($n in @('[1]SvrSession.exe', '[2]SvrField.exe', '[3]SvrAgent.exe', '[4]SvrLogin.exe')) {
-  $p = Start-Process -FilePath (Join-Path 'C:\srv' $n) -WorkingDirectory 'C:\srv' -PassThru
+  $i++
+  $p = Start-Process -FilePath (Join-Path 'C:\srv' $n) -WorkingDirectory 'C:\srv' -PassThru -RedirectStandardOutput "C:\ran\out\srv$i.out.txt" -RedirectStandardError "C:\ran\out\srv$i.err.txt"
   Start-Sleep -Seconds 5
-  $p.Refresh(); "  $n exited=$($p.HasExited)"
+  $p.Refresh(); "  $n pid=$($p.Id) exited=$($p.HasExited)"
 }
-for ($k = 0; $k -lt 12; $k++) {
+for ($k = 0; $k -lt 10; $k++) {
   $l = Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -in @(2001, 2002, 2003, 2008, 3000, 3003, 3004, 8123) }
   if ($l) { "  listening: " + (($l | ForEach-Object { $_.LocalPort }) -join ','); break }
   Start-Sleep -Seconds 5
+}
+foreach ($f in 1..4) {
+  $fp = "C:\ran\out\srv$f.out.txt"
+  if (Test-Path $fp) { "---- srv$f stdout ----"; Get-Content $fp -Raw }
+  $fe = "C:\ran\out\srv$f.err.txt"
+  if (Test-Path $fe) { "---- srv$f stderr ----"; Get-Content $fe -Raw }
 }
 "### 5 client"
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -89,6 +97,12 @@ public class W {
   public static List<IntPtr> ByPid(int pid) { var r = new List<IntPtr>(); EnumWindows((h, l) => { int p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) r.Add(h); return true; }, IntPtr.Zero); return r; }
   public static string Cls(IntPtr h) { var s = new StringBuilder(256); GetClassName(h, s, 256); return s.ToString(); }
   public static string Txt(IntPtr h) { var s = new StringBuilder(512); GetWindowText(h, s, 512); return s.ToString(); }
+  [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+  public static int ClickOk(IntPtr h) {
+    int n = 0;
+    EnumChildWindows(h, (ch, l) => { if (Cls(ch) == "Button") { SendMessage(ch, 0x00F5, IntPtr.Zero, IntPtr.Zero); n++; } return true; }, IntPtr.Zero);
+    return n;
+  }
   public static string Dump(IntPtr h) { var sb = new StringBuilder(); sb.Append("[" + Cls(h) + "] " + Txt(h)); EnumChildWindows(h, (ch, l) => { sb.Append(" | " + Cls(ch) + "=" + Txt(ch)); return true; }, IntPtr.Zero); return sb.ToString(); }
 }
 '@
@@ -107,7 +121,7 @@ function Pump($pid_, $tag, $n, $dismiss) {
       $d = [W]::Dump($h)
       if ($d -match 'Runtime|Error|Hack|crash|BugTrap|connect|Connect') {
         Write-Host "  $tag t=$($i*2) $d"
-        if ($dismiss -and [W]::Cls($h) -eq '#32770') { [W]::PostMessage($h, 0x0111, [IntPtr]1, [IntPtr]::Zero) | Out-Null; Write-Host "  $tag dismissed dialog" }
+        if ($dismiss -and [W]::Cls($h) -eq '#32770') { [W]::ClickOk($h) | Out-Null; Write-Host "  $tag clicked ok" }
       }
     }
     if ($i % 3 -eq 0) { Snap ("$out\$tag{0:d2}.png" -f $i) }
@@ -120,5 +134,5 @@ function Pump($pid_, $tag, $n, $dismiss) {
 }
 $p = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList '/app_run' -PassThru
 Write-Host "client pid=$($p.Id)"
-Pump $p.Id 'S' 15 $true
+Pump $p.Id 'S' 20 $true
 "### done"
