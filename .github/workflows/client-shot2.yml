@@ -1,0 +1,94 @@
+name: client-shot2
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: capture seconds
+        default: "60"
+
+env:
+  EP3_RAR_ID: "11gBq8WHQNZ3dSLpX4RvLujVPQuVqeVGY"
+  SRV_ZIP_ID: "1-BnFB-x2LdNUHUXondtB58lavwamfGqu"
+
+jobs:
+  shoot:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 1) client from cache
+        id: cc
+        uses: actions/cache@v4
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+
+      - name: 1b) client fallback download
+        if: steps.cc.outputs.cache-hit != 'true'
+        shell: pwsh
+        timeout-minutes: 60
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\ran\dl, C:\ran\client | Out-Null
+          python fetch_client.py $env:EP3_RAR_ID C:\ran\dl\EP3.rar
+          $sz = 'C:\Program Files\7-Zip\7z.exe'; if (-not (Test-Path $sz)) { $sz = '7z' }
+          & $sz x -y -oC:\ran\dl C:\ran\dl\EP3.rar "Ran\Ran Online.zip"
+          & $sz x -y -oC:\ran\client "C:\ran\dl\Ran\Ran Online.zip"
+          Remove-Item -Force C:\ran\dl\EP3.rar -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force C:\ran\dl\Ran -ErrorAction SilentlyContinue
+
+      - name: 2) get server package
+        shell: pwsh
+        run: |
+          python fetch_client.py $env:SRV_ZIP_ID C:\srv.zip
+          $sz = 'C:\Program Files\7-Zip\7z.exe'; if (-not (Test-Path $sz)) { $sz = '7z' }
+          & $sz x -y -oC:\srv C:\srv.zip
+          Get-ChildItem C:\srv | Select-Object Name | Format-Table -AutoSize
+
+      - name: 3) start the 4 servers
+        shell: pwsh
+        run: |
+          $srv = 'C:\srv'
+          foreach ($n in @('[1]SvrSession.exe','[2]SvrField.exe','[3]SvrAgent.exe','[4]SvrLogin.exe')) {
+            $p = Start-Process -FilePath (Join-Path $srv $n) -WorkingDirectory $srv -PassThru
+            "started $n pid=$($p.Id)"
+            Start-Sleep -Seconds 6
+            $p.Refresh()
+            if ($p.HasExited) { "  $n EXITED code=$($p.ExitCode)" } else { "  $n RUNNING" }
+          }
+          "--- listening ports ---"
+          Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -in 2001,2002,2003,2008,3000,3003,3004,8123 } | Select-Object LocalAddress, LocalPort, OwningProcess | Format-Table -AutoSize
+
+      - name: 4) launch client, capture, netstat
+        shell: pwsh
+        timeout-minutes: 20
+        run: |
+          $c = 'C:\ran\client'
+          $p = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList '/app_run' -PassThru
+          "started MiniA pid=$($p.Id)"
+          Start-Sleep -Seconds 10
+          "--- netstat for client pid ---"
+          (Get-NetTCPConnection -OwningProcess $p.Id -ErrorAction SilentlyContinue) | Select-Object LocalAddress, LocalPort, RemoteAddress, RemotePort, State | Format-Table -AutoSize | Out-String -Width 200
+          "--- whois-ish: DNS cache entries ---"
+          (Get-DnsClientCache -ErrorAction SilentlyContinue | Select-Object -First 10 Entry, Data) | Format-Table -AutoSize | Out-String -Width 200
+          Start-Job -ScriptBlock {
+            param($pid_)
+            for ($i=0; $i -lt 20; $i++) {
+              Get-NetTCPConnection -OwningProcess $pid_ -ErrorAction SilentlyContinue |
+                Select-Object @{n='t';e={Get-Date -Format 'HH:mm:ss'}}, LocalPort, RemoteAddress, RemotePort, State |
+                Out-File -Append C:\ran\netstat.txt
+              Start-Sleep -Seconds 2
+            }
+          } -ArgumentList $p.Id | Out-Null
+          powershell -NoProfile -ExecutionPolicy Bypass -File shot.ps1 -ClientDir $c -OutDir C:\ran\shots2 -Every 2 -TotalSeconds ${{ github.event.inputs.seconds }}
+          if (Test-Path C:\ran\netstat.txt) { "=== netstat.txt ==="; Get-Content C:\ran\netstat.txt | Select-Object -Unique | Out-String }
+          Copy-Item C:\ran\netstat.txt C:\ran\shots2\ -ErrorAction SilentlyContinue
+          Get-ChildItem $c -Filter '*.log' -ErrorAction SilentlyContinue | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize
+
+      - name: 5) upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-shots2
+          if-no-files-found: warn
+          path: C:\ran\shots2\**
