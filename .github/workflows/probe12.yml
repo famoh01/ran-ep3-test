@@ -1,0 +1,34 @@
+name: probe12
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: debuggers
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\cdb.exe')) {
+            Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/?linkid=2293312' -OutFile C:\ran\sdk.exe -UseBasicParsing
+            Start-Process C:\ran\sdk.exe -ArgumentList '/features','OptionId.WindowsDesktopDebuggers','/quiet','/norestart','/ceip','off' -Wait
+          }
+          Test-Path 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\cdb.exe'
+      - name: variants
+        shell: pwsh
+        timeout-minutes: 40
+        continue-on-error: true
+        run: ./probe12.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe12
+          path: |
+            C:\ran\out\*.png
+            C:\ran\out\stacks.txt
