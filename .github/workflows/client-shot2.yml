@@ -37,13 +37,13 @@ jobs:
           Remove-Item -Force C:\ran\dl\EP3.rar -ErrorAction SilentlyContinue
           Remove-Item -Recurse -Force C:\ran\dl\Ran -ErrorAction SilentlyContinue
 
-      - name: 2) get server package
+      - name: 2) get server package (from repo)
         shell: pwsh
         run: |
-          python fetch_client.py $env:SRV_ZIP_ID C:\srv.zip
           $sz = 'C:\Program Files\7-Zip\7z.exe'; if (-not (Test-Path $sz)) { $sz = '7z' }
-          & $sz x -y -oC:\srv C:\srv.zip
+          & $sz x -y -oC:\srv srvpack.zip
           Get-ChildItem C:\srv | Select-Object Name | Format-Table -AutoSize
+          Get-ChildItem C:\srv\Data | Select-Object Name | Format-Table -AutoSize
 
       - name: 3) start the 4 servers
         shell: pwsh
