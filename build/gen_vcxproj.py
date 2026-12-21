@@ -300,6 +300,14 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
             continue
         w('  <ItemGroup>')
         for rel, per, ext in items:
+            nopch = False
+            if per is not None and (per.get('UsePrecompiledHeader') or '') == '0':
+                nopch = True
+            if tag == 'ClCompile' and nopch:
+                w('    <ClCompile Include="%s"><PrecompiledHeader>NotUsing</PrecompiledHeader>'
+                  '<ForcedIncludeFiles>$(SolutionDir)_ep3compat.h;%%(ForcedIncludeFiles)</ForcedIncludeFiles>'
+                  '</ClCompile>' % rel)
+                continue
             if tag == 'ClCompile' and ext == '.c':
                 w('    <ClCompile Include="%s"><CompileAs>CompileAsC</CompileAs></ClCompile>' % rel)
             else:

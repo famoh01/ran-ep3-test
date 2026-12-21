@@ -64,6 +64,14 @@ def main(root):
           'BOOL CBasicWnd::HS_UnInit()\r\n{\r\n' + NODEF,
           'HS_UnInit -> return TRUE')
 
+    # the SSE code re-declares the compiler builtin __m128; modern MSVC already has it
+    cpu = os.path.join(root, 'enginelib', 'Meshs', 'DxSkinMesh9_CPU.h')
+    if os.path.exists(cpu):
+        patch(cpu,
+              'typedef struct __declspec(intrin_type) __declspec(align(16)) __m128 {\r\n   float m128_f32[4];\r\n} __m128;',
+              '/* [ep3build] __m128 is a compiler builtin now; the manual typedef clashes */',
+              '__m128 typedef removed')
+
     if FAILED:
         print('\nPATCH FAILURES:')
         for f in FAILED:

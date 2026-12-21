@@ -1,0 +1,29 @@
+name: probe18
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - uses: actions/cache@v4
+        id: sc
+        with:
+          path: C:\src\ep7
+          key: ep7src-v2
+      - name: hackshield service surface
+        shell: pwsh
+        timeout-minutes: 45
+        continue-on-error: true
+        run: ./probe18.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe18
+          path: C:\ran\out\**

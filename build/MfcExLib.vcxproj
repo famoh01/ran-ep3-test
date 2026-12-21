@@ -71,7 +71,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include=".\BlockProg.cpp" />
-    <ClCompile Include=".\ExceptionHandler.cpp" />
+    <ClCompile Include=".\ExceptionHandler.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><ForcedIncludeFiles>$(SolutionDir)_ep3compat.h;%(ForcedIncludeFiles)</ForcedIncludeFiles></ClCompile>
     <ClCompile Include=".\GetWinVer.cpp" />
     <ClCompile Include=".\HPro.cpp" />
     <ClCompile Include=".\MinBugTrap.cpp" />

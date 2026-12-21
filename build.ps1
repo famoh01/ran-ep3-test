@@ -82,6 +82,11 @@ typedef IDirect3DSurface9*       LPDIRECT3DSURFACE8, *PDIRECT3DSURFACE8;
 typedef IDirect3DVolume9*        LPDIRECT3DVOLUME8;
 typedef IDirect3DSwapChain9*     LPDIRECT3DSWAPCHAIN8;
 typedef IDirect3DCubeTexture9*   LPDIRECT3DCUBETEXTURE8;
+typedef D3DCAPS9                 D3DCAPS8;
+typedef D3DMATERIAL9             D3DMATERIAL8;
+typedef D3DLIGHT9                D3DLIGHT8;
+typedef D3DVIEWPORT9             D3DVIEWPORT8;
+typedef D3DADAPTER_IDENTIFIER9   D3DADAPTER_IDENTIFIER8;
 #endif
 '@
 Set-Content -Path (Join-Path $SrcRoot '_ep3compat.h') -Value $compat -Encoding ASCII
