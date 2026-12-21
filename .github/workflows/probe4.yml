@@ -1,0 +1,82 @@
+name: probe4
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: probe
+        shell: pwsh
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          $c = 'C:\ran\client'
+          New-Item -ItemType Directory -Force -Path C:\ran\out | Out-Null
+          Invoke-WebRequest -Uri 'https://download.sysinternals.com/files/Procdump.zip' -OutFile C:\pd.zip -UseBasicParsing
+          Expand-Archive C:\pd.zip -DestinationPath C:\pd -Force
+
+          function Snap($path) {
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $bmp = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0,0,0,0,$bmp.Size)
+            $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $bmp.Dispose()
+          }
+          function KillAll($names) {
+            foreach ($n in $names) { Get-Process -Name $n -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch {} } }
+          }
+
+          "########## A) first-chance exception capture ##########"
+          $job = Start-Job -ScriptBlock {
+            & C:\pd\procdump.exe -accepteula -e 1 -ma -n 3 -x C:\ran\out\ C:\ran\client\MiniA.exe /app_run 2>&1
+          }
+          Start-Sleep -Seconds 25
+          Snap 'C:\ran\out\A_screen.png'
+          KillAll @('MiniA')
+          Stop-Job $job -ErrorAction SilentlyContinue
+          Receive-Job $job 2>&1 | Out-String
+          Remove-Job $job -Force -ErrorAction SilentlyContinue
+          Get-ChildItem C:\ran\out | Select-Object Name, Length | Format-Table -AutoSize | Out-String
+
+          "########## B) HackShield off ##########"
+          $hs = Join-Path $c 'HackShield'
+          if (Test-Path $hs) {
+            try { Rename-Item -LiteralPath $hs -NewName 'HackShield_off' -ErrorAction Stop; "renamed HackShield -> HackShield_off" }
+            catch { "rename failed: $($_.Exception.Message)" }
+          }
+          $q = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList '/app_run' -PassThru
+          Start-Sleep -Seconds 18
+          $q.Refresh()
+          if ($q.HasExited) { "HS-off: EXITED $($q.ExitCode)" } else { "HS-off: ALIVE (no crash!)" }
+          Snap 'C:\ran\out\B_hsoff.png'
+          KillAll @('MiniA')
+          $hso = Join-Path $c 'HackShield_off'
+          if (Test-Path $hso) { try { Rename-Item -LiteralPath $hso -NewName 'HackShield' } catch {} }
+
+          "########## C) tools (map editor / item editor) ##########"
+          New-Item -ItemType Directory -Force -Path C:\tools | Out-Null
+          Copy-Item tools\*.exe C:\tools\ -Force
+          Copy-Item C:\ran\client\*.dll C:\tools\ -Force -ErrorAction SilentlyContinue
+          foreach ($t in @('REditor.exe','ItemEdit.exe','RanViewer.exe')) {
+            "--- launching $t ---"
+            $p = Start-Process -FilePath "C:\tools\$t" -WorkingDirectory C:\tools -PassThru -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 12
+            if ($p) { $p.Refresh(); if ($p.HasExited) { "  $t exited $($p.ExitCode)" } else { "  $t running" } }
+            Snap ("C:\ran\out\C_{0}.png" -f $t.Replace('.exe',''))
+            Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String
+            KillAll @($t.Replace('.exe',''))
+            Start-Sleep -Seconds 2
+          }
+          "done"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe4
+          path: C:\ran\out\**
