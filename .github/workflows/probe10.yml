@@ -1,0 +1,24 @@
+name: probe10
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: cdb abort analysis
+        shell: pwsh
+        timeout-minutes: 40
+        continue-on-error: true
+        run: ./probe10.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe10
+          path: C:\ran\out\**
