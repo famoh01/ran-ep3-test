@@ -19,7 +19,7 @@
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <UseOfMfc>Dynamic</UseOfMfc>
-    <CharacterSet>Unicode</CharacterSet>
+    <CharacterSet>MultiByte</CharacterSet>
     <WholeProgramOptimization>false</WholeProgramOptimization>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
@@ -33,7 +33,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
       <AdditionalIncludeDirectories>$(SolutionDir)_dxsdk9;$(SolutionDir)=Include;$(SolutionDir)=ZLIB;$(SolutionDir)=boost;$(SolutionDir)=TbbLib\include;$(SolutionDir)=Vorbislib;.\;.\DxSound;..\EngineLib\Common;..\EngineLib\Meshs;..\EngineLib\Workspace;..\EngineLib\Dxframe;..\EngineLib\DxCommon;..\EngineLib\DxCommon9;..\EngineLib\DxOctree;..\EngineLib\DxEffect;..\EngineLib\DxEffect\Single;..\EngineLib\GUInterface;..\EngineLib\G-Logic;..\EngineLib\NaviMesh;..\EngineLib\DxEffect\Char;..\EngineLib\DxEffect\EffAni;..\EngineLib\DxEffect\EffProj;..\EngineLib\DxEffect\EffKeep;..\RanClientLib\Interface;..\Vorbislib;..\=Include;..\=zlib;..\RanClientLib\G-Logic;..\netclientLib;..\MfcExLib;..\MfcExLib\ExLibs;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32,NDEBUG,_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32,NDEBUG,_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <Optimization>MaxSpeed</Optimization>
       <IntrinsicFunctions>true</IntrinsicFunctions>
@@ -64,7 +64,7 @@
       <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
     </Lib>
     <ResourceCompile>
-      <PreprocessorDefinitions>WIN32,NDEBUG,_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32,NDEBUG,_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(SolutionDir)_dxsdk9;$(SolutionDir)=Include;$(SolutionDir)=ZLIB;$(SolutionDir)=boost;$(SolutionDir)=TbbLib\include;$(SolutionDir)=Vorbislib;.\;.\DxSound;..\EngineLib\Common;..\EngineLib\Meshs;..\EngineLib\Workspace;..\EngineLib\Dxframe;..\EngineLib\DxCommon;..\EngineLib\DxCommon9;..\EngineLib\DxOctree;..\EngineLib\DxEffect;..\EngineLib\DxEffect\Single;..\EngineLib\GUInterface;..\EngineLib\G-Logic;..\EngineLib\NaviMesh;..\EngineLib\DxEffect\Char;..\EngineLib\DxEffect\EffAni;..\EngineLib\DxEffect\EffProj;..\EngineLib\DxEffect\EffKeep;..\RanClientLib\Interface;..\Vorbislib;..\=Include;..\=zlib;..\RanClientLib\G-Logic;..\netclientLib;..\MfcExLib;..\MfcExLib\ExLibs;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
   </ItemDefinitionGroup>

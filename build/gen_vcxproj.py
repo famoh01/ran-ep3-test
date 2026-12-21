@@ -15,7 +15,7 @@ CFG_SRC = 'Release|Win32'
 CFG_OUT = 'Release|Win32'
 
 MFC = {'0': 'false', '1': 'Static', '2': 'Dynamic'}
-CHARSET = {'0': 'NotSet', '1': 'MultiByte', '2': 'Unicode'}
+CHARSET = {'0': 'NotSet', '1': 'Unicode', '2': 'MultiByte'}  # VCBuild: 2 = MultiByte
 RT = {'0': 'MultiThreaded', '1': 'MultiThreadedDebug',
       '2': 'MultiThreadedDLL', '3': 'MultiThreadedDebugDLL'}
 OPT = {'0': 'Disabled', '1': 'MinSpace', '2': 'MaxSpeed', '3': 'Full'}
@@ -23,7 +23,9 @@ SUBSYS = {'0': 'NotSet', '1': 'Windows', '2': 'Console', '3': 'Native'}
 
 EXTRA_DEFINES = ['_CRT_SECURE_NO_WARNINGS', '_CRT_NONSTDC_NO_DEPRECATE',
                  '_WINSOCK_DEPRECATED_NO_WARNINGS', '_CRT_SECURE_NO_DEPRECATE',
-                 'NOMINMAX', '_HAS_ITERATOR_DEBUGGING=0', 'BOOST_ALL_NO_LIB',
+                 '_HAS_ITERATOR_DEBUGGING=0', 'BOOST_ALL_NO_LIB',
+                 '_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS',
+                 '_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING',
                  'BOOST_ALLOW_DEPRECATED_HEADERS', 'BOOST_BIND_GLOBAL_PLACEHOLDERS',
                  'WIN32_LEAN_AND_MEAN', '_SCL_SECURE_NO_WARNINGS',
                  'TBB_USE_EXCEPTIONS=0']
