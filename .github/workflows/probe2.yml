@@ -1,0 +1,61 @@
+name: probe2
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: procdump probe
+        shell: pwsh
+        timeout-minutes: 30
+        run: |
+          $c = 'C:\ran\client'
+          New-Item -ItemType Directory -Force -Path C:\ran\out | Out-Null
+          Invoke-WebRequest -Uri 'https://download.sysinternals.com/files/Procdump.zip' -OutFile C:\pd.zip -UseBasicParsing
+          Expand-Archive C:\pd.zip -DestinationPath C:\pd -Force
+          Get-ChildItem C:\pd | Select-Object Name | Format-Table -AutoSize
+
+          "===== A) procdump -e (unhandled exception) ====="
+          Push-Location $c
+          & C:\pd\procdump.exe -accepteula -e -ma -x C:\ran\out MiniA.exe /app_run 2>&1 | Tee-Object -FilePath C:\ran\out\procdump.txt
+          Pop-Location
+          Get-ChildItem C:\ran\out | Select-Object Name, Length | Format-Table -AutoSize
+
+          "===== B) hshield.log tail ====="
+          if (Test-Path "$c\HackShield\hshield.log") {
+            Get-Content "$c\HackShield\hshield.log" -Tail 40 | Out-File C:\ran\out\hshield_tail.txt
+            Get-Content C:\ran\out\hshield_tail.txt | Out-String
+            Copy-Item "$c\HackShield\hshield.log" C:\ran\out\hshield_full.log
+          } else { "no hshield.log" }
+
+          "===== C) retry with HackShield disabled ====="
+          Rename-Item "$c\HackShield" "HackShield_off" -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList '/app_run' -PassThru
+          Start-Sleep -Seconds 20
+          $p.Refresh()
+          if ($p.HasExited) { "  HS-off: EXITED code=$($p.ExitCode)" } else { "  HS-off: still running" }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+          $bmp = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0,0,0,0,$bmp.Size)
+          $bmp.Save('C:\ran\out\hsoff.png', [System.Drawing.Imaging.ImageFormat]::Png)
+          $g.Dispose(); $bmp.Dispose()
+          try { $p.Kill() } catch {}
+          Rename-Item "$c\HackShield_off" "HackShield" -ErrorAction SilentlyContinue
+
+          "===== D) audio devices ====="
+          Get-CimInstance Win32_SoundDevice | Select-Object Name, Status | Format-Table -AutoSize
+          "===== E) d3d9 version ====="
+          (Get-Item C:\Windows\System32\d3d9.dll).VersionInfo.FileVersion
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe2
+          path: C:\ran\out\**
