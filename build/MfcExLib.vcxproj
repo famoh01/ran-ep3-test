@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{49AB9727-9DEB-4B3E-889D-67A8810EB14C}</ProjectGuid>
+    <RootNamespace>MfcExLib</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>MfcExLib</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <TargetName>MfcExLib</TargetName>
+    <OutDir>C:\src\ep7\_bin\$(Configuration)\</OutDir>
+    <IntDir>C:\src\ep7\_obj\MfcExLib\$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <GenerateManifest>true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\src\ep7\enginelib;C:\src\ep7\enginelib\Common;C:\src\ep7\enginelib\dxframe;C:\src\ep7\enginelib\DxCommon9;C:\src\ep7\enginelib\DxCommon;C:\src\ep7\enginelib\g-logic;C:\src\ep7\RanClientLib\G-Logic;C:\src\ep7\netclientLib;C:\src\ep7\enginelib\DxOctree;C:\src\ep7\enginelib\Meshs;C:\src\ep7\enginelib\DxSound;C:\src\ep7=Include;C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MinimalRebuild>false</MinimalRebuild>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <WarningLevel>Level1</WarningLevel>
+      <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles>C:\src\ep7\MfcExLib\StdAfx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>false</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\src\ep7\_bin\Release;C:\src\ep7\=Library;C:\src\ep7\=DX_Lib\x86;C:\src\ep7\=ZLIB;C:\src\ep7\=TbbLib\lib;C:\src\ep7\=boost\lib;C:\src\ep7\=Include;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <Lib>
+      <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
+    </Lib>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\src\ep7\enginelib;C:\src\ep7\enginelib\Common;C:\src\ep7\enginelib\dxframe;C:\src\ep7\enginelib\DxCommon9;C:\src\ep7\enginelib\DxCommon;C:\src\ep7\enginelib\g-logic;C:\src\ep7\RanClientLib\G-Logic;C:\src\ep7\netclientLib;C:\src\ep7\enginelib\DxOctree;C:\src\ep7\enginelib\Meshs;C:\src\ep7\enginelib\DxSound;C:\src\ep7=Include;C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="C:\src\ep7\BlockProg.cpp" />
+    <ClCompile Include="C:\src\ep7\ExceptionHandler.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="C:\src\ep7\GetWinVer.cpp" />
+    <ClCompile Include="C:\src\ep7\HPro.cpp" />
+    <ClCompile Include="C:\src\ep7\MinBugTrap.cpp" />
+    <ClCompile Include="C:\src\ep7\MiniVersion.cpp" />
+    <ClCompile Include="C:\src\ep7\RanFilter.cpp" />
+    <ClCompile Include="C:\src\ep7\RANPARAM.cpp" />
+    <ClCompile Include="C:\src\ep7\RegFunction.cpp" />
+    <ClCompile Include="C:\src\ep7\SimpleProcessAPI.cpp" />
+    <ClCompile Include="C:\src\ep7\Slangfilter.cpp" />
+    <ClCompile Include="C:\src\ep7\StdAfx.cpp"><PrecompiledHeader>Use</PrecompiledHeader><PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile></ClCompile>
+    <ClCompile Include="C:\src\ep7\StopWatch.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\BmpButton.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\Bubble.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\CheckListBoxLog.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\CJFlatComboBox.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\CompactFdi.Cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\CoolDialogBar.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\DIB.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\DxControlFunc.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\EtcFunction.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\flatedit.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\GetDxVer.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\HyperlinkStatic.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\MacButtons.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\MacProgressCtrl.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\memdc.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\MultiSlider.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\ReportCtrl.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\Separator.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\SoundSourceMan.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\StColor.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\ToolBarEx.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\webbrowser2.cpp" />
+    <ClCompile Include="C:\src\ep7\ExLibs\WusDV_Util.cpp" />
+    <ClCompile Include="C:\src\ep7\DaumParam\DaumGameParameter.cpp" />
+    <ClCompile Include="C:\src\ep7\rol_clipboard.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\src\ep7\BlockProg.h" />
+    <ClInclude Include="C:\src\ep7\CrashFileNames.h" />
+    <ClInclude Include="C:\src\ep7\ExceptionHandler.h" />
+    <ClInclude Include="C:\src\ep7\GetWinVer.h" />
+    <ClInclude Include="C:\src\ep7\HPro.h" />
+    <ClInclude Include="C:\src\ep7\MinBugTrap.h" />
+    <ClInclude Include="C:\src\ep7\MiniVersion.h" />
+    <ClInclude Include="C:\src\ep7\RanFilter.h" />
+    <ClInclude Include="C:\src\ep7\RANPARAM.h" />
+    <ClInclude Include="C:\src\ep7\RegFunction.h" />
+    <ClInclude Include="C:\src\ep7\SimpleProcessAPI.h" />
+    <ClInclude Include="C:\src\ep7\Slangfilter.h" />
+    <ClInclude Include="C:\src\ep7\StdAfx.h" />
+    <ClInclude Include="C:\src\ep7\StopWatch.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\BmpButton.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\Bubble.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\CheckListBoxLog.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\CJFlatComboBox.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\CompactFdi.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\CoolDialogBar.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\DIB.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\DxControlFunc.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\EtcFunction.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\Fdi.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\flatedit.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\GetDxVer.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\HyperlinkStatic.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\MacButtons.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\MacProgressCtrl.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\memdc.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\MultiSlider.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\ReportCtrl.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\Separator.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\SoundSourceMan.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\StColor.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\ToolBarEx.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\webbrowser2.h" />
+    <ClInclude Include="C:\src\ep7\ExLibs\WusDV_Util.h" />
+    <ClInclude Include="C:\src\ep7\DaumParam\DaumGameParameter.h" />
+    <ClInclude Include="C:\src\ep7\rol_clipboard.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="C:\src\ep7\Readme.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

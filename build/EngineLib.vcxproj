@@ -1,0 +1,776 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{1B7E9F95-3027-4194-BCA6-DE1D940C12E9}</ProjectGuid>
+    <RootNamespace>EngineLib</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>EngineLib</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <TargetName>EngineLib</TargetName>
+    <OutDir>C:\src\ep7\_bin\$(Configuration)\</OutDir>
+    <IntDir>C:\src\ep7\_obj\EngineLib\$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <GenerateManifest>true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\src\ep7\enginelib;C:\src\ep7\enginelib\Common;C:\src\ep7\enginelib\Meshs;C:\src\ep7\enginelib\Workspace;C:\src\ep7\enginelib\Dxframe;C:\src\ep7\enginelib\DxCommon;C:\src\ep7\enginelib\DxCommon9;C:\src\ep7\enginelib\DxOctree;C:\src\ep7\enginelib\DxEffect;C:\src\ep7\enginelib\DxEffect\Single;C:\src\ep7\enginelib\GUInterface;C:\src\ep7\enginelib\G-Logic;C:\src\ep7\enginelib\NaviMesh;C:\src\ep7\EngineSoundLib\DxSound;C:\src\ep7\enginelib\DxEffect\Char;C:\src\ep7\enginelib\DxEffect\EffAni;C:\src\ep7\enginelib\DxEffect\EffProj;C:\src\ep7\enginelib\DxEffect\EffKeep;C:\src\ep7\RanClientLib\Interface;C:\src\ep7\Vorbislib;C:\src\ep7\=Include;C:\src\ep7\=zlib;C:\src\ep7\RanClientLib\G-Logic;C:\src\ep7\netclientLib;C:\src\ep7\MfcExLib;C:\src\ep7\MfcExLib\ExLibs;C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32,NDEBUG,_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MinimalRebuild>false</MinimalRebuild>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <WarningLevel>Level1</WarningLevel>
+      <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles>C:\src\ep7\enginelib\StdAfx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>false</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\src\ep7\_bin\Release;C:\src\ep7\=Library;C:\src\ep7\=DX_Lib\x86;C:\src\ep7\=ZLIB;C:\src\ep7\=TbbLib\lib;C:\src\ep7\=boost\lib;C:\src\ep7\=Include;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <Lib>
+      <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
+    </Lib>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WIN32,NDEBUG,_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\src\ep7\enginelib;C:\src\ep7\enginelib\Common;C:\src\ep7\enginelib\Meshs;C:\src\ep7\enginelib\Workspace;C:\src\ep7\enginelib\Dxframe;C:\src\ep7\enginelib\DxCommon;C:\src\ep7\enginelib\DxCommon9;C:\src\ep7\enginelib\DxOctree;C:\src\ep7\enginelib\DxEffect;C:\src\ep7\enginelib\DxEffect\Single;C:\src\ep7\enginelib\GUInterface;C:\src\ep7\enginelib\G-Logic;C:\src\ep7\enginelib\NaviMesh;C:\src\ep7\EngineSoundLib\DxSound;C:\src\ep7\enginelib\DxEffect\Char;C:\src\ep7\enginelib\DxEffect\EffAni;C:\src\ep7\enginelib\DxEffect\EffProj;C:\src\ep7\enginelib\DxEffect\EffKeep;C:\src\ep7\RanClientLib\Interface;C:\src\ep7\Vorbislib;C:\src\ep7\=Include;C:\src\ep7\=zlib;C:\src\ep7\RanClientLib\G-Logic;C:\src\ep7\netclientLib;C:\src\ep7\MfcExLib;C:\src\ep7\MfcExLib\ExLibs;C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="C:\src\ep7\Meshs\DxDecal.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxMaterial.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSimpleMeshMan.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxAniBoneScale.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxBoneCollector.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxCharPart.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxMaterialHLSL.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinAniControl.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinAniMan.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinAniManSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinAniManThread.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinChar.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinCharData.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinDataDummy.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinMeshMan.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinObject.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinPieceContainer.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\SAnimation.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinMesh.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinMeshDraw.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinMeshLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\SMeshContainer.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinMesh9.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinMesh9_CPU.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinMesh9_HLSL.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinMesh9_NORMAL.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinMeshCartoon.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinMeshContainer9.cpp" />
+    <ClCompile Include="C:\src\ep7\DxSkinMeshDraw9.cpp" />
+    <ClCompile Include="C:\src\ep7\DxSkinMeshLoad9.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinVB_ATT.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSMeshContainerLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSMeshContainerLOD.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSMeshContainerToon.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSMeshDATA.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\NsSMeshSceneGraph.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxAnimationManager.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxAnimationManagerSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxAnimationManagerSetSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxAnimationSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxFrameMesh.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxFrameMeshCollision.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxFrameMeshDraw.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxFrameMeshExtr.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxFrameMeshMethod.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxFrameMeshSetSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxFrameMeshToOctree.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxFrameSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxMeshesSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxReplaceContainer.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxReplaceContainerSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxReplaceContainerSetSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\Collision.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\CollisionAABBTree.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\d3dfont.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\D3DFontX.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DebugSet.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxBackUpRendTarget.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxCamAniMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxClubMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxCubeMap.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxCursor.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxCustomTypes.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxDynamicVB.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxEditBox.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxEditMat.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxEffToTexMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxEnvironment.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxFogMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxFontMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxGlowMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxGrapUtils.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxInputDevice.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxLightMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxLightManSetSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxMeshTexMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxMethods.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxObjectMRS.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxObjectMRS_MOVE.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxObjectMRS_ROTATE.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxObjectMRS_SCALE.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxPhysical.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxPostProcess.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxQUADTree.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxRenderStates.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxSequenceUV.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxShadowMap.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxSkyBase.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxSkyCloud.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxSkyMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxSkyManDayNight.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxSkyManEtc.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxSkyManEx.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxSurfaceTex.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxViewPort.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxViewPortSetCamera.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxWeatherMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxWeatherManEx.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\DxWeatherManSnow.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\EditMeshs.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\GammaControl.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\MatrixDecompose.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\MemoryTexture.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\NsCollisionMap.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\NsOCTree.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\NsOCTreeSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\NsOptimizeMesh.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\RENDERPARAM.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon\TextureManager.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\CollisionContainer.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\CollisionMap.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\CollisionMapCell.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\CollisionMapTree.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxLandDef.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DXLANDEFF.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxLandGateMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxLandMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxLandManSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DXLANDSKINOBJ.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxOctree.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxOctreeBoxCreate.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxOctreeBoxRegion.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxOctreeCollision.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxOctreeMesh.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxOctreeMeshSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxOctreeSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxSetLandMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxLoadShader.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxStaticMeshSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxTexEffVisualMaterial.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderBump.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderDefault.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderDot3.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderFur.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderRain.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderReflect.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderReflection.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderShadow.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderSpecular.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderStreamSource.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxShaderToon.cpp" />
+    <ClCompile Include="C:\src\ep7\PossasiHLSL.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectCloth.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectDot3.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectFrameSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectFrameSetSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectFur.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectGlow.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectGrass.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectLightMap.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectMultiTex.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectNature.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectNeon.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectRainDrop.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectRainDropEx.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectRainDropFireFly.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectReflect.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectReflectEX.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectRenderState.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectRiver.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectRiverDraw.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectRiverEX.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectRiverRainDrop.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectShadow.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectShadowDraw.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectShadowEX.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectShadowLow.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectShadowLowDraw.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectShadowStatic.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectSpecReflect.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectSpecular.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectSpecular2.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectSpore.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectTiling.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectTilingEX.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectTilingSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectToon.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectWater.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectWater2.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxEffectWaterLight.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffAni\DxEffAni.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffAni\DxEffAniFaceOff.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffAni\DxEffAniGhosting.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffAni\DxEffAniPlayer.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffAni\DxEffAniSingle.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffAni\DxEffAniTrace.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxCharAroundEff.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffChar.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharAlpha.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharAmbient.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharArrow.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharAttribute.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharBlur.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharBoneListEff.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharBonePosEff.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharCloneBlur.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharData.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharDot3.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharDust.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharEmit.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharGhosting.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharHLSL.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharLevel.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharLine2BoneEff.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharMark.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharMultiTex.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharNeon.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharNoAlpha.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharNormal.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharParticle.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharReflection2.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharShock.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharSingle.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharSpecular.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharSpecular2.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharTexDiff.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharToon.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Char\DxEffCharUserColor.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxFrameAni.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxFrameAniMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxMapBlend.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxMapBlendSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxMapEditMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxMapEditManEx.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxMapEditManGrid.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxMapEditManHeight.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxMapEditManSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxMapEditManThread.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxMapEditManTile.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxPiece.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxPieceContainer.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxPieceEff.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxPieceEffMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxPieceManager.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxPieceMorph.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxPieceStaticAni.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxPieceTexEff.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinCharPiece.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinPieceData.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinPieceRootData.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinVehicle.cpp" />
+    <ClCompile Include="C:\src\ep7\Meshs\DxSkinVehicleData.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxStaticMesh.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxStaticMeshThread.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxStaticPisMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxStaticPisManEX.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxStaticPisManThread.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxTexEff.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxTexEffDiffuse.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxTexEffFlowUV.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxTexEffMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxTexEffRotate.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxTexEffSpecular.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxTextureEff.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxTextureEffDraw.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\DxTextureEffMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\TextureSetDXT.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectBlurSys.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectCamera.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\single\DxEffectDecal.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectGround.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectLighting.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectMesh.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectMeshPROP.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectMoveRotate.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectMoveTarget.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectParticleSys.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectParticleSysDraw.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectParticleSysPROP.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectParticleSysVer.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectPointLight.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\single\DxEffectSequence.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectSkinMesh.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffectWave.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffGroupPlayer.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffMemPool.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffMouseChar.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffMouseCrow.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffSingle.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffSingleMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffSinglePropGMan.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxEffTargetCrow.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\Single\DxTaregetEffect.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffKeep\DxEffKeep.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffKeep\DxEffKeepCTColor.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffKeep\DxEffKeepCTEdge.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffKeep\DxEffKeepCTShade.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffKeep\DxEffKeepPlayer.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffProj\DxEffProj.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffProj\DxEffProjGetItem.cpp" />
+    <ClCompile Include="C:\src\ep7\DxEffect\EffProj\DxEffProjSpeed.cpp" />
+    <ClCompile Include="C:\src\ep7\NaviMesh\actor.cpp" />
+    <ClCompile Include="C:\src\ep7\NaviMesh\navagationtree.cpp" />
+    <ClCompile Include="C:\src\ep7\NaviMesh\navigationcell.cpp" />
+    <ClCompile Include="C:\src\ep7\NaviMesh\navigationmesh.cpp" />
+    <ClCompile Include="C:\src\ep7\NaviMesh\Navigations.cpp" />
+    <ClCompile Include="C:\src\ep7\NaviMesh\NavigationSaveLoad.cpp" />
+    <ClCompile Include="C:\src\ep7\G-Logic\GLDefine.cpp" />
+    <ClCompile Include="C:\src\ep7\G-Logic\GLogic.cpp" />
+    <ClCompile Include="C:\src\ep7\G-Logic\GLPeriod.cpp" />
+    <ClCompile Include="C:\src\ep7\G-Logic\GLQuadTree.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\BaseString.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\BugTrapStr.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\ByteStream.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\CFileFind.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\charset.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\CommonWeb.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\CompByte.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\creportfiles.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\DoubleBuffering.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\DXInputString.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\gassert.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\gltexfile.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\IMEEdit.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\IniLoader.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\Method.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\profile.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\Rijndael.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\seqrandom.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\SerialFile.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\SerialMemory.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\SFileSystem.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\SHA.CPP" />
+    <ClCompile Include="C:\src\ep7\Common\StringFile.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\StringMemory.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\StringUtils.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\SUBPATH.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\Unzipper.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\BinTree.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\BitSet.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\CSpreadSheet.cpp" />
+    <ClCompile Include="C:\src\ep7\Common\OutPutStream.cpp" />
+    <ClCompile Include="C:\src\ep7\dxframe\d3dapp.cpp" />
+    <ClCompile Include="C:\src\ep7\dxframe\dsutil.cpp" />
+    <ClCompile Include="C:\src\ep7\dxframe\dxutil.cpp" />
+    <ClCompile Include="C:\src\ep7\dxframe\xrmxftmpl.cpp" />
+    <ClCompile Include="C:\src\ep7\DxCommon9\dxstdafx.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="C:\src\ep7\DxCommon9\DXUT.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="C:\src\ep7\DxCommon9\DXUTenum.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="C:\src\ep7\DxCommon9\DXUTgui.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="C:\src\ep7\DxCommon9\DXUTMesh.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="C:\src\ep7\DxCommon9\DXUTmisc.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="C:\src\ep7\DxCommon9\getdxver.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="C:\src\ep7\TextTexture\TextColor.cpp" />
+    <ClCompile Include="C:\src\ep7\TextTexture\TextGroup.cpp" />
+    <ClCompile Include="C:\src\ep7\TextTexture\TextNode.cpp" />
+    <ClCompile Include="C:\src\ep7\TextTexture\TextObject.cpp" />
+    <ClCompile Include="C:\src\ep7\TextTexture\TextTexture.cpp" />
+    <ClCompile Include="C:\src\ep7\TextTexture\TextTexture16.cpp" />
+    <ClCompile Include="C:\src\ep7\TextTexture\TextTexture32.cpp" />
+    <ClCompile Include="C:\src\ep7\TextTexture\TextUtil.cpp" />
+    <ClCompile Include="C:\src\ep7\Hash\CHash.cpp" />
+    <ClCompile Include="C:\src\ep7\Hash\CRC32.cpp" />
+    <ClCompile Include="C:\src\ep7\Hash\gosthash.cpp" />
+    <ClCompile Include="C:\src\ep7\Hash\md2.cpp" />
+    <ClCompile Include="C:\src\ep7\Hash\md4.cpp" />
+    <ClCompile Include="C:\src\ep7\Hash\md5.cpp" />
+    <ClCompile Include="C:\src\ep7\Hash\sha1.cpp" />
+    <ClCompile Include="C:\src\ep7\Hash\sha2.cpp" />
+    <ClCompile Include="C:\src\ep7\Crypt.cpp" />
+    <ClCompile Include="C:\src\ep7\DxOctree\DxLandManSaveLoadEP9.cpp" />
+    <ClCompile Include="C:\src\ep7\DxResponseMan.cpp" />
+    <ClCompile Include="C:\src\ep7\StdAfx.cpp"><PrecompiledHeader>Use</PrecompiledHeader><PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\src\ep7\Meshs\DxAniKeys.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxDecal.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxMaterial.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSimpleMeshMan.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxAniBoneScale.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxBoneCollector.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxCharPart.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxMaterialHLSL.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxPieceDefine.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinAniControl.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinAniMan.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinChar.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinCharData.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinDataDummy.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinDefine.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinEffResult.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinMeshMan.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinObject.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinPieceContainer.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\SAnimation.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinMesh.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\SMeshContainer.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinMesh9.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinMesh9_CPU.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinMesh9_HLSL.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinMesh9_NORMAL.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinMeshContainer9.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinVB_ATT.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSMeshDATA.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\NsSMeshSceneGraph.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxAnimationManager.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxFrameMesh.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxReplaceContainer.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\Collision.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\d3dfont.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\D3DFontX.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DebugSet.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxBackUpRendTarget.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxCamAniMan.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxClubMan.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxCubeMap.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxCursor.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxCustomTypes.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxDamper.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxDynamicVB.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxEditBox.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxEditMat.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxEffToTexMan.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxEnvironment.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxFogMan.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxFontMan.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxGlowMan.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxGrapUtils.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxInputDevice.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxLightMan.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxMeshTexMan.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxMethods.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxObject.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxObjectMRS.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxPhysical.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxPostProcess.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxQUADTree.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxRenderStates.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxSequenceUV.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxShadowMap.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxSkyBase.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxSkyCloud.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxSkyMan.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxSpring.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxSurfaceTex.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxVertexFVF.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxViewPort.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxWeatherMan.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\DxWind.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\EditMeshs.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\EncryptTextureDef.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\GammaControl.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\MatrixDecompose.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\MemoryTexture.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\NsCollisionMap.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\NsOCTree.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\NsOptimizeMesh.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\RENDERPARAM.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\ScanCode.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon\TextureManager.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\CollisionContainer.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\CollisionMap.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\CollisionMapCell.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\DxLandDef.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\DXLANDEFF.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\DxLandGateMan.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\DxLandMan.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\DXLANDSKINOBJ.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\DxOctree.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\DxOctreeMesh.h" />
+    <ClInclude Include="C:\src\ep7\DxOctree\DxSetLandMan.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectMan.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectRender.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxLoadShader.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxTexEffVisualMaterial.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\ShaderConstant.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectCloth.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectDefine.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectDot3.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectFrame.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectFur.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectGlow.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectGrass.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectLightMap.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectMultiTex.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectNature.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectNeon.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectRainDrop.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectReflect.h" />
+    <ClInclude Include="C:\src\ep7\DxEffectRender.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectRenderState.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectRiver.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectShadow.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectShadowLow.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectSpecReflect.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectSpecular.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectSpecular2.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectSpore.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectTiling.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectToon.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectWater.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectWater2.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxEffectWaterLight.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffAni\DxEffAni.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffAni\DxEffAniFaceOff.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffAni\DxEffAniGhosting.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffAni\DxEffAniPlayer.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffAni\DxEffAniSingle.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffAni\DxEffAniTrace.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxCharAroundEff.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffChar.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharAlpha.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharAmbient.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharArrow.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharAttribute.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharBlur.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharBoneListEff.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharBonePosEff.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharCloneBlur.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharData.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharDot3.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharDust.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharEmit.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharGhosting.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharHLSL.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharLevel.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharLine2BoneEff.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharMark.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharMultiTex.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharNeon.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharNoAlpha.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharNormal.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharParticle.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharReflection2.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharShock.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharSingle.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharSpecular.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharSpecular2.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharTexDiff.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharToon.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Char\DxEffCharUserColor.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxFrameAni.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxFrameAniMan.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxMapBlend.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxMapEditMan.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxPiece.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxPieceContainer.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxPieceEff.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxPieceEffMan.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxPieceManager.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxPieceMorph.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxPieceStaticAni.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxPieceTexEff.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinCharPiece.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinPieceData.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinPieceRootData.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinVehicle.h" />
+    <ClInclude Include="C:\src\ep7\Meshs\DxSkinVehicleData.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxStaticMesh.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxStaticMeshThread.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxStaticPisMan.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxTexEff.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxTexEffDiffuse.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxTexEffFlowUV.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxTexEffMan.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxTexEffRotate.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxTexEffSpecular.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxTextureEff.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\DxTextureEffMan.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\TextureSetDXT.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectBlurSys.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectCamera.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\single\DxEffectDecal.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectGround.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectLighting.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectMesh.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectMoveRotate.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectMoveTarget.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectParticleSys.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectPointLight.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\single\DxEffectSequence.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectSingleType.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectSkinMesh.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffectWave.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffGroupPlayer.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffMemPool.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffMouseChar.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffMouseCrow.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffSingle.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffSingleMan.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffSinglePropGMan.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxEffTargetCrow.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\Single\DxTaregetEffect.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffKeep\DxEffKeep.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffKeep\DxEffKeepCTColor.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffKeep\DxEffKeepCTEdge.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffKeep\DxEffKeepCTShade.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffKeep\DxEffKeepPlayer.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffProj\DxEffProj.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffProj\DxEffProjGetItem.h" />
+    <ClInclude Include="C:\src\ep7\DxEffect\EffProj\DxEffProjSpeed.h" />
+    <ClInclude Include="C:\src\ep7\NaviMesh\actor.h" />
+    <ClInclude Include="C:\src\ep7\NaviMesh\line2d.h" />
+    <ClInclude Include="C:\src\ep7\NaviMesh\navigationcell.h" />
+    <ClInclude Include="C:\src\ep7\NaviMesh\navigationheap.h" />
+    <ClInclude Include="C:\src\ep7\NaviMesh\navigationmesh.h" />
+    <ClInclude Include="C:\src\ep7\NaviMesh\navigationpath.h" />
+    <ClInclude Include="C:\src\ep7\NaviMesh\Navigations.h" />
+    <ClInclude Include="C:\src\ep7\NaviMesh\plane.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\DxConsoleMsg.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\DxMsgProcessor.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\DxMsgServer.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\GLActiveMap.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\GLCrowTracer.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\GLDBMan.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\GLDefine.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\GLList.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\GLogic.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\GLPeriod.h" />
+    <ClInclude Include="C:\src\ep7\G-Logic\GLQuadTree.h" />
+    <ClInclude Include="C:\src\ep7\Common\basestream.h" />
+    <ClInclude Include="C:\src\ep7\Common\BaseString.h" />
+    <ClInclude Include="C:\src\ep7\Common\BugTrapStr.h" />
+    <ClInclude Include="C:\src\ep7\Common\ByteStream.h" />
+    <ClInclude Include="C:\src\ep7\Common\CFileFind.h" />
+    <ClInclude Include="C:\src\ep7\Common\charset.h" />
+    <ClInclude Include="C:\src\ep7\Common\CList.h" />
+    <ClInclude Include="C:\src\ep7\Common\cmacro.h" />
+    <ClInclude Include="C:\src\ep7\Common\CMemPool.h" />
+    <ClInclude Include="C:\src\ep7\Common\CommonWeb.h" />
+    <ClInclude Include="C:\src\ep7\Common\CompByte.h" />
+    <ClInclude Include="C:\src\ep7\Common\creportfiles.h" />
+    <ClInclude Include="C:\src\ep7\Common\DoubleBuffering.h" />
+    <ClInclude Include="C:\src\ep7\Common\DXInputString.h" />
+    <ClInclude Include="C:\src\ep7\Common\gassert.h" />
+    <ClInclude Include="C:\src\ep7\Common\gltexfile.h" />
+    <ClInclude Include="C:\src\ep7\Common\IMEEdit.h" />
+    <ClInclude Include="C:\src\ep7\Common\IniLoader.h" />
+    <ClInclude Include="C:\src\ep7\Common\Method.h" />
+    <ClInclude Include="C:\src\ep7\Common\profile.h" />
+    <ClInclude Include="C:\src\ep7\Common\Rijndael.h" />
+    <ClInclude Include="C:\src\ep7\Common\seqrandom.h" />
+    <ClInclude Include="C:\src\ep7\Common\SerialFile.h" />
+    <ClInclude Include="C:\src\ep7\Common\SerialMemory.h" />
+    <ClInclude Include="C:\src\ep7\Common\SFileSystem.h" />
+    <ClInclude Include="C:\src\ep7\Common\SHA.H" />
+    <ClInclude Include="C:\src\ep7\Common\StlFunctions.h" />
+    <ClInclude Include="C:\src\ep7\Common\StringFile.h" />
+    <ClInclude Include="C:\src\ep7\Common\StringMemory.h" />
+    <ClInclude Include="C:\src\ep7\Common\StringUtils.h" />
+    <ClInclude Include="C:\src\ep7\Common\SUBPATH.h" />
+    <ClInclude Include="C:\src\ep7\Common\Unzipper.h" />
+    <ClInclude Include="C:\src\ep7\Common\BinTree.h" />
+    <ClInclude Include="C:\src\ep7\Common\BitSet.h" />
+    <ClInclude Include="C:\src\ep7\Common\CBitArray.h" />
+    <ClInclude Include="C:\src\ep7\Common\CBitArray2d.h" />
+    <ClInclude Include="C:\src\ep7\Common\CHeap.h" />
+    <ClInclude Include="C:\src\ep7\Common\CListEx.h" />
+    <ClInclude Include="C:\src\ep7\Common\CSpreadSheet.h" />
+    <ClInclude Include="C:\src\ep7\Common\CTwoBitArray.h" />
+    <ClInclude Include="C:\src\ep7\Common\OutPutStream.h" />
+    <ClInclude Include="C:\src\ep7\Common\VMemPool.h" />
+    <ClInclude Include="C:\src\ep7\dxframe\d3dapp.h" />
+    <ClInclude Include="C:\src\ep7\dxframe\dsutil.h" />
+    <ClInclude Include="C:\src\ep7\dxframe\dxutil.h" />
+    <ClInclude Include="C:\src\ep7\dxframe\xrmxftmpl.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon9\dxstdafx.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon9\DXUT.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon9\DXUTenum.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon9\DXUTgui.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon9\DXUTMesh.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon9\DXUTmisc.h" />
+    <ClInclude Include="C:\src\ep7\DxCommon9\getdxver.h" />
+    <ClInclude Include="C:\src\ep7\TextTexture\TextColor.h" />
+    <ClInclude Include="C:\src\ep7\TextTexture\TextGroup.h" />
+    <ClInclude Include="C:\src\ep7\TextTexture\TextNode.h" />
+    <ClInclude Include="C:\src\ep7\TextTexture\TextObject.h" />
+    <ClInclude Include="C:\src\ep7\TextTexture\TextTexture.h" />
+    <ClInclude Include="C:\src\ep7\TextTexture\TextTexture16.h" />
+    <ClInclude Include="C:\src\ep7\TextTexture\TextTexture32.h" />
+    <ClInclude Include="C:\src\ep7\TextTexture\TextUtil.h" />
+    <ClInclude Include="C:\src\ep7\Hash\CHash.h" />
+    <ClInclude Include="C:\src\ep7\Hash\CRC32.h" />
+    <ClInclude Include="C:\src\ep7\Hash\gosthash.h" />
+    <ClInclude Include="C:\src\ep7\Hash\HashCommon.h" />
+    <ClInclude Include="C:\src\ep7\Hash\md2.h" />
+    <ClInclude Include="C:\src\ep7\Hash\md4.h" />
+    <ClInclude Include="C:\src\ep7\Hash\md5.h" />
+    <ClInclude Include="C:\src\ep7\Hash\sha1.h" />
+    <ClInclude Include="C:\src\ep7\Hash\sha2.h" />
+    <ClInclude Include="C:\src\ep7\Crypt.h" />
+    <ClInclude Include="C:\src\ep7\DxResponseMan.h" />
+    <ClInclude Include="C:\src\ep7\resource.h" />
+    <ClInclude Include="C:\src\ep7\StdAfx.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="C:\src\ep7\EngineLib.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="C:\src\ep7\Readme.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="_bin\Data\Effect\skinmesh1.vsh" />
+    <None Include="_bin\Data\Effect\skinmesh2.vsh" />
+    <None Include="_bin\Data\Effect\skinmesh3.vsh" />
+    <None Include="_bin\Data\Effect\skinmesh4.vsh" />
+    <None Include="_bin\Data\Effect\SkinnedMesh.fx" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

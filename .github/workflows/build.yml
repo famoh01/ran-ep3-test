@@ -1,0 +1,40 @@
+name: build
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'msbuild target (build\ep3client.sln or build\MfcExLib.vcxproj)'
+        default: 'build\ep3client.sln'
+      prop:
+        description: 'extra msbuild property, e.g. /p:BuildProjectReferences=false'
+        default: ''
+
+env:
+  SRC_ZIP_ID: "13DJLoh87h71UniKLzZJCV0hGVjbmQmpx"
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: cache source tree
+        id: sc
+        uses: actions/cache@v4
+        with:
+          path: C:\src\ep7
+          key: ep7src-v1
+
+      - name: build
+        shell: pwsh
+        timeout-minutes: 110
+        continue-on-error: true
+        run: |
+          ./build.ps1 -SrcRoot 'C:\src\ep7' -Target '${{ github.event.inputs.target }}' -Prop '${{ github.event.inputs.prop }}'
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build
+          path: C:\ran\out\**
