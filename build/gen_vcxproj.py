@@ -254,6 +254,9 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
     if mdf:
         w('      <ModuleDefinitionFile>%s</ModuleDefinitionFile>' % norm(mdf).split(';')[0])
     w('      <LargeAddressAware>true</LargeAddressAware>')
+    # the 2007 tree still asks for the VC6 LIBC.lib and links pre-SAFESEH zlib objects
+    w('      <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>')
+    w('      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>')
     w('      <OptimizeReferences>true</OptimizeReferences>')
     w('      <EnableCOMDATFolding>true</EnableCOMDATFolding>')
     w('    </Link>')

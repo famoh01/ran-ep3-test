@@ -33,7 +33,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
       <AdditionalIncludeDirectories>$(SolutionDir)_dxsdk9;$(SolutionDir)=Include;$(SolutionDir)=ZLIB;$(SolutionDir)=boost;$(SolutionDir)=TbbLib\include;$(SolutionDir)=Vorbislib;.\;.\Common;.\Meshs;.\Workspace;.\Dxframe;.\DxCommon;.\DxCommon9;.\DxOctree;.\DxEffect;.\DxEffect\Single;.\GUInterface;.\G-Logic;.\NaviMesh;..\EngineSoundLib\DxSound;.\DxEffect\Char;.\DxEffect\EffAni;.\DxEffect\EffProj;.\DxEffect\EffKeep;..\RanClientLib\Interface;..\Vorbislib;..\=Include;..\=zlib;..\RanClientLib\G-Logic;..\netclientLib;..\MfcExLib;..\MfcExLib\ExLibs;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32,NDEBUG,_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32,NDEBUG,_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_HAS_AUTO_PTR_ETC=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <Optimization>MaxSpeed</Optimization>
       <IntrinsicFunctions>true</IntrinsicFunctions>
@@ -58,6 +58,8 @@
       <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(SolutionDir)=Library;$(SolutionDir)=DX_Lib\x86;$(SolutionDir)=ZLIB;$(SolutionDir)=TbbLib\lib;$(SolutionDir)=boost\lib;$(SolutionDir)=Include;$(SolutionDir)_bin\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LargeAddressAware>true</LargeAddressAware>
+      <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
     </Link>
@@ -65,7 +67,7 @@
       <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
     </Lib>
     <ResourceCompile>
-      <PreprocessorDefinitions>WIN32,NDEBUG,_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32,NDEBUG,_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_HAS_AUTO_PTR_ETC=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(SolutionDir)_dxsdk9;$(SolutionDir)=Include;$(SolutionDir)=ZLIB;$(SolutionDir)=boost;$(SolutionDir)=TbbLib\include;$(SolutionDir)=Vorbislib;.\;.\Common;.\Meshs;.\Workspace;.\Dxframe;.\DxCommon;.\DxCommon9;.\DxOctree;.\DxEffect;.\DxEffect\Single;.\GUInterface;.\G-Logic;.\NaviMesh;..\EngineSoundLib\DxSound;.\DxEffect\Char;.\DxEffect\EffAni;.\DxEffect\EffProj;.\DxEffect\EffKeep;..\RanClientLib\Interface;..\Vorbislib;..\=Include;..\=zlib;..\RanClientLib\G-Logic;..\netclientLib;..\MfcExLib;..\MfcExLib\ExLibs;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
   </ItemDefinitionGroup>
@@ -88,10 +90,6 @@
     <ClCompile Include="Meshs\DxSkinObject.cpp" />
     <ClCompile Include="Meshs\DxSkinPieceContainer.cpp" />
     <ClCompile Include=".\Meshs\SAnimation.cpp" />
-    <ClCompile Include=".\Meshs\DxSkinMesh.cpp" />
-    <ClCompile Include=".\Meshs\DxSkinMeshDraw.cpp" />
-    <ClCompile Include=".\Meshs\DxSkinMeshLoad.cpp" />
-    <ClCompile Include="Meshs\SMeshContainer.cpp" />
     <ClCompile Include=".\Meshs\DxSkinMesh9.cpp" />
     <ClCompile Include=".\Meshs\DxSkinMesh9_CPU.cpp" />
     <ClCompile Include=".\Meshs\DxSkinMesh9_HLSL.cpp" />
