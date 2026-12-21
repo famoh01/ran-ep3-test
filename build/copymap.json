@@ -1,0 +1,11 @@
+{
+ "MfcExLib.vcxproj": "MfcExLib",
+ "EngineLib.vcxproj": "enginelib",
+ "NetClientLib.vcxproj": "netclientLib",
+ "EngineUILib.vcxproj": "EngineUILib",
+ "EngineSoundLib.vcxproj": "EngineSoundLib",
+ "RanClientUILib.vcxproj": "RanClientUILib",
+ "RanClientLib.vcxproj": "RanClientLib",
+ "BugTrap.vcxproj": "BugTrap",
+ "Basic.vcxproj": "Basic"
+}

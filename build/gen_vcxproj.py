@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""vcproj (VS2003/v7.10) -> vcxproj (VS2022/v143) converter for the RAN EP7 client.
+"""vcproj (VS2003 / v7.10) -> vcxproj (VS2022 / v143) for the RAN EP7 client.
 
-Only one configuration is emitted: Release|Win32, taken from the source project's
-"Release|Win32" configuration (the source readme says: build Release only).
+The generated projects must live inside the extracted source tree (next to the
+original .vcproj) so that every relative path in the project keeps working, and the
+solution must sit in the source root so $(SolutionDir) expands correctly.
 
-Paths are emitted absolute under --srcroot because the source tree is extracted to
-a fixed location on the Windows runner (C:\\src\\ep7) and the generated project
-files live in the git repo somewhere else entirely.
+Output: build/<Name>.vcxproj (one Release|Win32 configuration) + build/ep3client.sln
+        + build/copymap.json  (project file -> directory inside the source tree)
 """
-import argparse, os, re, sys, uuid
+import argparse, json, os, re
 import xml.etree.ElementTree as ET
 
 CFG_SRC = 'Release|Win32'
 CFG_OUT = 'Release|Win32'
 
-# vcproj enum -> vcxproj
 MFC = {'0': 'false', '1': 'Static', '2': 'Dynamic'}
 CHARSET = {'0': 'NotSet', '1': 'MultiByte', '2': 'Unicode'}
 RT = {'0': 'MultiThreaded', '1': 'MultiThreadedDebug',
@@ -27,11 +26,19 @@ EXTRA_DEFINES = ['_CRT_SECURE_NO_WARNINGS', '_CRT_NONSTDC_NO_DEPRECATE',
                  'NOMINMAX', '_HAS_ITERATOR_DEBUGGING=0', 'BOOST_ALL_NO_LIB',
                  'BOOST_ALLOW_DEPRECATED_HEADERS', 'BOOST_BIND_GLOBAL_PLACEHOLDERS',
                  'WIN32_LEAN_AND_MEAN', '_SCL_SECURE_NO_WARNINGS',
-                 'TBB_USE_EXCEPTIONS=0', '_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS']
+                 'TBB_USE_EXCEPTIONS=0']
 DISABLE_WARN = ['4996', '4267', '4244', '4305', '4311', '4312', '4800', '4100',
                 '4700', '4701', '4702', '4703', '4706', '4211', '4355', '4018',
                 '4623', '4625', '4626', '4571', '4838', '4456', '4457', '4458',
-                '4459', '4189', '4127', '4297', '4334', '4995']
+                '4459', '4189', '4127', '4297', '4334', '4995', '4250']
+EXTRA_INCS = ['$(SolutionDir)\\=DX_Include', '$(SolutionDir)\\=Include',
+              '$(SolutionDir)\\=ZLIB', '$(SolutionDir)\\=boost',
+              '$(SolutionDir)\\=TbbLib\\include', '$(SolutionDir)\\=Vorbislib']
+EXTRA_LIBDIRS = ['$(SolutionDir)\\=Library', '$(SolutionDir)\\=DX_Lib\\x86',
+                 '$(SolutionDir)\\=ZLIB', '$(SolutionDir)\\=TbbLib\\lib',
+                 '$(SolutionDir)\\=boost\\lib', '$(SolutionDir)\\=Include',
+                 '$(SolutionDir)\\_bin\\$(Configuration)']
+AUTHOR_PATHS = [r'D:\smtm', r'C:\smtm', r'D:\Ran', r'C:\Ran', r'E:\smtm']
 
 
 def load(p):
@@ -53,9 +60,9 @@ def cfg_of(root):
 def tools_of(c):
     out = {}
     cand = []
-    toolroot = c.find('Tools')
-    if toolroot is not None:
-        cand += list(toolroot)
+    tr = c.find('Tools')
+    if tr is not None:
+        cand += list(tr)
     cand += c.findall('Tool')
     for t in cand:
         if t.get('Name'):
@@ -63,11 +70,8 @@ def tools_of(c):
     return out
 
 
-AUTHOR_DIRS = ['D:\\smtm', 'C:\\smtm', 'D:\\Ran', 'C:\\Ran']
-
-
-def sub(v, srcroot, base):
-    """rewrite $(SolutionDir)/$(ProjectDir), remap author paths, absolutise relatives"""
+def norm(v):
+    """keep macros, fix separators, strip quotes, drop author-machine absolute paths"""
     if not v:
         return ''
     parts = []
@@ -75,13 +79,9 @@ def sub(v, srcroot, base):
         p = piece.strip().strip('"')
         if not p:
             continue
-        p = p.replace('$(SolutionDir)', srcroot).replace('$(ConfigurationName)', 'Release')
-        p = p.replace('$(ProjectDir)', base)
-        for a in AUTHOR_DIRS:
+        for a in AUTHOR_PATHS:
             if p.lower().startswith(a.lower()):
-                p = srcroot + p[len(a):]
-        if not (p.startswith('$(') or re.match(r'^[A-Za-z]:', p)):
-            p = os.path.normpath(os.path.join(base, p))
+                p = '$(SolutionDir)' + p[len(a):]
         parts.append(p.replace('/', '\\'))
     return ';'.join(parts)
 
@@ -106,78 +106,55 @@ def collect_files(node, out, excluded):
             collect_files(child, out, excluded)
 
 
-def xml_escape(s):
+def esc(s):
     return (s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
              .replace('"', '&quot;'))
 
 
-def convert(vcproj, out_path, srcroot, guid, extra_defines, extra_libdirs,
-            extra_incs, extra_deps, name_override=None, args_src=None):
+def convert(vcproj, out_path, guid, name_override=None):
     root = load(vcproj)
     projname = name_override or root.get('Name')
-    projrel = os.path.relpath(os.path.dirname(os.path.abspath(vcproj)), os.path.abspath(args_src))
-    projdir = os.path.normpath(os.path.join(srcroot, projrel))
+    projdir = os.path.dirname(os.path.abspath(vcproj))
     c = cfg_of(root)
     if c is None:
-        raise SystemExit('no config %s in %s' % (CFG_SRC, vcproj))
+        raise SystemExit('no %s config in %s' % (CFG_SRC, vcproj))
     ptype = c.get('ConfigurationType')
     mfc = MFC.get(c.get('UseOfMFC') or '0', 'false')
     charset = CHARSET.get(c.get('CharacterSet') or '1', 'MultiByte')
     t = tools_of(c)
-    cc = t.get('VCCLCompilerTool')
-    lk = t.get('VCLinkerTool')
-    lx = t.get('VCLibrarianTool')
+    cc, lk, lx = t.get('VCCLCompilerTool'), t.get('VCLinkerTool'), t.get('VCLibrarianTool')
 
     def a(tool, key, default=''):
         return (tool.get(key) if tool is not None and tool.get(key) is not None else default)
 
-    incs = [x for x in [sub(a(cc, 'AdditionalIncludeDirectories'), srcroot, projdir)] if x]
-    incs += [x for x in extra_incs if x]
-    incs.append(srcroot + '\\=DX_Include')
-    incs.append(srcroot + '\\=Include')
-    incs.append(srcroot + '\\=ZLIB')
-    incs.append(srcroot + '\\=boost')
-    incs.append(srcroot + '\\=TbbLib\\include')
-    incs.append(srcroot + '\\=Vorbislib')
-
+    incs = [x for x in [norm(a(cc, 'AdditionalIncludeDirectories'))] if x] + EXTRA_INCS
     defs = [d for d in a(cc, 'PreprocessorDefinitions').split(';') if d.strip()]
     if mfc == 'Dynamic' and '_AFXDLL' not in defs:
         defs.append('_AFXDLL')
-    defs += extra_defines
+    defs += EXTRA_DEFINES
 
-    # the VS2003 projects saved with UsePrecompiledHeader="3"; rather than fight the
-    # PCH mechanics we force-include the project's own precompiled header in every TU
-    stdafx = None
-    for cand in ('stdafx.h', 'StdAfx.h', 'stdafx.hxx'):
-        for f in os.listdir(os.path.dirname(vcproj)):
-            if f.lower() == cand.lower():
-                stdafx = os.path.join(projdir, f).replace('/', '\\')
-                break
-        if stdafx:
-            break
-
-    libdirs = [x for x in [sub(a(lk, 'AdditionalLibraryDirectories'), srcroot, projdir)] if x]
-    libdirs += [srcroot + '\\_bin\\Release']
-    libdirs += [x for x in extra_libdirs if x]
+    libdirs = [x for x in [norm(a(lk, 'AdditionalLibraryDirectories'))] if x] + EXTRA_LIBDIRS
 
     deps = []
     for d in a(lk, 'AdditionalDependencies').split():
         d = d.strip().strip('"')
-        if not d:
-            continue
-        if ('/' in d or '\\' in d or d.lower().endswith('.lib')) and ('.' in d):
-            if '/' in d or '\\' in d:
-                d = sub(d, srcroot, projdir)
-        deps.append(d)
-    deps += extra_deps
+        if d:
+            deps.append(norm(d))
 
-    files = []
-    excluded = set()
+    stdafx = None
+    for f in sorted(os.listdir(projdir)):
+        if f.lower() == 'stdafx.h':
+            stdafx = f
+            break
+
+    files, excluded = [], set()
     froot = root.find('Files')
     if froot is not None:
         collect_files(froot, files, excluded)
 
-    # ---- write vcxproj
+    outfile = a(lk, 'OutputFile') or a(lx, 'OutputFile')
+    targetname = os.path.splitext(re.split(r'[\\/]', outfile.strip())[-1])[0] if outfile else ''
+
     L = []
     w = L.append
     w('<?xml version="1.0" encoding="utf-8"?>')
@@ -207,31 +184,23 @@ def convert(vcproj, out_path, srcroot, guid, extra_defines, extra_libdirs,
     w('    <WholeProgramOptimization>false</WholeProgramOptimization>')
     w('  </PropertyGroup>')
     w('  <Import Project="$(VCTargetsPath)\\Microsoft.Cpp.props" />')
-    outfile = a(lk, 'OutputFile') or a(lx, 'OutputFile')
-    targetname = ''
-    if outfile:
-        of = outfile.replace('$(SolutionDir)', srcroot).replace('$(ProjectDir)', projdir)
-        of = of.replace('$(OutDir)', srcroot + '\\_bin\\Release')
-        targetname = os.path.splitext(re.split(r'[\\/]', of.strip())[-1])[0]
     w('  <PropertyGroup>')
     if targetname:
         w('    <TargetName>%s</TargetName>' % targetname)
-    w('    <OutDir>%s\\_bin\\$(Configuration)\\</OutDir>' % srcroot)
-    w('    <IntDir>%s\\_obj\\%s\\$(Configuration)\\</IntDir>' % (srcroot, projname))
+    w('    <OutDir>$(SolutionDir)_bin\\$(Configuration)\\</OutDir>')
+    w('    <IntDir>$(SolutionDir)_obj\\%s\\$(Configuration)\\</IntDir>' % projname)
     w('    <LinkIncremental>false</LinkIncremental>')
     w('    <GenerateManifest>true</GenerateManifest>')
     w('  </PropertyGroup>')
     w('  <ItemDefinitionGroup Condition="\'$(Configuration)|$(Platform)\'==\'%s\'">' % CFG_OUT)
     w('    <ClCompile>')
     w('      <AdditionalIncludeDirectories>%s;%%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>'
-      % xml_escape(';'.join(dict.fromkeys(incs))))
+      % esc(';'.join(dict.fromkeys(incs))))
     w('      <PreprocessorDefinitions>%s;%%(PreprocessorDefinitions)</PreprocessorDefinitions>'
-      % xml_escape(';'.join(dict.fromkeys(defs))))
+      % esc(';'.join(dict.fromkeys(defs))))
     w('      <RuntimeLibrary>%s</RuntimeLibrary>' % RT.get(a(cc, 'RuntimeLibrary', '2'), 'MultiThreadedDLL'))
     w('      <Optimization>%s</Optimization>' % OPT.get(a(cc, 'Optimization', '2'), 'MaxSpeed'))
-    w('      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>')
     w('      <IntrinsicFunctions>true</IntrinsicFunctions>')
-    w('      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>')
     w('      <LanguageStandard>stdcpp14</LanguageStandard>')
     w('      <MultiProcessorCompilation>true</MultiProcessorCompilation>')
     w('      <MinimalRebuild>false</MinimalRebuild>')
@@ -243,56 +212,52 @@ def convert(vcproj, out_path, srcroot, guid, extra_defines, extra_libdirs,
     w('      <TreatWarningAsError>false</TreatWarningAsError>')
     w('      <PrecompiledHeader>NotUsing</PrecompiledHeader>')
     if stdafx:
-        w('      <ForcedIncludeFiles>%s;%%(ForcedIncludeFiles)</ForcedIncludeFiles>' % stdafx.replace('/', '\\'))
-    pch = a(cc, 'PrecompiledHeaderThrough', 'stdafx.h')
-    if pch:
-        w('      <PrecompiledHeaderFile>%s</PrecompiledHeaderFile>' % pch)
+        w('      <ForcedIncludeFiles>%s;%%(ForcedIncludeFiles)</ForcedIncludeFiles>' % stdafx)
     extra = a(cc, 'AdditionalOptions')
     if extra:
-        w('      <AdditionalOptions>%s %%(AdditionalOptions)</AdditionalOptions>' % xml_escape(extra))
+        w('      <AdditionalOptions>%s %%(AdditionalOptions)</AdditionalOptions>' % esc(extra))
     w('      <SDLCheck>false</SDLCheck>')
     w('      <ConformanceMode>false</ConformanceMode>')
     w('      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>')
-    w('      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>')
     w('    </ClCompile>')
     w('    <Link>')
     w('      <SubSystem>%s</SubSystem>' % SUBSYS.get(a(lk, 'SubSystem', '1'), 'Windows'))
     w('      <GenerateDebugInformation>true</GenerateDebugInformation>')
     w('      <AdditionalDependencies>%s;%%(AdditionalDependencies)</AdditionalDependencies>'
-      % xml_escape(';'.join(dict.fromkeys(deps))))
+      % esc(';'.join(dict.fromkeys(deps))))
     w('      <AdditionalLibraryDirectories>%s;%%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>'
-      % xml_escape(';'.join(dict.fromkeys(libdirs))))
+      % esc(';'.join(dict.fromkeys(libdirs))))
     ign = a(lk, 'IgnoreSpecificDefaultLibraries')
     if ign:
-        w('      <IgnoreSpecificDefaultLibraries>%s;%%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>' % xml_escape(ign))
-    if a(lk, 'ModuleDefinitionFile'):
-        w('      <ModuleDefinitionFile>%s</ModuleDefinitionFile>' % sub(a(lk, 'ModuleDefinitionFile'), srcroot, projdir).split(';')[0])
+        w('      <IgnoreSpecificDefaultLibraries>%s;%%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>' % esc(ign))
+    mdf = a(lk, 'ModuleDefinitionFile')
+    if mdf:
+        w('      <ModuleDefinitionFile>%s</ModuleDefinitionFile>' % norm(mdf).split(';')[0])
     w('      <LargeAddressAware>true</LargeAddressAware>')
     w('      <OptimizeReferences>true</OptimizeReferences>')
     w('      <EnableCOMDATFolding>true</EnableCOMDATFolding>')
     w('    </Link>')
     w('    <Lib>')
     w('      <AdditionalDependencies>%s;%%(AdditionalDependencies)</AdditionalDependencies>'
-      % xml_escape(';'.join(dict.fromkeys(deps))))
+      % esc(';'.join(dict.fromkeys(deps))))
     w('    </Lib>')
     w('    <ResourceCompile>')
     w('      <PreprocessorDefinitions>%s;%%(PreprocessorDefinitions)</PreprocessorDefinitions>'
-      % xml_escape(';'.join(dict.fromkeys(defs))))
+      % esc(';'.join(dict.fromkeys(defs))))
     w('      <AdditionalIncludeDirectories>%s;%%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>'
-      % xml_escape(';'.join(dict.fromkeys(incs))))
+      % esc(';'.join(dict.fromkeys(incs))))
     w('    </ResourceCompile>')
     w('  </ItemDefinitionGroup>')
 
-    groups = {'ClCompile': [], 'ClInclude': [], 'ResourceCompile': [], 'None': [], 'Image': [], 'Text': []}
+    groups = {'ClCompile': [], 'ClInclude': [], 'ResourceCompile': [], 'Image': [], 'Text': [], 'None': []}
     for rel, per in files:
         if rel in excluded:
             continue
-        full = os.path.normpath(os.path.join(srcroot, rel.replace('\\', '/'))).replace('/', '\\')
         ext = os.path.splitext(rel)[1].lower()
         tag = 'None'
         if ext in ('.cpp', '.c', '.cxx'):
             tag = 'ClCompile'
-        elif ext in ('.h', '.hpp', '.inl', '.ipp'):
+        elif ext in ('.h', '.hpp', '.inl', '.ipp', '.vqh'):
             tag = 'ClInclude'
         elif ext == '.rc':
             tag = 'ResourceCompile'
@@ -300,40 +265,27 @@ def convert(vcproj, out_path, srcroot, guid, extra_defines, extra_libdirs,
             tag = 'Image'
         elif ext in ('.txt', '.ini', '.xml', '.cfg'):
             tag = 'Text'
-        groups[tag].append((full, per, ext))
+        groups[tag].append((rel.replace('/', '\\'), per, ext))
 
     for tag in ('ClCompile', 'ClInclude', 'ResourceCompile', 'Image', 'Text', 'None'):
         items = groups[tag]
         if not items:
             continue
         w('  <ItemGroup>')
-        for full, per, ext in items:
-            if tag == 'ClCompile':
-                note = ''
-                if per is not None:
-                    pchf = per.get('UsePrecompiledHeader')
-                    if pchf == '1':
-                        note = '<PrecompiledHeader>Use</PrecompiledHeader><PrecompiledHeaderFile>%s</PrecompiledHeaderFile>' % a(cc, 'PrecompiledHeaderThrough', 'stdafx.h')
-                    elif pchf == '0':
-                        note = '<PrecompiledHeader>NotUsing</PrecompiledHeader>'
-                if ext == '.c':
-                    note += '<CompileAs>CompileAsC</CompileAs>'
-                if note:
-                    w('    <ClCompile Include="%s">%s</ClCompile>' % (full, note))
-                else:
-                    w('    <ClCompile Include="%s" />' % full)
+        for rel, per, ext in items:
+            if tag == 'ClCompile' and ext == '.c':
+                w('    <ClCompile Include="%s"><CompileAs>CompileAsC</CompileAs></ClCompile>' % rel)
             else:
-                w('    <%s Include="%s" />' % (tag, full))
+                w('    <%s Include="%s" />' % (tag, rel))
         w('  </ItemGroup>')
 
     w('  <Import Project="$(VCTargetsPath)\\Microsoft.Cpp.targets" />')
     w('</Project>')
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     open(out_path, 'w', encoding='utf-8', newline='\r\n').write('\n'.join(L) + '\n')
-    return {'name': projname, 'type': ptype,
-            'nfiles': sum(len(v) for v in groups.values()),
-            'ncompile': len(groups['ClCompile']), 'defines': defs, 'incs': incs,
-            'deps': deps, 'out': out_path}
+    return {'name': projname, 'dir': os.path.relpath(projdir, os.path.dirname(os.path.abspath(vcproj_out_root))).replace('\\', '/') if False else '', 'type': ptype,
+            'ncompile': len(groups['ClCompile']), 'nfiles': sum(len(v) for v in groups.values()),
+            'projdir': projdir}
 
 
 CHAIN = [
@@ -349,46 +301,42 @@ CHAIN = [
      ['MfcExLib', 'EngineLib', 'NetClientLib', 'RanClientLib', 'EngineUILib', 'EngineSoundLib', 'BugTrap', 'RanClientUILib']),
 ]
 
+vcproj_out_root = None
+
 
 def main():
+    global vcproj_out_root
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', default='/home/user/.cache/ep3/src/x')
     ap.add_argument('--out', default='/home/user/ci2/build')
-    ap.add_argument('--srcroot', default=r'C:\src\ep7')
     ap.add_argument('--only', default='')
     args = ap.parse_args()
-    srcroot = args.srcroot
-
-    extra_libdirs = [srcroot + '\\=Library', srcroot + '\\=DX_Lib\\x86',
-                     srcroot + '\\=ZLIB', srcroot + '\\=TbbLib\\lib',
-                     srcroot + '\\=boost\\lib', srcroot + '\\=Include']
+    vcproj_out_root = args.out
     only = [x for x in args.only.split(',') if x]
-    infos = []
+
+    copymap = {}
     for name, rel, guid, deps in CHAIN:
         if only and name not in only:
             continue
         vc = os.path.join(args.src, rel)
-        out = os.path.join(args.out, name + '.vcxproj')
-        info = convert(vc, out, srcroot, guid, EXTRA_DEFINES, extra_libdirs, [], [],
-                       name_override=name, args_src=args.src)
-        info['guid'] = guid
-        info['deps'] = deps
-        infos.append(info)
-        print('%-16s type=%s files=%4d compile=%4d -> %s' %
-              (name, info['type'], info['nfiles'], info['ncompile'], out))
+        info = convert(vc, os.path.join(args.out, name + '.vcxproj'), guid, name_override=name)
+        subdir = os.path.relpath(info['projdir'], args.src).replace(os.sep, '/')
+        copymap[name + '.vcxproj'] = subdir
+        print('%-16s type=%s files=%4d compile=%4d -> %s\\%s.vcxproj' %
+              (name, info['type'], info['nfiles'], info['ncompile'], subdir, name))
 
-    # solution
     sln = ['Microsoft Visual Studio Solution File, Format Version 12.00',
            '# Visual Studio Version 17',
            'VisualStudioVersion = 17.0.31903.59',
            'MinimumVisualStudioVersion = 10.0.40219.1']
+    gd = {n: g for n, r, g, d in CHAIN}
     for name, rel, guid, deps in CHAIN:
         if only and name not in only:
             continue
-        sln.append('Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "%s", "%s.vcxproj", "{%s}"' % (name, name, guid))
+        path = (copymap[name + '.vcxproj'] + '/' + name + '.vcxproj').replace('/', '\\')
+        sln.append('Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "%s", "%s", "{%s}"' % (name, path, guid))
         if deps:
             sln.append('\tProjectSection(ProjectDependencies) = postProject')
-            gd = {n: g for n, r, g, d in CHAIN}
             for d in deps:
                 sln.append('\t\t{%s} = {%s}' % (gd[d], gd[d]))
             sln.append('\tEndProjectSection')
@@ -404,6 +352,7 @@ def main():
         sln.append('\t\t{%s}.Release|Win32.Build.0 = Release|Win32' % guid)
     sln += ['\tEndGlobalSection', 'EndGlobal', '']
     open(os.path.join(args.out, 'ep3client.sln'), 'w', encoding='utf-8', newline='\r\n').write('\n'.join(sln))
+    json.dump(copymap, open(os.path.join(args.out, 'copymap.json'), 'w'), indent=1)
     print('solution ->', os.path.join(args.out, 'ep3client.sln'))
 
 

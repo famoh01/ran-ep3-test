@@ -25,41 +25,37 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup>
     <TargetName>RanClientLib</TargetName>
-    <OutDir>C:\src\ep7\_bin\$(Configuration)\</OutDir>
-    <IntDir>C:\src\ep7\_obj\RanClientLib\$(Configuration)\</IntDir>
+    <OutDir>$(SolutionDir)_bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)_obj\RanClientLib\$(Configuration)\</IntDir>
     <LinkIncremental>false</LinkIncremental>
     <GenerateManifest>true</GenerateManifest>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\src\ep7RanClientLib;C:\src\ep7RanClientLib\Interface;C:\src\ep7RanClientLib\G-Logic;C:\src\ep7netclientLib;C:\src\ep7netserverLib;C:\src\ep7enginelib\;C:\src\ep7enginelib\DxEffect\Single\;C:\src\ep7enginelib\Common;C:\src\ep7enginelib\Meshs;C:\src\ep7enginelib\Workspace;C:\src\ep7enginelib\Dxframe;C:\src\ep7enginelib\DxCommon9;C:\src\ep7enginelib\DxCommon;C:\src\ep7enginelib\DxOctree;C:\src\ep7enginelib\DxEffect;C:\src\ep7enginelib\DxEffect\EffAni;C:\src\ep7enginelib\G-Logic;C:\src\ep7enginelib\NaviMesh;C:\src\ep7EngineSoundLib\;C:\src\ep7EngineSoundLib\DxSound;C:\src\ep7=Include;C:\src\ep7\enginelib\DxEffect\EffProj;C:\src\ep7MfcExLib\;C:\src\ep7\enginelib\DxEffect\Char;C:\src\ep7\enginelib\DxEffect\EffKeep;C:\src\ep7\Vorbislib;C:\src\ep7\SQL\Include;C:\src\ep7\RanClientLib\NpcTalk;C:\src\ep7=DaumCrypt;C:\src\ep7\=zlib;C:\src\ep7MfcExLib\ExLibs;C:\src\ep7\=TbbLib\include;C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)RanClientLib;$(SolutionDir)RanClientLib\Interface;$(SolutionDir)RanClientLib\G-Logic;$(SolutionDir)netclientLib;$(SolutionDir)netserverLib;$(SolutionDir)enginelib\;$(SolutionDir)enginelib\DxEffect\Single\;$(SolutionDir)enginelib\Common;$(SolutionDir)enginelib\Meshs;$(SolutionDir)enginelib\Workspace;$(SolutionDir)enginelib\Dxframe;$(SolutionDir)enginelib\DxCommon9;$(SolutionDir)enginelib\DxCommon;$(SolutionDir)enginelib\DxOctree;$(SolutionDir)enginelib\DxEffect;$(SolutionDir)enginelib\DxEffect\EffAni;$(SolutionDir)enginelib\G-Logic;$(SolutionDir)enginelib\NaviMesh;$(SolutionDir)EngineSoundLib\;$(SolutionDir)EngineSoundLib\DxSound;$(SolutionDir)=Include;..\enginelib\DxEffect\EffProj;$(SolutionDir)MfcExLib\;..\enginelib\DxEffect\Char;..\enginelib\DxEffect\EffKeep;..\Vorbislib;..\SQL\Include;.\NpcTalk;$(SolutionDir)=DaumCrypt;..\=zlib;$(SolutionDir)MfcExLib\ExLibs;$(SolutionDir)\=TbbLib\include;$(SolutionDir)\=DX_Include;$(SolutionDir)\=Include;$(SolutionDir)\=ZLIB;$(SolutionDir)\=boost;$(SolutionDir)\=TbbLib\include;$(SolutionDir)\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <Optimization>MaxSpeed</Optimization>
-      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <LanguageStandard>stdcpp14</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <MinimalRebuild>false</MinimalRebuild>
       <ExceptionHandling>Sync</ExceptionHandling>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <WarningLevel>Level1</WarningLevel>
-      <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;4250;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <ForcedIncludeFiles>C:\src\ep7\RanClientLib\stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
       <SDLCheck>false</SDLCheck>
       <ConformanceMode>false</ConformanceMode>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
-      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>C:\src\ep7\_bin\Release;C:\src\ep7\=Library;C:\src\ep7\=DX_Lib\x86;C:\src\ep7\=ZLIB;C:\src\ep7\=TbbLib\lib;C:\src\ep7\=boost\lib;C:\src\ep7\=Include;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)\=Library;$(SolutionDir)\=DX_Lib\x86;$(SolutionDir)\=ZLIB;$(SolutionDir)\=TbbLib\lib;$(SolutionDir)\=boost\lib;$(SolutionDir)\=Include;$(SolutionDir)\_bin\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LargeAddressAware>true</LargeAddressAware>
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
@@ -68,295 +64,295 @@
       <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
     </Lib>
     <ResourceCompile>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\src\ep7RanClientLib;C:\src\ep7RanClientLib\Interface;C:\src\ep7RanClientLib\G-Logic;C:\src\ep7netclientLib;C:\src\ep7netserverLib;C:\src\ep7enginelib\;C:\src\ep7enginelib\DxEffect\Single\;C:\src\ep7enginelib\Common;C:\src\ep7enginelib\Meshs;C:\src\ep7enginelib\Workspace;C:\src\ep7enginelib\Dxframe;C:\src\ep7enginelib\DxCommon9;C:\src\ep7enginelib\DxCommon;C:\src\ep7enginelib\DxOctree;C:\src\ep7enginelib\DxEffect;C:\src\ep7enginelib\DxEffect\EffAni;C:\src\ep7enginelib\G-Logic;C:\src\ep7enginelib\NaviMesh;C:\src\ep7EngineSoundLib\;C:\src\ep7EngineSoundLib\DxSound;C:\src\ep7=Include;C:\src\ep7\enginelib\DxEffect\EffProj;C:\src\ep7MfcExLib\;C:\src\ep7\enginelib\DxEffect\Char;C:\src\ep7\enginelib\DxEffect\EffKeep;C:\src\ep7\Vorbislib;C:\src\ep7\SQL\Include;C:\src\ep7\RanClientLib\NpcTalk;C:\src\ep7=DaumCrypt;C:\src\ep7\=zlib;C:\src\ep7MfcExLib\ExLibs;C:\src\ep7\=TbbLib\include;C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)RanClientLib;$(SolutionDir)RanClientLib\Interface;$(SolutionDir)RanClientLib\G-Logic;$(SolutionDir)netclientLib;$(SolutionDir)netserverLib;$(SolutionDir)enginelib\;$(SolutionDir)enginelib\DxEffect\Single\;$(SolutionDir)enginelib\Common;$(SolutionDir)enginelib\Meshs;$(SolutionDir)enginelib\Workspace;$(SolutionDir)enginelib\Dxframe;$(SolutionDir)enginelib\DxCommon9;$(SolutionDir)enginelib\DxCommon;$(SolutionDir)enginelib\DxOctree;$(SolutionDir)enginelib\DxEffect;$(SolutionDir)enginelib\DxEffect\EffAni;$(SolutionDir)enginelib\G-Logic;$(SolutionDir)enginelib\NaviMesh;$(SolutionDir)EngineSoundLib\;$(SolutionDir)EngineSoundLib\DxSound;$(SolutionDir)=Include;..\enginelib\DxEffect\EffProj;$(SolutionDir)MfcExLib\;..\enginelib\DxEffect\Char;..\enginelib\DxEffect\EffKeep;..\Vorbislib;..\SQL\Include;.\NpcTalk;$(SolutionDir)=DaumCrypt;..\=zlib;$(SolutionDir)MfcExLib\ExLibs;$(SolutionDir)\=TbbLib\include;$(SolutionDir)\=DX_Include;$(SolutionDir)\=Include;$(SolutionDir)\=ZLIB;$(SolutionDir)\=boost;$(SolutionDir)\=TbbLib\include;$(SolutionDir)\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="C:\src\ep7\DbActionLogic.cpp" />
-    <ClCompile Include="C:\src\ep7\DbActionLogicClub.cpp" />
-    <ClCompile Include="C:\src\ep7\DbActionLogicLog.cpp" />
-    <ClCompile Include="C:\src\ep7\DbActionLogicPet.cpp" />
-    <ClCompile Include="C:\src\ep7\DbActionLogicShop.cpp" />
-    <ClCompile Include="C:\src\ep7\DbActionLogicSMS.cpp" />
-    <ClCompile Include="C:\src\ep7\DbActionLogicVehicle.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLARoundSlot.cpp" />
-    <ClCompile Include="C:\src\ep7\GLCharDefine.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLInventory.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLLandMark.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLMapAxisInfo.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLMobSchedule.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLMoney.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLogicEx.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLogicExNPC.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLogixExPC.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPet.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSummon.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLVEHICLE.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\stl_Func.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharacter.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharacterAllianceMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharacterClubBattleMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharacterClubMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharacterConfrontMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharacterMiniGameMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharacterMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharacterQuestMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharacterSkill.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharacterSkillTarget.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharactorReq.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharClient.cpp" />
-    <ClCompile Include="C:\src\ep7\GLFactEffect.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLFriendClient.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLGaeaClient.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLLandManClient.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPartyClient.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLTradeClient.cpp" />
-    <ClCompile Include="C:\src\ep7\GLAnyPet.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPetClient.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPetClientMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPetClientReq.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCrowClient.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCrowRenList.cpp" />
-    <ClCompile Include="C:\src\ep7\GLAnySummon.cpp" />
-    <ClCompile Include="C:\src\ep7\GLAnySummonMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSummonClient.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSummonClientMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLMaterialClient.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLAutoLevel.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLAutoLevelMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLClubDeathMatch.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLEventProc.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLFreePK.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLGuidance.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSchoolFreePK.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLParty.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPartyField.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPartyFieldMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPartyMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLGaeaServer.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLGaeaServerMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLITEMLMT.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLLandMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLLandManSet.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLTrade.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCrow.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCrowGenerateReward.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCrowReAction.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCrowSkill.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCrowSkillTarget.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLChar.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharClubMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharEx.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharInvenMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharPMarketMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharQuest.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharQuestMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharSkillMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharStorageMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPetField.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPetFieldMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSummonField.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSummonFieldMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\GLSummonSkill.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLMaterial.cpp" />
-    <ClCompile Include="C:\src\ep7\NpcTalk\NpcDialogue.cpp" />
-    <ClCompile Include="C:\src\ep7\NpcTalk\NpcDialogueCase.cpp" />
-    <ClCompile Include="C:\src\ep7\NpcTalk\NpcDialogueSet.cpp" />
-    <ClCompile Include="C:\src\ep7\NpcTalk\NpcTalk.cpp" />
-    <ClCompile Include="C:\src\ep7\NpcTalk\NpcTalkCondition.cpp" />
-    <ClCompile Include="C:\src\ep7\NpcTalk\NpcTalkControl.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLAgentServer.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLAgentServerMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLAGLandMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharAG.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharAGClub.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLContrlPcMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLQuest.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLQuestMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLQuestPlay.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\Emoticon.cpp" />
-    <ClCompile Include="C:\src\ep7\GLBusData.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLBusList.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLBusStation.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharData.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCharDataLoad.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLClubMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCommentFile.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCrowData.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLCrowDataLoad.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLItem.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLItemDef.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLItemMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLItemMixMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLLevelFile.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLMapList.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLogicData.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLogicDataLoad.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLPrivateMarket.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSkill.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLStringTable.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLTaxiStation.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSchoolWar\GLSchoolWar.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSchoolWar\GLSchoolWarAgentMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSchoolWar\GLSchoolWarFieldMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSchoolWar\GLSchoolWarMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSuperiorWar\GLSuperiorWar.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSuperiorWar\GLSuperiorWarAgentMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSuperiorWar\GLSuperiorWarFieldMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSuperiorWar\GLSuperiorWarMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLItemLink\GLItemLink.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSchoolWarPVP\GLSchoolWarPVP.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSchoolWarPVP\GLSchoolWarPVPAgentMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSchoolWarPVP\GLSchoolWarPVPFieldMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLSchoolWarPVP\GLSchoolWarPVPMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLTowerWars\GLTowerWars.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLTowerWars\GLTowerWarsAgentMan.cpp" />
-    <ClCompile Include="C:\src\ep7\G-Logic\GLTowerWars\GLTowerWarsFieldMan.cpp" />
-    <ClCompile Include="C:\src\ep7\ClientApex.cpp" />
-    <ClCompile Include="C:\src\ep7\DxCharSham.cpp" />
-    <ClCompile Include="C:\src\ep7\DxGameStage.cpp" />
-    <ClCompile Include="C:\src\ep7\DxGlobalStage.cpp" />
-    <ClCompile Include="C:\src\ep7\dxincommand.cpp" />
-    <ClCompile Include="C:\src\ep7\DxLobyStage.cpp" />
-    <ClCompile Include="C:\src\ep7\DxParamSet.cpp" />
-    <ClCompile Include="C:\src\ep7\DxServerInstance.cpp" />
-    <ClCompile Include="C:\src\ep7\stdafx.cpp"><PrecompiledHeader>Use</PrecompiledHeader><PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile></ClCompile>
+    <ClCompile Include=".\DbActionLogic.cpp" />
+    <ClCompile Include=".\DbActionLogicClub.cpp" />
+    <ClCompile Include=".\DbActionLogicLog.cpp" />
+    <ClCompile Include=".\DbActionLogicPet.cpp" />
+    <ClCompile Include=".\DbActionLogicShop.cpp" />
+    <ClCompile Include=".\DbActionLogicSMS.cpp" />
+    <ClCompile Include=".\DbActionLogicVehicle.cpp" />
+    <ClCompile Include="G-Logic\GLARoundSlot.cpp" />
+    <ClCompile Include="GLCharDefine.cpp" />
+    <ClCompile Include="G-Logic\GLInventory.cpp" />
+    <ClCompile Include=".\G-Logic\GLLandMark.cpp" />
+    <ClCompile Include=".\G-Logic\GLMapAxisInfo.cpp" />
+    <ClCompile Include="G-Logic\GLMobSchedule.cpp" />
+    <ClCompile Include=".\G-Logic\GLMoney.cpp" />
+    <ClCompile Include="G-Logic\GLogicEx.cpp" />
+    <ClCompile Include="G-Logic\GLogicExNPC.cpp" />
+    <ClCompile Include="G-Logic\GLogixExPC.cpp" />
+    <ClCompile Include=".\G-Logic\GLPet.cpp" />
+    <ClCompile Include=".\G-Logic\GLSummon.cpp" />
+    <ClCompile Include=".\G-Logic\GLVEHICLE.cpp" />
+    <ClCompile Include="G-Logic\stl_Func.cpp" />
+    <ClCompile Include="G-Logic\GLCharacter.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharacterAllianceMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharacterClubBattleMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharacterClubMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharacterConfrontMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharacterMiniGameMsg.cpp" />
+    <ClCompile Include="G-Logic\GLCharacterMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharacterQuestMsg.cpp" />
+    <ClCompile Include="G-Logic\GLCharacterSkill.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharacterSkillTarget.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharactorReq.cpp" />
+    <ClCompile Include="G-Logic\GLCharClient.cpp" />
+    <ClCompile Include=".\GLFactEffect.cpp" />
+    <ClCompile Include=".\G-Logic\GLFriendClient.cpp" />
+    <ClCompile Include="G-Logic\GLGaeaClient.cpp" />
+    <ClCompile Include="G-Logic\GLLandManClient.cpp" />
+    <ClCompile Include=".\G-Logic\GLPartyClient.cpp" />
+    <ClCompile Include=".\G-Logic\GLTradeClient.cpp" />
+    <ClCompile Include=".\GLAnyPet.cpp" />
+    <ClCompile Include=".\G-Logic\GLPetClient.cpp" />
+    <ClCompile Include=".\G-Logic\GLPetClientMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLPetClientReq.cpp" />
+    <ClCompile Include="G-Logic\GLCrowClient.cpp" />
+    <ClCompile Include="G-Logic\GLCrowRenList.cpp" />
+    <ClCompile Include=".\GLAnySummon.cpp" />
+    <ClCompile Include=".\GLAnySummonMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLSummonClient.cpp" />
+    <ClCompile Include=".\G-Logic\GLSummonClientMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLMaterialClient.cpp" />
+    <ClCompile Include=".\G-Logic\GLAutoLevel.cpp" />
+    <ClCompile Include=".\G-Logic\GLAutoLevelMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLClubDeathMatch.cpp" />
+    <ClCompile Include=".\G-Logic\GLEventProc.cpp" />
+    <ClCompile Include=".\G-Logic\GLFreePK.cpp" />
+    <ClCompile Include=".\G-Logic\GLGuidance.cpp" />
+    <ClCompile Include=".\G-Logic\GLSchoolFreePK.cpp" />
+    <ClCompile Include=".\G-Logic\GLParty.cpp" />
+    <ClCompile Include=".\G-Logic\GLPartyField.cpp" />
+    <ClCompile Include=".\G-Logic\GLPartyFieldMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLPartyMan.cpp" />
+    <ClCompile Include="G-Logic\GLGaeaServer.cpp" />
+    <ClCompile Include=".\G-Logic\GLGaeaServerMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLITEMLMT.cpp" />
+    <ClCompile Include="G-Logic\GLLandMan.cpp" />
+    <ClCompile Include="G-Logic\GLLandManSet.cpp" />
+    <ClCompile Include=".\G-Logic\GLTrade.cpp" />
+    <ClCompile Include="G-Logic\GLCrow.cpp" />
+    <ClCompile Include=".\G-Logic\GLCrowGenerateReward.cpp" />
+    <ClCompile Include=".\G-Logic\GLCrowReAction.cpp" />
+    <ClCompile Include=".\G-Logic\GLCrowSkill.cpp" />
+    <ClCompile Include=".\G-Logic\GLCrowSkillTarget.cpp" />
+    <ClCompile Include="G-Logic\GLChar.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharClubMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharEx.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharInvenMsg.cpp" />
+    <ClCompile Include="G-Logic\GLCharMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharPMarketMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharQuest.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharQuestMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharSkillMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharStorageMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLPetField.cpp" />
+    <ClCompile Include=".\G-Logic\GLPetFieldMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLSummonField.cpp" />
+    <ClCompile Include=".\G-Logic\GLSummonFieldMsg.cpp" />
+    <ClCompile Include=".\GLSummonSkill.cpp" />
+    <ClCompile Include=".\G-Logic\GLMaterial.cpp" />
+    <ClCompile Include=".\NpcTalk\NpcDialogue.cpp" />
+    <ClCompile Include=".\NpcTalk\NpcDialogueCase.cpp" />
+    <ClCompile Include=".\NpcTalk\NpcDialogueSet.cpp" />
+    <ClCompile Include=".\NpcTalk\NpcTalk.cpp" />
+    <ClCompile Include=".\NpcTalk\NpcTalkCondition.cpp" />
+    <ClCompile Include=".\NpcTalk\NpcTalkControl.cpp" />
+    <ClCompile Include=".\G-Logic\GLAgentServer.cpp" />
+    <ClCompile Include=".\G-Logic\GLAgentServerMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLAGLandMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharAG.cpp" />
+    <ClCompile Include=".\G-Logic\GLCharAGClub.cpp" />
+    <ClCompile Include=".\G-Logic\GLContrlPcMsg.cpp" />
+    <ClCompile Include=".\G-Logic\GLQuest.cpp" />
+    <ClCompile Include=".\G-Logic\GLQuestMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLQuestPlay.cpp" />
+    <ClCompile Include=".\G-Logic\Emoticon.cpp" />
+    <ClCompile Include=".\GLBusData.cpp" />
+    <ClCompile Include=".\G-Logic\GLBusList.cpp" />
+    <ClCompile Include=".\G-Logic\GLBusStation.cpp" />
+    <ClCompile Include="G-Logic\GLCharData.cpp" />
+    <ClCompile Include="G-Logic\GLCharDataLoad.cpp" />
+    <ClCompile Include=".\G-Logic\GLClubMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLCommentFile.cpp" />
+    <ClCompile Include="G-Logic\GLCrowData.cpp" />
+    <ClCompile Include="G-Logic\GLCrowDataLoad.cpp" />
+    <ClCompile Include="G-Logic\GLItem.cpp" />
+    <ClCompile Include="G-Logic\GLItemDef.cpp" />
+    <ClCompile Include="G-Logic\GLItemMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLItemMixMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLLevelFile.cpp" />
+    <ClCompile Include="G-Logic\GLMapList.cpp" />
+    <ClCompile Include="G-Logic\GLogicData.cpp" />
+    <ClCompile Include="G-Logic\GLogicDataLoad.cpp" />
+    <ClCompile Include=".\G-Logic\GLPrivateMarket.cpp" />
+    <ClCompile Include="G-Logic\GLSkill.cpp" />
+    <ClCompile Include=".\G-Logic\GLStringTable.cpp" />
+    <ClCompile Include=".\G-Logic\GLTaxiStation.cpp" />
+    <ClCompile Include=".\G-Logic\GLSchoolWar\GLSchoolWar.cpp" />
+    <ClCompile Include=".\G-Logic\GLSchoolWar\GLSchoolWarAgentMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLSchoolWar\GLSchoolWarFieldMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLSchoolWar\GLSchoolWarMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLSuperiorWar\GLSuperiorWar.cpp" />
+    <ClCompile Include=".\G-Logic\GLSuperiorWar\GLSuperiorWarAgentMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLSuperiorWar\GLSuperiorWarFieldMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLSuperiorWar\GLSuperiorWarMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLItemLink\GLItemLink.cpp" />
+    <ClCompile Include=".\G-Logic\GLSchoolWarPVP\GLSchoolWarPVP.cpp" />
+    <ClCompile Include=".\G-Logic\GLSchoolWarPVP\GLSchoolWarPVPAgentMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLSchoolWarPVP\GLSchoolWarPVPFieldMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLSchoolWarPVP\GLSchoolWarPVPMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLTowerWars\GLTowerWars.cpp" />
+    <ClCompile Include=".\G-Logic\GLTowerWars\GLTowerWarsAgentMan.cpp" />
+    <ClCompile Include=".\G-Logic\GLTowerWars\GLTowerWarsFieldMan.cpp" />
+    <ClCompile Include=".\ClientApex.cpp" />
+    <ClCompile Include="DxCharSham.cpp" />
+    <ClCompile Include="DxGameStage.cpp" />
+    <ClCompile Include="DxGlobalStage.cpp" />
+    <ClCompile Include=".\dxincommand.cpp" />
+    <ClCompile Include="DxLobyStage.cpp" />
+    <ClCompile Include="DxParamSet.cpp" />
+    <ClCompile Include="DxServerInstance.cpp" />
+    <ClCompile Include="stdafx.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\src\ep7\DbActionLogic.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLARoundSlot.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCharDefine.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLInventory.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLLandMark.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLMapAxisInfo.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLMobSchedule.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLMoney.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLogicEx.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLPet.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLStrikeM.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSummon.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLVEHICLE.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCharacter.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCharClient.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCOPY.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLFactEffect.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLFriendClient.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLGaeaClient.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLLandManClient.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLPartyClient.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLTradeClient.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\stl_Func.h" />
-    <ClInclude Include="C:\src\ep7\GLAnyPet.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLPetClient.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCrowClient.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCrowRenList.h" />
-    <ClInclude Include="C:\src\ep7\GLAnySummon.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSummonClient.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLMaterialClient.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLACTOR.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLAutoLevel.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLAutoLevelMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLClubDeathMatch.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLEventProc.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLFreePK.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLGuidance.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSchoolFreePK.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLParty.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLPartyField.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLPartyFieldMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLPartyMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLGaeaServer.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLITEMLMT.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLLandMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLTrade.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCrow.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLChar.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLPetField.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSummonField.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLMaterial.h" />
-    <ClInclude Include="C:\src\ep7\NpcTalk\NpcDialogue.h" />
-    <ClInclude Include="C:\src\ep7\NpcTalk\NpcDialogueCase.h" />
-    <ClInclude Include="C:\src\ep7\NpcTalk\NpcDialogueSet.h" />
-    <ClInclude Include="C:\src\ep7\NpcTalk\NpcTalk.h" />
-    <ClInclude Include="C:\src\ep7\NpcTalk\NpcTalkCondition.h" />
-    <ClInclude Include="C:\src\ep7\NpcTalk\NpcTalkControl.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLAgentServer.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLAGLandMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCharAG.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlBaseMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlCharJoinMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlClubMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlConflictMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlCrowMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlFriendMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlInDunMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlInvenMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlNpcMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlPartyMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlPcMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlPetMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlPrivateMarket.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlQuestMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlServerMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlSkillMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlSummonMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlTradeMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLQuest.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLQuestMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLQuestPlay.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\Emoticon.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLBusData.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLBusList.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLBusStation.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCDMDefine.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCharData.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLClubMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCommentFile.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLCrowData.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLItem.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLItemDef.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLItemMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLItemMixMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLLevelFile.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLMapList.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLogicData.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLPrivateMarket.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSkill.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLStringTable.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLTaxiStation.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlSchoolWarMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSchoolWar\GLSchoolWar.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSchoolWar\GLSchoolWarData.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSchoolWar\GLSchoolWarMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlSuperiorWarMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSuperiorWar\GLSuperiorWar.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSuperiorWar\GLSuperiorWarData.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSuperiorWar\GLSuperiorWarMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLItemLink\GLItemLink.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlSchoolWarPVPMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSchoolWarPVP\GLSchoolWarPVP.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSchoolWarPVP\GLSchoolWarPVPData.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLSchoolWarPVP\GLSchoolWarPVPMan.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlViewCharItemMsg.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLContrlTowerWars.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLTowerWars\GLTowerWars.h" />
-    <ClInclude Include="C:\src\ep7\ClientApex.h" />
-    <ClInclude Include="C:\src\ep7\DxCharSham.h" />
-    <ClInclude Include="C:\src\ep7\DxGameStage.h" />
-    <ClInclude Include="C:\src\ep7\DxGlobalStage.h" />
-    <ClInclude Include="C:\src\ep7\dxincommand.h" />
-    <ClInclude Include="C:\src\ep7\DxLobyStage.h" />
-    <ClInclude Include="C:\src\ep7\DxParamSet.h" />
-    <ClInclude Include="C:\src\ep7\DxServerInstance.h" />
-    <ClInclude Include="C:\src\ep7\DxStage.h" />
-    <ClInclude Include="C:\src\ep7\G-Logic\GLTowerWarsDefine.h" />
-    <ClInclude Include="C:\src\ep7\stdafx.h" />
+    <ClInclude Include=".\DbActionLogic.h" />
+    <ClInclude Include="G-Logic\GLARoundSlot.h" />
+    <ClInclude Include="G-Logic\GLCharDefine.h" />
+    <ClInclude Include="G-Logic\GLInventory.h" />
+    <ClInclude Include=".\G-Logic\GLLandMark.h" />
+    <ClInclude Include=".\G-Logic\GLMapAxisInfo.h" />
+    <ClInclude Include="G-Logic\GLMobSchedule.h" />
+    <ClInclude Include="G-Logic\GLMoney.h" />
+    <ClInclude Include="G-Logic\GLogicEx.h" />
+    <ClInclude Include=".\G-Logic\GLPet.h" />
+    <ClInclude Include="G-Logic\GLStrikeM.h" />
+    <ClInclude Include=".\G-Logic\GLSummon.h" />
+    <ClInclude Include=".\G-Logic\GLVEHICLE.h" />
+    <ClInclude Include="G-Logic\GLCharacter.h" />
+    <ClInclude Include="G-Logic\GLCharClient.h" />
+    <ClInclude Include="G-Logic\GLCOPY.h" />
+    <ClInclude Include=".\G-Logic\GLFactEffect.h" />
+    <ClInclude Include=".\G-Logic\GLFriendClient.h" />
+    <ClInclude Include="G-Logic\GLGaeaClient.h" />
+    <ClInclude Include="G-Logic\GLLandManClient.h" />
+    <ClInclude Include=".\G-Logic\GLPartyClient.h" />
+    <ClInclude Include=".\G-Logic\GLTradeClient.h" />
+    <ClInclude Include="G-Logic\stl_Func.h" />
+    <ClInclude Include=".\GLAnyPet.h" />
+    <ClInclude Include=".\G-Logic\GLPetClient.h" />
+    <ClInclude Include="G-Logic\GLCrowClient.h" />
+    <ClInclude Include="G-Logic\GLCrowRenList.h" />
+    <ClInclude Include=".\GLAnySummon.h" />
+    <ClInclude Include=".\G-Logic\GLSummonClient.h" />
+    <ClInclude Include=".\G-Logic\GLMaterialClient.h" />
+    <ClInclude Include="G-Logic\GLACTOR.h" />
+    <ClInclude Include=".\G-Logic\GLAutoLevel.h" />
+    <ClInclude Include=".\G-Logic\GLAutoLevelMan.h" />
+    <ClInclude Include=".\G-Logic\GLClubDeathMatch.h" />
+    <ClInclude Include=".\G-Logic\GLEventProc.h" />
+    <ClInclude Include=".\G-Logic\GLFreePK.h" />
+    <ClInclude Include=".\G-Logic\GLGuidance.h" />
+    <ClInclude Include=".\G-Logic\GLSchoolFreePK.h" />
+    <ClInclude Include=".\G-Logic\GLParty.h" />
+    <ClInclude Include=".\G-Logic\GLPartyField.h" />
+    <ClInclude Include=".\G-Logic\GLPartyFieldMan.h" />
+    <ClInclude Include=".\G-Logic\GLPartyMan.h" />
+    <ClInclude Include="G-Logic\GLGaeaServer.h" />
+    <ClInclude Include=".\G-Logic\GLITEMLMT.h" />
+    <ClInclude Include="G-Logic\GLLandMan.h" />
+    <ClInclude Include=".\G-Logic\GLTrade.h" />
+    <ClInclude Include="G-Logic\GLCrow.h" />
+    <ClInclude Include="G-Logic\GLChar.h" />
+    <ClInclude Include=".\G-Logic\GLPetField.h" />
+    <ClInclude Include=".\G-Logic\GLSummonField.h" />
+    <ClInclude Include=".\G-Logic\GLMaterial.h" />
+    <ClInclude Include=".\NpcTalk\NpcDialogue.h" />
+    <ClInclude Include=".\NpcTalk\NpcDialogueCase.h" />
+    <ClInclude Include=".\NpcTalk\NpcDialogueSet.h" />
+    <ClInclude Include=".\NpcTalk\NpcTalk.h" />
+    <ClInclude Include=".\NpcTalk\NpcTalkCondition.h" />
+    <ClInclude Include=".\NpcTalk\NpcTalkControl.h" />
+    <ClInclude Include=".\G-Logic\GLAgentServer.h" />
+    <ClInclude Include=".\G-Logic\GLAGLandMan.h" />
+    <ClInclude Include=".\G-Logic\GLCharAG.h" />
+    <ClInclude Include=".\G-Logic\GLContrlBaseMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlCharJoinMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlClubMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlConflictMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlCrowMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlFriendMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlInDunMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlInvenMsg.h" />
+    <ClInclude Include="G-Logic\GLContrlMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlNpcMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlPartyMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlPcMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlPetMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlPrivateMarket.h" />
+    <ClInclude Include=".\G-Logic\GLContrlQuestMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlServerMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlSkillMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlSummonMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlTradeMsg.h" />
+    <ClInclude Include=".\G-Logic\GLQuest.h" />
+    <ClInclude Include=".\G-Logic\GLQuestMan.h" />
+    <ClInclude Include=".\G-Logic\GLQuestPlay.h" />
+    <ClInclude Include=".\G-Logic\Emoticon.h" />
+    <ClInclude Include=".\G-Logic\GLBusData.h" />
+    <ClInclude Include=".\G-Logic\GLBusList.h" />
+    <ClInclude Include=".\G-Logic\GLBusStation.h" />
+    <ClInclude Include=".\G-Logic\GLCDMDefine.h" />
+    <ClInclude Include="G-Logic\GLCharData.h" />
+    <ClInclude Include=".\G-Logic\GLClubMan.h" />
+    <ClInclude Include=".\G-Logic\GLCommentFile.h" />
+    <ClInclude Include="G-Logic\GLCrowData.h" />
+    <ClInclude Include="G-Logic\GLItem.h" />
+    <ClInclude Include="G-Logic\GLItemDef.h" />
+    <ClInclude Include="G-Logic\GLItemMan.h" />
+    <ClInclude Include=".\G-Logic\GLItemMixMan.h" />
+    <ClInclude Include=".\G-Logic\GLLevelFile.h" />
+    <ClInclude Include="G-Logic\GLMapList.h" />
+    <ClInclude Include="G-Logic\GLogicData.h" />
+    <ClInclude Include=".\G-Logic\GLPrivateMarket.h" />
+    <ClInclude Include="G-Logic\GLSkill.h" />
+    <ClInclude Include=".\G-Logic\GLStringTable.h" />
+    <ClInclude Include=".\G-Logic\GLTaxiStation.h" />
+    <ClInclude Include=".\G-Logic\GLContrlSchoolWarMsg.h" />
+    <ClInclude Include=".\G-Logic\GLSchoolWar\GLSchoolWar.h" />
+    <ClInclude Include=".\G-Logic\GLSchoolWar\GLSchoolWarData.h" />
+    <ClInclude Include=".\G-Logic\GLSchoolWar\GLSchoolWarMan.h" />
+    <ClInclude Include=".\G-Logic\GLContrlSuperiorWarMsg.h" />
+    <ClInclude Include=".\G-Logic\GLSuperiorWar\GLSuperiorWar.h" />
+    <ClInclude Include=".\G-Logic\GLSuperiorWar\GLSuperiorWarData.h" />
+    <ClInclude Include=".\G-Logic\GLSuperiorWar\GLSuperiorWarMan.h" />
+    <ClInclude Include=".\G-Logic\GLItemLink\GLItemLink.h" />
+    <ClInclude Include=".\G-Logic\GLContrlSchoolWarPVPMsg.h" />
+    <ClInclude Include=".\G-Logic\GLSchoolWarPVP\GLSchoolWarPVP.h" />
+    <ClInclude Include=".\G-Logic\GLSchoolWarPVP\GLSchoolWarPVPData.h" />
+    <ClInclude Include=".\G-Logic\GLSchoolWarPVP\GLSchoolWarPVPMan.h" />
+    <ClInclude Include=".\G-Logic\GLContrlViewCharItemMsg.h" />
+    <ClInclude Include=".\G-Logic\GLContrlTowerWars.h" />
+    <ClInclude Include=".\G-Logic\GLTowerWars\GLTowerWars.h" />
+    <ClInclude Include=".\ClientApex.h" />
+    <ClInclude Include="DxCharSham.h" />
+    <ClInclude Include="DxGameStage.h" />
+    <ClInclude Include="DxGlobalStage.h" />
+    <ClInclude Include=".\dxincommand.h" />
+    <ClInclude Include="DxLobyStage.h" />
+    <ClInclude Include="DxParamSet.h" />
+    <ClInclude Include="DxServerInstance.h" />
+    <ClInclude Include="DxStage.h" />
+    <ClInclude Include=".\G-Logic\GLTowerWarsDefine.h" />
+    <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="C:\src\ep7\ReadMe.txt" />
+    <Text Include="ReadMe.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

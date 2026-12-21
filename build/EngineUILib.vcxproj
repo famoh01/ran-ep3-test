@@ -25,41 +25,37 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup>
     <TargetName>EngineUILib</TargetName>
-    <OutDir>C:\src\ep7\_bin\$(Configuration)\</OutDir>
-    <IntDir>C:\src\ep7\_obj\EngineUILib\$(Configuration)\</IntDir>
+    <OutDir>$(SolutionDir)_bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)_obj\EngineUILib\$(Configuration)\</IntDir>
     <LinkIncremental>false</LinkIncremental>
     <GenerateManifest>true</GenerateManifest>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\src\ep7\EngineUILib;C:\src\ep7\enginelib\Common;C:\src\ep7\enginelib\Meshs;C:\src\ep7\enginelib\Workspace;C:\src\ep7\enginelib\Dxframe;C:\src\ep7\enginelib\DxCommon;C:\src\ep7\enginelib\DxCommon9;C:\src\ep7\enginelib\DxOctree;C:\src\ep7\enginelib\DxEffect;C:\src\ep7\enginelib\DxEffect\Single;C:\src\ep7\enginelib\G-Logic;C:\src\ep7\enginelib\NaviMesh;C:\src\ep7\enginelib\DxEffect\Char;C:\src\ep7\enginelib\DxEffect\EffAni;C:\src\ep7\enginelib\DxEffect\EffProj;C:\src\ep7\enginelib\DxEffect\EffKeep;C:\src\ep7\RanClientLib\Interface;C:\src\ep7\Vorbislib;C:\src\ep7\=Include;C:\src\ep7\=zlib;C:\src\ep7\RanClientLib\G-Logic;C:\src\ep7\netclientLib;C:\src\ep7\MfcExLib;C:\src\ep7\MfcExLib\ExLibs;C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.\;..\enginelib\Common;..\enginelib\Meshs;..\enginelib\Workspace;..\enginelib\Dxframe;..\enginelib\DxCommon;..\enginelib\DxCommon9;..\enginelib\DxOctree;..\enginelib\DxEffect;..\enginelib\DxEffect\Single;..\enginelib\G-Logic;..\enginelib\NaviMesh;..\enginelib\DxEffect\Char;..\enginelib\DxEffect\EffAni;..\enginelib\DxEffect\EffProj;..\enginelib\DxEffect\EffKeep;..\RanClientLib\Interface;..\Vorbislib;..\=Include;..\=zlib;..\RanClientLib\G-Logic;..\netclientLib;..\MfcExLib;..\MfcExLib\ExLibs;$(SolutionDir)\=DX_Include;$(SolutionDir)\=Include;$(SolutionDir)\=ZLIB;$(SolutionDir)\=boost;$(SolutionDir)\=TbbLib\include;$(SolutionDir)\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <Optimization>MaxSpeed</Optimization>
-      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <LanguageStandard>stdcpp14</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <MinimalRebuild>false</MinimalRebuild>
       <ExceptionHandling>Sync</ExceptionHandling>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <WarningLevel>Level1</WarningLevel>
-      <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;4250;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <ForcedIncludeFiles>C:\src\ep7\EngineUILib\stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
       <SDLCheck>false</SDLCheck>
       <ConformanceMode>false</ConformanceMode>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
-      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>C:\src\ep7\_bin\Release;C:\src\ep7\=Library;C:\src\ep7\=DX_Lib\x86;C:\src\ep7\=ZLIB;C:\src\ep7\=TbbLib\lib;C:\src\ep7\=boost\lib;C:\src\ep7\=Include;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)\=Library;$(SolutionDir)\=DX_Lib\x86;$(SolutionDir)\=ZLIB;$(SolutionDir)\=TbbLib\lib;$(SolutionDir)\=boost\lib;$(SolutionDir)\=Include;$(SolutionDir)\_bin\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LargeAddressAware>true</LargeAddressAware>
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
@@ -68,111 +64,111 @@
       <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
     </Lib>
     <ResourceCompile>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\src\ep7\EngineUILib;C:\src\ep7\enginelib\Common;C:\src\ep7\enginelib\Meshs;C:\src\ep7\enginelib\Workspace;C:\src\ep7\enginelib\Dxframe;C:\src\ep7\enginelib\DxCommon;C:\src\ep7\enginelib\DxCommon9;C:\src\ep7\enginelib\DxOctree;C:\src\ep7\enginelib\DxEffect;C:\src\ep7\enginelib\DxEffect\Single;C:\src\ep7\enginelib\G-Logic;C:\src\ep7\enginelib\NaviMesh;C:\src\ep7\enginelib\DxEffect\Char;C:\src\ep7\enginelib\DxEffect\EffAni;C:\src\ep7\enginelib\DxEffect\EffProj;C:\src\ep7\enginelib\DxEffect\EffKeep;C:\src\ep7\RanClientLib\Interface;C:\src\ep7\Vorbislib;C:\src\ep7\=Include;C:\src\ep7\=zlib;C:\src\ep7\RanClientLib\G-Logic;C:\src\ep7\netclientLib;C:\src\ep7\MfcExLib;C:\src\ep7\MfcExLib\ExLibs;C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.\;..\enginelib\Common;..\enginelib\Meshs;..\enginelib\Workspace;..\enginelib\Dxframe;..\enginelib\DxCommon;..\enginelib\DxCommon9;..\enginelib\DxOctree;..\enginelib\DxEffect;..\enginelib\DxEffect\Single;..\enginelib\G-Logic;..\enginelib\NaviMesh;..\enginelib\DxEffect\Char;..\enginelib\DxEffect\EffAni;..\enginelib\DxEffect\EffProj;..\enginelib\DxEffect\EffKeep;..\RanClientLib\Interface;..\Vorbislib;..\=Include;..\=zlib;..\RanClientLib\G-Logic;..\netclientLib;..\MfcExLib;..\MfcExLib\ExLibs;$(SolutionDir)\=DX_Include;$(SolutionDir)\=Include;$(SolutionDir)\=ZLIB;$(SolutionDir)\=boost;$(SolutionDir)\=TbbLib\include;$(SolutionDir)\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="C:\src\ep7\GUInterface\UIDebugSet.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIMan.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIManBasic.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIControlDefine.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIControlMessage.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\GameTextLoader.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\InterfaceCfg.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\InterfaceCfgXml.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\RanXML.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\RanXMLParser.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\tinyxml.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\tinyxmlerror.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\tinyxmlparser.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIControlContainer.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIFocusContainer.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIMessageQueue.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIWindow.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIWindowTitle.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIWindowBody.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIModal.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\Cursor.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicScrollBar.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicScrollThumbFrame.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicScrollThumbFrameUpdate.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicScrollThumb.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicTextBox.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicTextBoxEtch.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicTextBoxSimple.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicProgressBar.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIEditBoxMan.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIEditBox.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicCarrat.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIMultiEditBox.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIEditBox_Dx9.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIEditBoxIME_Dx9.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicButton.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UITextUtil.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicTree.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicTreeNode.cpp" />
-    <ClCompile Include="C:\src\ep7\guinterface\BasicAnimationBox.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIControl.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIControlEx.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIControlUpdate.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIGroup.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIGroupBasic.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIGroupParentFunc.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIRenderQueue.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\UIKeyCheck.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\PositionKeeper.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicButtonRadio.cpp" />
-    <ClCompile Include="C:\src\ep7\GUInterface\BasicButtonText.cpp" />
-    <ClCompile Include="C:\src\ep7\stdafx.cpp" />
+    <ClCompile Include=".\GUInterface\UIDebugSet.cpp" />
+    <ClCompile Include=".\GUInterface\UIMan.cpp" />
+    <ClCompile Include=".\GUInterface\UIManBasic.cpp" />
+    <ClCompile Include=".\GUInterface\UIControlDefine.cpp" />
+    <ClCompile Include=".\GUInterface\UIControlMessage.cpp" />
+    <ClCompile Include=".\GUInterface\GameTextLoader.cpp" />
+    <ClCompile Include=".\GUInterface\InterfaceCfg.cpp" />
+    <ClCompile Include=".\GUInterface\InterfaceCfgXml.cpp" />
+    <ClCompile Include=".\GUInterface\RanXML.cpp" />
+    <ClCompile Include=".\GUInterface\RanXMLParser.cpp" />
+    <ClCompile Include=".\GUInterface\tinyxml.cpp" />
+    <ClCompile Include=".\GUInterface\tinyxmlerror.cpp" />
+    <ClCompile Include=".\GUInterface\tinyxmlparser.cpp" />
+    <ClCompile Include=".\GUInterface\UIControlContainer.cpp" />
+    <ClCompile Include=".\GUInterface\UIFocusContainer.cpp" />
+    <ClCompile Include=".\GUInterface\UIMessageQueue.cpp" />
+    <ClCompile Include=".\GUInterface\UIWindow.cpp" />
+    <ClCompile Include=".\GUInterface\UIWindowTitle.cpp" />
+    <ClCompile Include=".\GUInterface\UIWindowBody.cpp" />
+    <ClCompile Include=".\GUInterface\UIModal.cpp" />
+    <ClCompile Include=".\GUInterface\Cursor.cpp" />
+    <ClCompile Include=".\GUInterface\BasicScrollBar.cpp" />
+    <ClCompile Include=".\GUInterface\BasicScrollThumbFrame.cpp" />
+    <ClCompile Include=".\GUInterface\BasicScrollThumbFrameUpdate.cpp" />
+    <ClCompile Include=".\GUInterface\BasicScrollThumb.cpp" />
+    <ClCompile Include=".\GUInterface\BasicTextBox.cpp" />
+    <ClCompile Include=".\GUInterface\BasicTextBoxEtch.cpp" />
+    <ClCompile Include=".\GUInterface\BasicTextBoxSimple.cpp" />
+    <ClCompile Include=".\GUInterface\BasicProgressBar.cpp" />
+    <ClCompile Include=".\GUInterface\UIEditBoxMan.cpp" />
+    <ClCompile Include=".\GUInterface\UIEditBox.cpp" />
+    <ClCompile Include=".\GUInterface\BasicCarrat.cpp" />
+    <ClCompile Include=".\GUInterface\UIMultiEditBox.cpp" />
+    <ClCompile Include=".\GUInterface\UIEditBox_Dx9.cpp" />
+    <ClCompile Include=".\GUInterface\UIEditBoxIME_Dx9.cpp" />
+    <ClCompile Include=".\GUInterface\BasicButton.cpp" />
+    <ClCompile Include=".\GUInterface\UITextUtil.cpp" />
+    <ClCompile Include=".\GUInterface\BasicTree.cpp" />
+    <ClCompile Include=".\GUInterface\BasicTreeNode.cpp" />
+    <ClCompile Include=".\guinterface\BasicAnimationBox.cpp" />
+    <ClCompile Include=".\GUInterface\UIControl.cpp" />
+    <ClCompile Include=".\GUInterface\UIControlEx.cpp" />
+    <ClCompile Include=".\GUInterface\UIControlUpdate.cpp" />
+    <ClCompile Include=".\GUInterface\UIGroup.cpp" />
+    <ClCompile Include=".\GUInterface\UIGroupBasic.cpp" />
+    <ClCompile Include=".\GUInterface\UIGroupParentFunc.cpp" />
+    <ClCompile Include=".\GUInterface\UIRenderQueue.cpp" />
+    <ClCompile Include=".\GUInterface\UIKeyCheck.cpp" />
+    <ClCompile Include=".\GUInterface\PositionKeeper.cpp" />
+    <ClCompile Include=".\GUInterface\BasicButtonRadio.cpp" />
+    <ClCompile Include=".\GUInterface\BasicButtonText.cpp" />
+    <ClCompile Include=".\stdafx.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\src\ep7\GUInterface\UIDebugSet.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIMan.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIControlDefine.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIControlMessage.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIDataType.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\GameTextLoader.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\InterfaceCfg.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\InterfaceCfgXml.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\RanXML.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\RanXMLParser.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\tinyxml.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIControlContainer.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIFocusContainer.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIMessageQueue.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIWindow.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIWindowTitle.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIWindowBody.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIModal.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\Cursor.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicScrollBar.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicScrollThumbFrame.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicScrollThumb.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicTextBox.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicProgressBar.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIEditBoxMan.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIEditBox.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicCarrat.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIMultiEditBox.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIEditBox_Dx9.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIEditBoxIME_Dx9.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicButton.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UITextUtil.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicTree.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicTreeNode.h" />
-    <ClInclude Include="C:\src\ep7\guinterface\BasicAnimationBox.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIControl.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIGroup.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIRenderQueue.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\UIKeyCheck.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\PositionKeeper.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicButtonRadio.h" />
-    <ClInclude Include="C:\src\ep7\GUInterface\BasicButtonText.h" />
-    <ClInclude Include="C:\src\ep7\stdafx.h" />
+    <ClInclude Include=".\GUInterface\UIDebugSet.h" />
+    <ClInclude Include=".\GUInterface\UIMan.h" />
+    <ClInclude Include=".\GUInterface\UIControlDefine.h" />
+    <ClInclude Include=".\GUInterface\UIControlMessage.h" />
+    <ClInclude Include=".\GUInterface\UIDataType.h" />
+    <ClInclude Include=".\GUInterface\GameTextLoader.h" />
+    <ClInclude Include=".\GUInterface\InterfaceCfg.h" />
+    <ClInclude Include=".\GUInterface\InterfaceCfgXml.h" />
+    <ClInclude Include=".\GUInterface\RanXML.h" />
+    <ClInclude Include=".\GUInterface\RanXMLParser.h" />
+    <ClInclude Include=".\GUInterface\tinyxml.h" />
+    <ClInclude Include=".\GUInterface\UIControlContainer.h" />
+    <ClInclude Include=".\GUInterface\UIFocusContainer.h" />
+    <ClInclude Include=".\GUInterface\UIMessageQueue.h" />
+    <ClInclude Include=".\GUInterface\UIWindow.h" />
+    <ClInclude Include=".\GUInterface\UIWindowTitle.h" />
+    <ClInclude Include=".\GUInterface\UIWindowBody.h" />
+    <ClInclude Include=".\GUInterface\UIModal.h" />
+    <ClInclude Include=".\GUInterface\Cursor.h" />
+    <ClInclude Include=".\GUInterface\BasicScrollBar.h" />
+    <ClInclude Include=".\GUInterface\BasicScrollThumbFrame.h" />
+    <ClInclude Include=".\GUInterface\BasicScrollThumb.h" />
+    <ClInclude Include=".\GUInterface\BasicTextBox.h" />
+    <ClInclude Include=".\GUInterface\BasicProgressBar.h" />
+    <ClInclude Include=".\GUInterface\UIEditBoxMan.h" />
+    <ClInclude Include=".\GUInterface\UIEditBox.h" />
+    <ClInclude Include=".\GUInterface\BasicCarrat.h" />
+    <ClInclude Include=".\GUInterface\UIMultiEditBox.h" />
+    <ClInclude Include=".\GUInterface\UIEditBox_Dx9.h" />
+    <ClInclude Include=".\GUInterface\UIEditBoxIME_Dx9.h" />
+    <ClInclude Include=".\GUInterface\BasicButton.h" />
+    <ClInclude Include=".\GUInterface\UITextUtil.h" />
+    <ClInclude Include=".\GUInterface\BasicTree.h" />
+    <ClInclude Include=".\GUInterface\BasicTreeNode.h" />
+    <ClInclude Include=".\guinterface\BasicAnimationBox.h" />
+    <ClInclude Include=".\GUInterface\UIControl.h" />
+    <ClInclude Include=".\GUInterface\UIGroup.h" />
+    <ClInclude Include=".\GUInterface\UIRenderQueue.h" />
+    <ClInclude Include=".\GUInterface\UIKeyCheck.h" />
+    <ClInclude Include=".\GUInterface\PositionKeeper.h" />
+    <ClInclude Include=".\GUInterface\BasicButtonRadio.h" />
+    <ClInclude Include=".\GUInterface\BasicButtonText.h" />
+    <ClInclude Include=".\stdafx.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="C:\src\ep7\ReadMe.txt" />
+    <Text Include=".\ReadMe.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

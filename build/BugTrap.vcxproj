@@ -24,174 +24,170 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup>
     <TargetName>BugTrap</TargetName>
-    <OutDir>C:\src\ep7\_bin\$(Configuration)\</OutDir>
-    <IntDir>C:\src\ep7\_obj\BugTrap\$(Configuration)\</IntDir>
+    <OutDir>$(SolutionDir)_bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)_obj\BugTrap\$(Configuration)\</IntDir>
     <LinkIncremental>false</LinkIncremental>
     <GenerateManifest>true</GenerateManifest>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;BUGTRAP_EXPORTS;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)\=DX_Include;$(SolutionDir)\=Include;$(SolutionDir)\=ZLIB;$(SolutionDir)\=boost;$(SolutionDir)\=TbbLib\include;$(SolutionDir)\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;BUGTRAP_EXPORTS;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <Optimization>MinSpace</Optimization>
-      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <LanguageStandard>stdcpp14</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <MinimalRebuild>false</MinimalRebuild>
       <ExceptionHandling>Sync</ExceptionHandling>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <WarningLevel>Level1</WarningLevel>
-      <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;4250;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <ForcedIncludeFiles>C:\src\ep7\BugTrap\StdAfx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>StdAfx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
       <SDLCheck>false</SDLCheck>
       <ConformanceMode>false</ConformanceMode>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
-      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>ws2_32.lib;comctl32.lib;shlwapi.lib;version.lib;wininet.lib;C:\src\ep7\=ZLIB\zlibSTAT.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>C:\src\ep7\_bin\Release;C:\src\ep7\=Library;C:\src\ep7\=DX_Lib\x86;C:\src\ep7\=ZLIB;C:\src\ep7\=TbbLib\lib;C:\src\ep7\=boost\lib;C:\src\ep7\=Include;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <ModuleDefinitionFile>C:\src\ep7\BugTrap\BugTrap.def</ModuleDefinitionFile>
+      <AdditionalDependencies>ws2_32.lib;comctl32.lib;shlwapi.lib;version.lib;wininet.lib;..\=ZLIB\zlibSTAT.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)\=Library;$(SolutionDir)\=DX_Lib\x86;$(SolutionDir)\=ZLIB;$(SolutionDir)\=TbbLib\lib;$(SolutionDir)\=boost\lib;$(SolutionDir)\=Include;$(SolutionDir)\_bin\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>BugTrap.def</ModuleDefinitionFile>
       <LargeAddressAware>true</LargeAddressAware>
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
     </Link>
     <Lib>
-      <AdditionalDependencies>ws2_32.lib;comctl32.lib;shlwapi.lib;version.lib;wininet.lib;C:\src\ep7\=ZLIB\zlibSTAT.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>ws2_32.lib;comctl32.lib;shlwapi.lib;version.lib;wininet.lib;..\=ZLIB\zlibSTAT.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Lib>
     <ResourceCompile>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;BUGTRAP_EXPORTS;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;BUGTRAP_EXPORTS;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)\=DX_Include;$(SolutionDir)\=Include;$(SolutionDir)\=ZLIB;$(SolutionDir)\=boost;$(SolutionDir)\=TbbLib\include;$(SolutionDir)\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="C:\src\ep7\AboutDlg.cpp" />
-    <ClCompile Include="C:\src\ep7\MachineInfoDlg.cpp" />
-    <ClCompile Include="C:\src\ep7\MachineStateDlg.cpp" />
-    <ClCompile Include="C:\src\ep7\MainDlg.cpp" />
-    <ClCompile Include="C:\src\ep7\PreviewDlg.cpp" />
-    <ClCompile Include="C:\src\ep7\SendMailDlg.cpp" />
-    <ClCompile Include="C:\src\ep7\SimpleDlg.cpp" />
-    <ClCompile Include="C:\src\ep7\TransferProgressDlg.cpp" />
-    <ClCompile Include="C:\src\ep7\WaitDlg.cpp" />
-    <ClCompile Include="C:\src\ep7\ColHelper.cpp" />
-    <ClCompile Include="C:\src\ep7\StrHolder.cpp" />
-    <ClCompile Include="C:\src\ep7\AnimProgressBar.cpp" />
-    <ClCompile Include="C:\src\ep7\HexView.cpp" />
-    <ClCompile Include="C:\src\ep7\HyperLink.cpp" />
-    <ClCompile Include="C:\src\ep7\ImageView.cpp" />
-    <ClCompile Include="C:\src\ep7\LayoutManager.cpp" />
-    <ClCompile Include="C:\src\ep7\Splitter.cpp" />
-    <ClCompile Include="C:\src\ep7\TextView.cpp" />
-    <ClCompile Include="C:\src\ep7\WaitCursor.cpp" />
-    <ClCompile Include="C:\src\ep7\CMapi.cpp" />
-    <ClCompile Include="C:\src\ep7\EnumProcess.cpp" />
-    <ClCompile Include="C:\src\ep7\LogFile.cpp" />
-    <ClCompile Include="C:\src\ep7\NetThunks.cpp" />
-    <ClCompile Include="C:\src\ep7\SymEngine.cpp" />
-    <ClCompile Include="C:\src\ep7\SymEngineNet.cpp" />
-    <ClCompile Include="C:\src\ep7\TextLogFile.cpp" />
-    <ClCompile Include="C:\src\ep7\ThemeXP.cpp" />
-    <ClCompile Include="C:\src\ep7\XmlLogFile.cpp" />
-    <ClCompile Include="C:\src\ep7\BugTrap.cpp" />
-    <ClCompile Include="C:\src\ep7\BugTrapNet.cpp" />
-    <ClCompile Include="C:\src\ep7\BugTrapUI.cpp" />
-    <ClCompile Include="C:\src\ep7\BugTrapUtils.cpp" />
-    <ClCompile Include="C:\src\ep7\ResManager.cpp" />
-    <ClCompile Include="C:\src\ep7\Globals.cpp" />
-    <ClCompile Include="C:\src\ep7\stdafx.cpp"><PrecompiledHeader>Use</PrecompiledHeader><PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile></ClCompile>
-    <ClCompile Include="C:\src\ep7\AssemblyInfo.cpp" />
-    <ClCompile Include="C:\src\ep7\Encoding.cpp" />
-    <ClCompile Include="C:\src\ep7\TextFormat.cpp" />
-    <ClCompile Include="C:\src\ep7\XmlReader.cpp" />
-    <ClCompile Include="C:\src\ep7\XmlWriter.cpp" />
-    <ClCompile Include="C:\src\ep7\FileStream.cpp" />
-    <ClCompile Include="C:\src\ep7\InputStream.cpp" />
-    <ClCompile Include="C:\src\ep7\MemStream.cpp" />
-    <ClCompile Include="C:\src\ep7\OutputStream.cpp" />
-    <ClCompile Include="C:\src\ep7\StrStream.cpp" />
+    <ClCompile Include="AboutDlg.cpp" />
+    <ClCompile Include="MachineInfoDlg.cpp" />
+    <ClCompile Include="MachineStateDlg.cpp" />
+    <ClCompile Include="MainDlg.cpp" />
+    <ClCompile Include="PreviewDlg.cpp" />
+    <ClCompile Include="SendMailDlg.cpp" />
+    <ClCompile Include="SimpleDlg.cpp" />
+    <ClCompile Include="TransferProgressDlg.cpp" />
+    <ClCompile Include="WaitDlg.cpp" />
+    <ClCompile Include="ColHelper.cpp" />
+    <ClCompile Include="StrHolder.cpp" />
+    <ClCompile Include=".\AnimProgressBar.cpp" />
+    <ClCompile Include="HexView.cpp" />
+    <ClCompile Include="HyperLink.cpp" />
+    <ClCompile Include="ImageView.cpp" />
+    <ClCompile Include="LayoutManager.cpp" />
+    <ClCompile Include="Splitter.cpp" />
+    <ClCompile Include="TextView.cpp" />
+    <ClCompile Include="WaitCursor.cpp" />
+    <ClCompile Include="CMapi.cpp" />
+    <ClCompile Include="EnumProcess.cpp" />
+    <ClCompile Include="LogFile.cpp" />
+    <ClCompile Include=".\NetThunks.cpp" />
+    <ClCompile Include="SymEngine.cpp" />
+    <ClCompile Include=".\SymEngineNet.cpp" />
+    <ClCompile Include="TextLogFile.cpp" />
+    <ClCompile Include=".\ThemeXP.cpp" />
+    <ClCompile Include="XmlLogFile.cpp" />
+    <ClCompile Include="BugTrap.cpp" />
+    <ClCompile Include="BugTrapNet.cpp" />
+    <ClCompile Include="BugTrapUI.cpp" />
+    <ClCompile Include="BugTrapUtils.cpp" />
+    <ClCompile Include="ResManager.cpp" />
+    <ClCompile Include="Globals.cpp" />
+    <ClCompile Include="stdafx.cpp" />
+    <ClCompile Include=".\AssemblyInfo.cpp" />
+    <ClCompile Include="Encoding.cpp" />
+    <ClCompile Include="TextFormat.cpp" />
+    <ClCompile Include="XmlReader.cpp" />
+    <ClCompile Include="XmlWriter.cpp" />
+    <ClCompile Include="FileStream.cpp" />
+    <ClCompile Include="InputStream.cpp" />
+    <ClCompile Include="MemStream.cpp" />
+    <ClCompile Include="OutputStream.cpp" />
+    <ClCompile Include="StrStream.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\src\ep7\AboutDlg.h" />
-    <ClInclude Include="C:\src\ep7\MachineInfoDlg.h" />
-    <ClInclude Include="C:\src\ep7\MachineStateDlg.h" />
-    <ClInclude Include="C:\src\ep7\MainDlg.h" />
-    <ClInclude Include="C:\src\ep7\PreviewDlg.h" />
-    <ClInclude Include="C:\src\ep7\SendMailDlg.h" />
-    <ClInclude Include="C:\src\ep7\SimpleDlg.h" />
-    <ClInclude Include="C:\src\ep7\TransferProgressDlg.h" />
-    <ClInclude Include="C:\src\ep7\WaitDlg.h" />
-    <ClInclude Include="C:\src\ep7\Array.h" />
-    <ClInclude Include="C:\src\ep7\ColHelper.h" />
-    <ClInclude Include="C:\src\ep7\Hash.h" />
-    <ClInclude Include="C:\src\ep7\InPlaceNew.h" />
-    <ClInclude Include="C:\src\ep7\InterfacePtr.h" />
-    <ClInclude Include="C:\src\ep7\List.h" />
-    <ClInclude Include="C:\src\ep7\SmartPtr.h" />
-    <ClInclude Include="C:\src\ep7\StrHolder.h" />
-    <ClInclude Include="C:\src\ep7\AnimProgressBar.h" />
-    <ClInclude Include="C:\src\ep7\HexView.h" />
-    <ClInclude Include="C:\src\ep7\HyperLink.h" />
-    <ClInclude Include="C:\src\ep7\ImageView.h" />
-    <ClInclude Include="C:\src\ep7\LayoutManager.h" />
-    <ClInclude Include="C:\src\ep7\Splitter.h" />
-    <ClInclude Include="C:\src\ep7\TextView.h" />
-    <ClInclude Include="C:\src\ep7\WaitCursor.h" />
-    <ClInclude Include="C:\src\ep7\CMapi.h" />
-    <ClInclude Include="C:\src\ep7\EnumProcess.h" />
-    <ClInclude Include="C:\src\ep7\LogFile.h" />
-    <ClInclude Include="C:\src\ep7\LogLink.h" />
-    <ClInclude Include="C:\src\ep7\NetThunks.h" />
-    <ClInclude Include="C:\src\ep7\SymEngine.h" />
-    <ClInclude Include="C:\src\ep7\SymEngineNet.h" />
-    <ClInclude Include="C:\src\ep7\TextLogFile.h" />
-    <ClInclude Include="C:\src\ep7\ThemeXP.h" />
-    <ClInclude Include="C:\src\ep7\XmlLogFile.h" />
-    <ClInclude Include="C:\src\ep7\BTAtlWindow.h" />
-    <ClInclude Include="C:\src\ep7\BTMfcWindow.h" />
-    <ClInclude Include="C:\src\ep7\BTTrace.h" />
-    <ClInclude Include="C:\src\ep7\BugTrap.h" />
-    <ClInclude Include="C:\src\ep7\BugTrapNet.h" />
-    <ClInclude Include="C:\src\ep7\BugTrapUI.h" />
-    <ClInclude Include="C:\src\ep7\BugTrapUtils.h" />
-    <ClInclude Include="C:\src\ep7\ResManager.h" />
-    <ClInclude Include="C:\src\ep7\Globals.h" />
-    <ClInclude Include="C:\src\ep7\LeakWatcher.h" />
-    <ClInclude Include="C:\src\ep7\resource.h" />
-    <ClInclude Include="C:\src\ep7\stdafx.h" />
-    <ClInclude Include="C:\src\ep7\VersionInfo.h" />
-    <ClInclude Include="C:\src\ep7\Encoding.h" />
-    <ClInclude Include="C:\src\ep7\TextFormat.h" />
-    <ClInclude Include="C:\src\ep7\XmlReader.h" />
-    <ClInclude Include="C:\src\ep7\XmlWriter.h" />
-    <ClInclude Include="C:\src\ep7\BaseStream.h" />
-    <ClInclude Include="C:\src\ep7\FileStream.h" />
-    <ClInclude Include="C:\src\ep7\InputStream.h" />
-    <ClInclude Include="C:\src\ep7\MemStream.h" />
-    <ClInclude Include="C:\src\ep7\OutputStream.h" />
-    <ClInclude Include="C:\src\ep7\Stream.h" />
-    <ClInclude Include="C:\src\ep7\StrStream.h" />
+    <ClInclude Include="AboutDlg.h" />
+    <ClInclude Include="MachineInfoDlg.h" />
+    <ClInclude Include="MachineStateDlg.h" />
+    <ClInclude Include="MainDlg.h" />
+    <ClInclude Include="PreviewDlg.h" />
+    <ClInclude Include="SendMailDlg.h" />
+    <ClInclude Include="SimpleDlg.h" />
+    <ClInclude Include="TransferProgressDlg.h" />
+    <ClInclude Include="WaitDlg.h" />
+    <ClInclude Include="Array.h" />
+    <ClInclude Include="ColHelper.h" />
+    <ClInclude Include="Hash.h" />
+    <ClInclude Include="InPlaceNew.h" />
+    <ClInclude Include="InterfacePtr.h" />
+    <ClInclude Include="List.h" />
+    <ClInclude Include="SmartPtr.h" />
+    <ClInclude Include="StrHolder.h" />
+    <ClInclude Include=".\AnimProgressBar.h" />
+    <ClInclude Include="HexView.h" />
+    <ClInclude Include="HyperLink.h" />
+    <ClInclude Include="ImageView.h" />
+    <ClInclude Include="LayoutManager.h" />
+    <ClInclude Include="Splitter.h" />
+    <ClInclude Include="TextView.h" />
+    <ClInclude Include="WaitCursor.h" />
+    <ClInclude Include="CMapi.h" />
+    <ClInclude Include="EnumProcess.h" />
+    <ClInclude Include="LogFile.h" />
+    <ClInclude Include="LogLink.h" />
+    <ClInclude Include=".\NetThunks.h" />
+    <ClInclude Include="SymEngine.h" />
+    <ClInclude Include=".\SymEngineNet.h" />
+    <ClInclude Include="TextLogFile.h" />
+    <ClInclude Include=".\ThemeXP.h" />
+    <ClInclude Include="XmlLogFile.h" />
+    <ClInclude Include="BTAtlWindow.h" />
+    <ClInclude Include="BTMfcWindow.h" />
+    <ClInclude Include="BTTrace.h" />
+    <ClInclude Include="BugTrap.h" />
+    <ClInclude Include="BugTrapNet.h" />
+    <ClInclude Include="BugTrapUI.h" />
+    <ClInclude Include="BugTrapUtils.h" />
+    <ClInclude Include="ResManager.h" />
+    <ClInclude Include="Globals.h" />
+    <ClInclude Include="LeakWatcher.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="VersionInfo.h" />
+    <ClInclude Include="Encoding.h" />
+    <ClInclude Include="TextFormat.h" />
+    <ClInclude Include="XmlReader.h" />
+    <ClInclude Include="XmlWriter.h" />
+    <ClInclude Include="BaseStream.h" />
+    <ClInclude Include="FileStream.h" />
+    <ClInclude Include="InputStream.h" />
+    <ClInclude Include="MemStream.h" />
+    <ClInclude Include="OutputStream.h" />
+    <ClInclude Include="Stream.h" />
+    <ClInclude Include="StrStream.h" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="C:\src\ep7\BugTrap.rc" />
+    <ResourceCompile Include="BugTrap.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="C:\src\ep7\res\Bug.ico" />
-    <Image Include="C:\src\ep7\res\CheckMark.bmp" />
-    <Image Include="C:\src\ep7\res\ImageToolbar.bmp" />
-    <Image Include="C:\src\ep7\res\SortArrows.bmp" />
+    <Image Include="res\Bug.ico" />
+    <Image Include="res\CheckMark.bmp" />
+    <Image Include="res\ImageToolbar.bmp" />
+    <Image Include="res\SortArrows.bmp" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="C:\src\ep7\BugTrap.def" />
-    <None Include="C:\src\ep7\res\Upload.avi" />
+    <None Include="BugTrap.def" />
+    <None Include="res\Upload.avi" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

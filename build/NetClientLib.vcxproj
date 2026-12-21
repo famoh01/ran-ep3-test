@@ -25,41 +25,37 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup>
     <TargetName>NetClientLib</TargetName>
-    <OutDir>C:\src\ep7\_bin\$(Configuration)\</OutDir>
-    <IntDir>C:\src\ep7\_obj\NetClientLib\$(Configuration)\</IntDir>
+    <OutDir>$(SolutionDir)_bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)_obj\NetClientLib\$(Configuration)\</IntDir>
     <LinkIncremental>false</LinkIncremental>
     <GenerateManifest>true</GenerateManifest>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\src\ep7netclientLib;C:\src\ep7netserverLib;C:\src\ep7RanClientLib\Interface;C:\src\ep7enginelib\;C:\src\ep7enginelib\DxEffect\Single\;C:\src\ep7enginelib\Common;C:\src\ep7enginelib\Meshs;C:\src\ep7enginelib\Workspace;C:\src\ep7enginelib\Dxframe;C:\src\ep7enginelib\DxCommon9;C:\src\ep7enginelib\DxCommon;C:\src\ep7enginelib\DxOctree;C:\src\ep7enginelib\DxEffect;C:\src\ep7enginelib\G-Logic;C:\src\ep7enginelib\NaviMesh;C:\src\ep7enginelib\GUInterface;C:\src\ep7EngineSoundLib\DxSound;C:\src\ep7=Library;C:\src\ep7=Include;C:\src\ep7RanClientLib\G-Logic;C:\src\ep7RanClientLib;C:\src\ep7RanClientLib\NpcTalk;C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)netclientLib;$(SolutionDir)netserverLib;$(SolutionDir)RanClientLib\Interface;$(SolutionDir)enginelib\;$(SolutionDir)enginelib\DxEffect\Single\;$(SolutionDir)enginelib\Common;$(SolutionDir)enginelib\Meshs;$(SolutionDir)enginelib\Workspace;$(SolutionDir)enginelib\Dxframe;$(SolutionDir)enginelib\DxCommon9;$(SolutionDir)enginelib\DxCommon;$(SolutionDir)enginelib\DxOctree;$(SolutionDir)enginelib\DxEffect;$(SolutionDir)enginelib\G-Logic;$(SolutionDir)enginelib\NaviMesh;$(SolutionDir)enginelib\GUInterface;$(SolutionDir)EngineSoundLib\DxSound;$(SolutionDir)=Library;$(SolutionDir)=Include;$(SolutionDir)RanClientLib\G-Logic;$(SolutionDir)RanClientLib;$(SolutionDir)RanClientLib\NpcTalk;$(SolutionDir)\=DX_Include;$(SolutionDir)\=Include;$(SolutionDir)\=ZLIB;$(SolutionDir)\=boost;$(SolutionDir)\=TbbLib\include;$(SolutionDir)\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <Optimization>MaxSpeed</Optimization>
-      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <LanguageStandard>stdcpp14</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <MinimalRebuild>false</MinimalRebuild>
       <ExceptionHandling>Sync</ExceptionHandling>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <WarningLevel>Level1</WarningLevel>
-      <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings>4996;4267;4244;4305;4311;4312;4800;4100;4700;4701;4702;4703;4706;4211;4355;4018;4623;4625;4626;4571;4838;4456;4457;4458;4459;4189;4127;4297;4334;4995;4250;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <ForcedIncludeFiles>C:\src\ep7\netclientLib\stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
       <SDLCheck>false</SDLCheck>
       <ConformanceMode>false</ConformanceMode>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
-      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>C:\src\ep7\_bin\Release;C:\src\ep7\=Library;C:\src\ep7\=DX_Lib\x86;C:\src\ep7\=ZLIB;C:\src\ep7\=TbbLib\lib;C:\src\ep7\=boost\lib;C:\src\ep7\=Include;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)\=Library;$(SolutionDir)\=DX_Lib\x86;$(SolutionDir)\=ZLIB;$(SolutionDir)\=TbbLib\lib;$(SolutionDir)\=boost\lib;$(SolutionDir)\=Include;$(SolutionDir)\_bin\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LargeAddressAware>true</LargeAddressAware>
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
@@ -68,55 +64,55 @@
       <AdditionalDependencies>;%(AdditionalDependencies)</AdditionalDependencies>
     </Lib>
     <ResourceCompile>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\src\ep7netclientLib;C:\src\ep7netserverLib;C:\src\ep7RanClientLib\Interface;C:\src\ep7enginelib\;C:\src\ep7enginelib\DxEffect\Single\;C:\src\ep7enginelib\Common;C:\src\ep7enginelib\Meshs;C:\src\ep7enginelib\Workspace;C:\src\ep7enginelib\Dxframe;C:\src\ep7enginelib\DxCommon9;C:\src\ep7enginelib\DxCommon;C:\src\ep7enginelib\DxOctree;C:\src\ep7enginelib\DxEffect;C:\src\ep7enginelib\G-Logic;C:\src\ep7enginelib\NaviMesh;C:\src\ep7enginelib\GUInterface;C:\src\ep7EngineSoundLib\DxSound;C:\src\ep7=Library;C:\src\ep7=Include;C:\src\ep7RanClientLib\G-Logic;C:\src\ep7RanClientLib;C:\src\ep7RanClientLib\NpcTalk;C:\src\ep7\=DX_Include;C:\src\ep7\=Include;C:\src\ep7\=ZLIB;C:\src\ep7\=boost;C:\src\ep7\=TbbLib\include;C:\src\ep7\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;NOMINMAX;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)netclientLib;$(SolutionDir)netserverLib;$(SolutionDir)RanClientLib\Interface;$(SolutionDir)enginelib\;$(SolutionDir)enginelib\DxEffect\Single\;$(SolutionDir)enginelib\Common;$(SolutionDir)enginelib\Meshs;$(SolutionDir)enginelib\Workspace;$(SolutionDir)enginelib\Dxframe;$(SolutionDir)enginelib\DxCommon9;$(SolutionDir)enginelib\DxCommon;$(SolutionDir)enginelib\DxOctree;$(SolutionDir)enginelib\DxEffect;$(SolutionDir)enginelib\G-Logic;$(SolutionDir)enginelib\NaviMesh;$(SolutionDir)enginelib\GUInterface;$(SolutionDir)EngineSoundLib\DxSound;$(SolutionDir)=Library;$(SolutionDir)=Include;$(SolutionDir)RanClientLib\G-Logic;$(SolutionDir)RanClientLib;$(SolutionDir)RanClientLib\NpcTalk;$(SolutionDir)\=DX_Include;$(SolutionDir)\=Include;$(SolutionDir)\=ZLIB;$(SolutionDir)\=boost;$(SolutionDir)\=TbbLib\include;$(SolutionDir)\=Vorbislib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="C:\src\ep7\RcvMsgBuffer.cpp" />
-    <ClCompile Include="C:\src\ep7\s_CHttpPatch.cpp" />
-    <ClCompile Include="C:\src\ep7\s_CPatch.cpp" />
-    <ClCompile Include="C:\src\ep7\s_NetClient.cpp" />
-    <ClCompile Include="C:\src\ep7\s_NetClientMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\s_NetClientMsgDelCharacter.cpp" />
-    <ClCompile Include="C:\src\ep7\s_NetClientMsgLogin.cpp" />
-    <ClCompile Include="C:\src\ep7\s_NetClientMsgRegister.cpp" />
-    <ClCompile Include="=Include\des.cpp" />
-    <ClCompile Include="=Include\dhkey.cpp" />
-    <ClCompile Include="=Include\gamecode.cpp" />
-    <ClCompile Include="C:\src\ep7\MinLzo.cpp" />
-    <ClCompile Include="netserverLib\minTea.cpp" />
-    <ClCompile Include="C:\src\ep7\minUuid.cpp" />
-    <ClCompile Include="C:\src\ep7\s_CBit.cpp" />
-    <ClCompile Include="C:\src\ep7\s_CClientConsoleMsg.cpp" />
-    <ClCompile Include="C:\src\ep7\s_CClientLock.cpp" />
-    <ClCompile Include="C:\src\ep7\s_CClientLogSystem.cpp" />
-    <ClCompile Include="C:\src\ep7\NETCOMMENTS.cpp" />
-    <ClCompile Include="C:\src\ep7\s_NetGlobal.cpp" />
-    <ClCompile Include="C:\src\ep7\stdafx.cpp"><PrecompiledHeader>Use</PrecompiledHeader><PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile></ClCompile>
+    <ClCompile Include=".\RcvMsgBuffer.cpp" />
+    <ClCompile Include=".\s_CHttpPatch.cpp" />
+    <ClCompile Include="s_CPatch.cpp" />
+    <ClCompile Include="s_NetClient.cpp" />
+    <ClCompile Include=".\s_NetClientMsg.cpp" />
+    <ClCompile Include=".\s_NetClientMsgDelCharacter.cpp" />
+    <ClCompile Include=".\s_NetClientMsgLogin.cpp" />
+    <ClCompile Include=".\s_NetClientMsgRegister.cpp" />
+    <ClCompile Include="..\=Include\des.cpp" />
+    <ClCompile Include="..\=Include\dhkey.cpp" />
+    <ClCompile Include="..\=Include\gamecode.cpp" />
+    <ClCompile Include=".\MinLzo.cpp" />
+    <ClCompile Include="..\netserverLib\minTea.cpp" />
+    <ClCompile Include=".\minUuid.cpp" />
+    <ClCompile Include="s_CBit.cpp" />
+    <ClCompile Include="s_CClientConsoleMsg.cpp" />
+    <ClCompile Include="s_CClientLock.cpp" />
+    <ClCompile Include="s_CClientLogSystem.cpp" />
+    <ClCompile Include="NETCOMMENTS.cpp" />
+    <ClCompile Include="s_NetGlobal.cpp" />
+    <ClCompile Include="stdafx.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\src\ep7\RcvMsgBuffer.h" />
-    <ClInclude Include="C:\src\ep7\s_CHttpPatch.h" />
-    <ClInclude Include="C:\src\ep7\s_CPatch.h" />
-    <ClInclude Include="C:\src\ep7\s_NetClient.h" />
-    <ClInclude Include="C:\src\ep7\china_md5.h" />
-    <ClInclude Include="=Include\des.h" />
-    <ClInclude Include="=Include\dhkey.h" />
-    <ClInclude Include="=Include\gamecode.h" />
-    <ClInclude Include="C:\src\ep7\MinLzo.h" />
-    <ClInclude Include="netserverLib\minTea.h" />
-    <ClInclude Include="C:\src\ep7\minUuid.h" />
-    <ClInclude Include="C:\src\ep7\s_CBit.h" />
-    <ClInclude Include="C:\src\ep7\s_CClientConsoleMsg.h" />
-    <ClInclude Include="C:\src\ep7\s_CClientLock.h" />
-    <ClInclude Include="C:\src\ep7\s_CClientLogSystem.h" />
-    <ClInclude Include="C:\src\ep7\NETCOMMENTS.h" />
-    <ClInclude Include="C:\src\ep7\s_NetGlobal.h" />
-    <ClInclude Include="C:\src\ep7\stdafx.h" />
+    <ClInclude Include=".\RcvMsgBuffer.h" />
+    <ClInclude Include=".\s_CHttpPatch.h" />
+    <ClInclude Include="s_CPatch.h" />
+    <ClInclude Include="s_NetClient.h" />
+    <ClInclude Include=".\china_md5.h" />
+    <ClInclude Include="..\=Include\des.h" />
+    <ClInclude Include="..\=Include\dhkey.h" />
+    <ClInclude Include="..\=Include\gamecode.h" />
+    <ClInclude Include=".\MinLzo.h" />
+    <ClInclude Include="..\netserverLib\minTea.h" />
+    <ClInclude Include=".\minUuid.h" />
+    <ClInclude Include="s_CBit.h" />
+    <ClInclude Include="s_CClientConsoleMsg.h" />
+    <ClInclude Include="s_CClientLock.h" />
+    <ClInclude Include="s_CClientLogSystem.h" />
+    <ClInclude Include="NETCOMMENTS.h" />
+    <ClInclude Include="s_NetGlobal.h" />
+    <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="C:\src\ep7\ReadMe.txt" />
+    <Text Include="ReadMe.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

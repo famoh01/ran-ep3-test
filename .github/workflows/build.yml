@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'msbuild target (build\ep3client.sln or build\MfcExLib.vcxproj)'
-        default: 'build\ep3client.sln'
+        description: "'all' for the whole solution, or one project name (MfcExLib, EngineLib, Basic...)"
+        default: 'all'
       prop:
         description: 'extra msbuild property, e.g. /p:BuildProjectReferences=false'
         default: ''
