@@ -1,0 +1,73 @@
+name: client-shot
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: how long to capture
+        default: "45"
+
+env:
+  EP3_RAR_ID: "11gBq8WHQNZ3dSLpX4RvLujVPQuVqeVGY"
+
+jobs:
+  shoot:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 0) machine info
+        shell: pwsh
+        run: |
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution | Format-List
+
+      - name: 1) restore cached client
+        id: cc
+        uses: actions/cache@v4
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+
+      - name: 2) download EP3.rar from Drive and extract client
+        if: steps.cc.outputs.cache-hit != 'true'
+        shell: pwsh
+        timeout-minutes: 60
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\ran\dl, C:\ran\client | Out-Null
+          python fetch_client.py $env:EP3_RAR_ID C:\ran\dl\EP3.rar
+          $sz = 'C:\Program Files\7-Zip\7z.exe'
+          if (-not (Test-Path $sz)) { $sz = '7z' }
+          & $sz l C:\ran\dl\EP3.rar | Select-String 'Ran Online' | Select-Object -First 5
+          & $sz x -y -oC:\ran\dl C:\ran\dl\EP3.rar "Ran\Ran Online.zip"
+          dir C:\ran\dl
+          & $sz x -y -oC:\ran\client "C:\ran\dl\Ran\Ran Online.zip"
+          "client files: " + (Get-ChildItem C:\ran\client -Recurse -File -ErrorAction SilentlyContinue).Count
+          Remove-Item -Force C:\ran\dl\EP3.rar -ErrorAction SilentlyContinue
+          Remove-Item -Force 'C:\ran\dl\Ran\Ran Online.zip' -ErrorAction SilentlyContinue
+          Get-ChildItem C:\ran\client | Select-Object -First 20 Name, Length | Format-Table -AutoSize
+
+      - name: 3) launch client and capture
+        shell: pwsh
+        timeout-minutes: 20
+        run: |
+          $c = 'C:\ran\client'
+          Get-ChildItem $c -Filter *.exe | Select-Object Name, Length | Format-Table -AutoSize
+          "--- param.ini (raw head) ---"
+          (Get-Content "$c\param.ini" -Raw -ErrorAction SilentlyContinue).Substring(0, [Math]::Min(60, (Get-Content "$c\param.ini" -Raw -ErrorAction SilentlyContinue).Length))
+          $p = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList '/app_run' -PassThru
+          "started MiniA pid=$($p.Id)"
+          Start-Sleep -Seconds 8
+          if ($p.HasExited) { "MiniA EXITED early code=$($p.ExitCode) (0x{0:X8})" -f $p.ExitCode } else { "MiniA still running" }
+          Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, Id, MainWindowTitle | Format-Table -AutoSize
+          powershell -NoProfile -ExecutionPolicy Bypass -File shot.ps1 -ClientDir $c -OutDir C:\ran\shots -Every 2 -TotalSeconds ${{ github.event.inputs.seconds }}
+          Get-ChildItem C:\ran\shots | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: 4) upload shots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-shots
+          if-no-files-found: warn
+          path: |
+            C:\ran\shots\**
