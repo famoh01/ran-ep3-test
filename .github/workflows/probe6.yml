@@ -1,0 +1,91 @@
+name: probe6
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: local http + client
+        shell: pwsh
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          $c = 'C:\ran\client'
+          New-Item -ItemType Directory -Force -Path C:\ran\out | Out-Null
+
+          "### A) local http server on :80 serving 200 for everything"
+          $job = Start-Job -ScriptBlock {
+            $l = New-Object System.Net.HttpListener
+            $l.Prefixes.Add('http://127.0.0.1/')
+            $l.Prefixes.Add('http://localhost/')
+            $l.Start()
+            $end = (Get-Date).AddMinutes(6)
+            while ((Get-Date) -lt $end) {
+              $ctx = $l.GetContext()
+              $body = [Text.Encoding]::UTF8.GetBytes("ok")
+              $ctx.Response.StatusCode = 200
+              $ctx.Response.ContentType = 'text/plain'
+              $ctx.Response.OutputStream.Write($body,0,$body.Length)
+              $ctx.Response.Close()
+            }
+            $l.Stop()
+          }
+          Start-Sleep -Seconds 2
+          "### B) hosts entries"
+          $hosts = "$env:SystemRoot\System32\drivers\etc\hosts"
+          Add-Content -Path $hosts -Value "`r`n127.0.0.1 www.ran-1000lnw.com`r`n127.0.0.1 ran-1000lnw.com`r`n127.0.0.1 127.0.0.1"
+          Get-Content $hosts | Select-Object -Last 4
+
+          "### C) rewrite config.ini to localhost"
+          $cfg = Join-Path $c 'config.ini'
+          Copy-Item $cfg "$cfg.bak" -Force
+          $txt = Get-Content $cfg -Raw
+          $txt = $txt -replace 'http://www\.ran-1000lnw\.com', 'http://127.0.0.1'
+          Set-Content -Path $cfg -Value $txt -Encoding ASCII
+          Get-Content $cfg | Select-Object -First 20
+
+          "### D) hackshield off + launch"
+          $hs = Join-Path $c 'HackShield'
+          if (Test-Path $hs) { try { Rename-Item -LiteralPath $hs -NewName 'HackShield_off' -ErrorAction Stop } catch { "rename failed: $($_.Exception.Message)" } }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Snap($p) {
+            $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $b = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+            $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0,0,0,0,$b.Size)
+            $b.Save($p, [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $b.Dispose()
+          }
+          function Act($name) {
+            $p = Get-Process -Name $name -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+            if ($p) { [void](New-Object -ComObject WScript.Shell).AppActivate($p.Id); return $true } else { return $false }
+          }
+          $p = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList '/app_run' -PassThru
+          for ($i=1; $i -le 30; $i++) {
+            Start-Sleep -Seconds 2
+            Snap ("C:\ran\out\s{0:d2}.png" -f $i)
+            # dismiss any dialog by sending ENTER to the frontmost window of MiniA
+            if ($i -in 3,5,7,9) { [void](Act 'MiniA'); [System.Windows.Forms.SendKeys]::SendWait('{ENTER}') }
+            $p.Refresh()
+            if ($p.HasExited) { "MiniA exited at ${i}x2s code=$($p.ExitCode)"; break }
+          }
+          "### E) windows"
+          Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, Id, MainWindowTitle | Format-Table -AutoSize | Out-String
+          "### F) http job log"
+          Receive-Job $job -Keep 2>&1 | Out-String
+          Stop-Job $job -ErrorAction SilentlyContinue; Remove-Job $job -Force -ErrorAction SilentlyContinue
+          try { Get-Process -Name MiniA -ErrorAction SilentlyContinue | ForEach-Object { $_.Kill() } } catch {}
+          Copy-Item "$c\config.ini.bak" "$c\config.ini" -Force
+          $hso = Join-Path $c 'HackShield_off'
+          if (Test-Path $hso) { try { Rename-Item -LiteralPath $hso -NewName 'HackShield' } catch {} }
+          "done"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe6
+          path: C:\ran\out\**
