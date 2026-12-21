@@ -79,10 +79,18 @@ if ($Target -and $Target -ne 'all') {
 "target   = $buildTarget"
 
 "=== 4) build"
-$margs = @($buildTarget, '/m', '/nologo', '/p:Configuration=Release', '/p:Platform=Win32',
-           '/p:SolutionDir=' + $SrcRoot + '\',
-           "/flp:logfile=$log;verbosity=normal", '/clp:ErrorsOnly;Summary')
+$slnDirArg = '/p:SolutionDir=' + $SrcRoot + '\'
+$margs = @()
+$margs += $buildTarget
+$margs += '/m'
+$margs += '/nologo'
+$margs += '/p:Configuration=Release'
+$margs += '/p:Platform=Win32'
+$margs += $slnDirArg
+$margs += ('/flp:logfile=' + $log + ';verbosity=normal')
+$margs += '/clp:ErrorsOnly;Summary'
 if ($Prop) { $margs += $Prop }
+"msbuild args: " + ($margs -join ' | ')
 & $msb @margs
 "msbuild exit = $LASTEXITCODE"
 
