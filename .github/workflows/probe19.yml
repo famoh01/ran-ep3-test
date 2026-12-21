@@ -1,0 +1,23 @@
+name: probe19
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: dismiss hackshield modal and watch the boot
+        shell: pwsh
+        timeout-minutes: 45
+        continue-on-error: true
+        run: ./probe19.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe19
+          path: C:\ran\out\**
