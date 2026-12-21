@@ -66,6 +66,9 @@ $compat = @'
 #pragma once
 // DXMATERIAL member was renamed between D3DX versions (code uses the old name)
 #define d3dMaterial MatD3D
+// the engine still uses the DX8 interface typedefs (LPDIRECT3DDEVICE8 & co) even in
+// the D3D9 build; the 2007 DX SDK pulled them in implicitly, the Win10 SDK does not.
+#include <d3d8.h>
 '@
 Set-Content -Path (Join-Path $SrcRoot '_ep3compat.h') -Value $compat -Encoding ASCII
 
