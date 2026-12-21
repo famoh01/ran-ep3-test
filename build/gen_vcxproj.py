@@ -31,13 +31,15 @@ DISABLE_WARN = ['4996', '4267', '4244', '4305', '4311', '4312', '4800', '4100',
                 '4700', '4701', '4702', '4703', '4706', '4211', '4355', '4018',
                 '4623', '4625', '4626', '4571', '4838', '4456', '4457', '4458',
                 '4459', '4189', '4127', '4297', '4334', '4995', '4250']
-EXTRA_INCS = ['$(SolutionDir)\\=DX_Include', '$(SolutionDir)\\=Include',
-              '$(SolutionDir)\\=ZLIB', '$(SolutionDir)\\=boost',
-              '$(SolutionDir)\\=TbbLib\\include', '$(SolutionDir)\\=Vorbislib']
-EXTRA_LIBDIRS = ['$(SolutionDir)\\=Library', '$(SolutionDir)\\=DX_Lib\\x86',
-                 '$(SolutionDir)\\=ZLIB', '$(SolutionDir)\\=TbbLib\\lib',
-                 '$(SolutionDir)\\=boost\\lib', '$(SolutionDir)\\=Include',
-                 '$(SolutionDir)\\_bin\\$(Configuration)']
+# _dxsdk9 holds ONLY the d3dx9* headers copied out of =DX_Include; pulling in the whole
+# =DX_Include folder collides with the Win10 SDK (old DXGI.h vs dxgiformat.h).
+EXTRA_INCS = ['$(SolutionDir)_dxsdk9', '$(SolutionDir)=Include',
+              '$(SolutionDir)=ZLIB', '$(SolutionDir)=boost',
+              '$(SolutionDir)=TbbLib\\include', '$(SolutionDir)=Vorbislib']
+EXTRA_LIBDIRS = ['$(SolutionDir)=Library', '$(SolutionDir)=DX_Lib\\x86',
+                 '$(SolutionDir)=ZLIB', '$(SolutionDir)=TbbLib\\lib',
+                 '$(SolutionDir)=boost\\lib', '$(SolutionDir)=Include',
+                 '$(SolutionDir)_bin\\$(Configuration)']
 AUTHOR_PATHS = [r'D:\smtm', r'C:\smtm', r'D:\Ran', r'C:\Ran', r'E:\smtm']
 
 
@@ -127,7 +129,7 @@ def convert(vcproj, out_path, guid, name_override=None):
     def a(tool, key, default=''):
         return (tool.get(key) if tool is not None and tool.get(key) is not None else default)
 
-    incs = [x for x in [norm(a(cc, 'AdditionalIncludeDirectories'))] if x] + EXTRA_INCS
+    incs = EXTRA_INCS + [x for x in [norm(a(cc, 'AdditionalIncludeDirectories'))] if x]
     defs = [d for d in a(cc, 'PreprocessorDefinitions').split(';') if d.strip()]
     if mfc == 'Dynamic' and '_AFXDLL' not in defs:
         defs.append('_AFXDLL')

@@ -38,6 +38,13 @@ if (-not (Test-Path (Join-Path $SrcRoot 'ep7.sln'))) {
 python patches\fix_sources.py $SrcRoot
 if ($LASTEXITCODE -ne 0) { "PATCH FAILED"; exit 1 }
 
+"=== 2b) curated DirectX9 SDK headers (d3dx9* only)"
+$dxsdk = Join-Path $SrcRoot '_dxsdk9'
+New-Item -ItemType Directory -Force -Path $dxsdk | Out-Null
+Copy-Item (Join-Path $SrcRoot '=DX_Include\d3dx9*.h') $dxsdk -Force
+Copy-Item (Join-Path $SrcRoot '=DX_Include\d3dx9*.inl') $dxsdk -Force -ErrorAction SilentlyContinue
+"d3dx9 headers = " + (Get-ChildItem $dxsdk -File).Count
+
 "=== 3) install the VS2022 projects into the source tree"
 $map = Get-Content build\copymap.json -Raw | ConvertFrom-Json
 foreach ($k in $map.PSObject.Properties.Name) {
