@@ -129,6 +129,26 @@ def main(root):
               '#endif',
               'HashCommon QWORD typedef guarded')
 
+    # DxResponseMan keeps the back-buffer description private and the UI edit boxes ask for
+    # it through a getter that the 2007 sources never declared.
+    drm = os.path.join(root, 'enginelib', 'DxResponseMan.h')
+    if os.path.exists(drm):
+        patch(drm,
+              'protected:\r\n\tDxResponseMan(void);',
+              'public:\r\n'
+              '\tconst D3DSURFACE_DESC* GetD3DSurfaceDesc() { return &m_d3dsdBackBuffer; } // [ep3build]\r\n'
+              'protected:\r\n\tDxResponseMan(void);',
+              'DxResponseMan::GetD3DSurfaceDesc getter')
+
+    # this DXUT revision renders a dialog from the elapsed time alone
+    for name in ('UIEditBox_Dx9.cpp', 'UIEditBoxIME_Dx9.cpp'):
+        f = os.path.join(root, 'EngineUILib', 'GUInterface', name)
+        if os.path.exists(f):
+            patch(f,
+                  'V_RETURN( m_EditUI.OnRender( pd3dDevice, m_fElapsedTime ) );',
+                  'V_RETURN( m_EditUI.OnRender( m_fElapsedTime ) ); // [ep3build] DXUT signature',
+                  'CDXUTDialog::OnRender arity (%s)' % name)
+
     # SAnimation.cpp uses for_each(bind2nd(mem_fun(...), x)); both bind2nd and mem_fun are
     # gone from the modern standard library. Replace the two lines with plain loops.
     ani = os.path.join(root, 'enginelib', 'Meshs', 'SAnimation.cpp')
