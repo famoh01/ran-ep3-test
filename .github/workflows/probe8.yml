@@ -1,0 +1,61 @@
+name: probe8
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: launcher test
+        shell: pwsh
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          $c = 'C:\ran\client'
+          New-Item -ItemType Directory -Force -Path C:\ran\out, "$c\patch" | Out-Null
+          $sz = 'C:\Program Files\7-Zip\7z.exe'; if (-not (Test-Path $sz)) { $sz = '7z' }
+          Expand-Archive patcher.zip -DestinationPath C:\ran\pz -Force
+          Copy-Item C:\ran\pz\patch\* "$c\patch\" -Force
+          Copy-Item C:\ran\pz\patch\patch.exe "$c\patch.exe" -Force
+          Get-ChildItem "$c\patch" | Select-Object Name, Length | Format-Table -AutoSize | Out-String
+          $f = Get-Item "$c\patch.exe"
+          "patch.exe size=$($f.Length) head=" + ([System.BitConverter]::ToString([IO.File]::ReadAllBytes($f.FullName)[0..3]))
+          $f2 = Get-Item "$c\patch\patch.exe"
+          "nested size=$($f2.Length) head=" + ([System.BitConverter]::ToString([IO.File]::ReadAllBytes($f2.FullName)[0..3]))
+
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Snap($p) {
+            $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $b = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+            $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0,0,0,0,$b.Size)
+            $b.Save($p, [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $b.Dispose()
+          }
+
+          "### A) run nested launcher (patch\patch.exe)"
+          try {
+            $p = Start-Process -FilePath "$c\patch\patch.exe" -WorkingDirectory "$c\patch" -PassThru -ErrorAction Stop
+            "started pid=$($p.Id)"
+          } catch { "start failed: $($_.Exception.Message)" }
+          for ($i=1; $i -le 10; $i++) { Start-Sleep -Seconds 2; Snap ("C:\ran\out\A{0:d2}.png" -f $i) }
+          Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, Id, MainWindowTitle | Format-Table -AutoSize | Out-String
+          Get-Process -Name patch,MiniA -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch {} }
+
+          "### B) run MiniA via the launcher's own helper (start /app_run again) and grab BugTrap text"
+          $q = Start-Process -FilePath "$c\MiniA.exe" -WorkingDirectory $c -ArgumentList '/app_run' -PassThru
+          Start-Sleep -Seconds 12
+          Snap 'C:\ran\out\B01.png'
+          "windows:"; Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String
+          "client files changed:"; Get-ChildItem $c -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-5) } | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize | Out-String
+          Get-Process -Name MiniA -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch {} }
+          "done"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe8
+          path: C:\ran\out\**
