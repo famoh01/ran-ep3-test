@@ -32,7 +32,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>$(SolutionDir)_dxsdk9;$(SolutionDir)=Include;$(SolutionDir)=ZLIB;$(SolutionDir)=boost;$(SolutionDir)=TbbLib\include;$(SolutionDir)=Vorbislib;..\enginelib;..\enginelib\Common;..\enginelib\dxframe;..\enginelib\DxCommon9;..\enginelib\DxCommon;..\enginelib\g-logic;..\RanClientLib\G-Logic;..\netclientLib;..\enginelib\DxOctree;..\enginelib\Meshs;..\enginelib\DxSound;$(SolutionDir)=Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)_dxsdk9;$(SolutionDir)=Include;$(SolutionDir)=ZLIB;$(SolutionDir)=boost;$(SolutionDir)=TbbLib\include;$(SolutionDir)=Vorbislib;$(SolutionDir)RanClientUILib\Interface;..\enginelib;..\enginelib\Common;..\enginelib\dxframe;..\enginelib\DxCommon9;..\enginelib\DxCommon;..\enginelib\g-logic;..\RanClientLib\G-Logic;..\netclientLib;..\enginelib\DxOctree;..\enginelib\Meshs;..\enginelib\DxSound;$(SolutionDir)=Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_HAS_AUTO_PTR_ETC=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <Optimization>MaxSpeed</Optimization>
@@ -68,7 +68,7 @@
     </Lib>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_HAS_AUTO_PTR_ETC=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(SolutionDir)_dxsdk9;$(SolutionDir)=Include;$(SolutionDir)=ZLIB;$(SolutionDir)=boost;$(SolutionDir)=TbbLib\include;$(SolutionDir)=Vorbislib;..\enginelib;..\enginelib\Common;..\enginelib\dxframe;..\enginelib\DxCommon9;..\enginelib\DxCommon;..\enginelib\g-logic;..\RanClientLib\G-Logic;..\netclientLib;..\enginelib\DxOctree;..\enginelib\Meshs;..\enginelib\DxSound;$(SolutionDir)=Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)_dxsdk9;$(SolutionDir)=Include;$(SolutionDir)=ZLIB;$(SolutionDir)=boost;$(SolutionDir)=TbbLib\include;$(SolutionDir)=Vorbislib;$(SolutionDir)RanClientUILib\Interface;..\enginelib;..\enginelib\Common;..\enginelib\dxframe;..\enginelib\DxCommon9;..\enginelib\DxCommon;..\enginelib\g-logic;..\RanClientLib\G-Logic;..\netclientLib;..\enginelib\DxOctree;..\enginelib\Meshs;..\enginelib\DxSound;$(SolutionDir)=Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>

@@ -39,7 +39,10 @@ DISABLE_WARN = ['4996', '4267', '4244', '4305', '4311', '4312', '4800', '4100',
 # =DX_Include folder collides with the Win10 SDK (old DXGI.h vs dxgiformat.h).
 EXTRA_INCS = ['$(SolutionDir)_dxsdk9', '$(SolutionDir)=Include',
               '$(SolutionDir)=ZLIB', '$(SolutionDir)=boost',
-              '$(SolutionDir)=TbbLib\\include', '$(SolutionDir)=Vorbislib']
+              '$(SolutionDir)=TbbLib\\include', '$(SolutionDir)=Vorbislib',
+              # EngineUILib\GUInterface\UIEditBox_Dx9.h includes "UITextControl.h", which
+              # only exists in RanClientUILib\Interface.
+              '$(SolutionDir)RanClientUILib\\Interface']
 EXTRA_LIBDIRS = ['$(SolutionDir)=Library', '$(SolutionDir)=DX_Lib\\x86',
                  '$(SolutionDir)=ZLIB', '$(SolutionDir)=TbbLib\\lib',
                  '$(SolutionDir)=boost\\lib', '$(SolutionDir)=Include',
