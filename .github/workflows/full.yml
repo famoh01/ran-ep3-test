@@ -1,0 +1,24 @@
+name: full
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: full stack
+        shell: pwsh
+        timeout-minutes: 80
+        continue-on-error: true
+        run: ./full.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full
+          path: C:\ran\out\**
