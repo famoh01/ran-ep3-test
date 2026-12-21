@@ -129,6 +129,12 @@ def main(root):
               '#endif',
               'HashCommon QWORD typedef guarded')
 
+    # DebugSet.cpp formats cCurTime.GetDay without the call parentheses (C3867).
+    dbg = os.path.join(root, 'enginelib', 'DxCommon', 'DebugSet.cpp')
+    if os.path.exists(dbg):
+        patch(dbg, 'cCurTime.GetDay,', 'cCurTime.GetDay(),',
+              'CTime::GetDay missing parentheses')
+
     dsm = os.path.join(root, 'enginelib', 'DxEffect', 'DxStaticMeshSaveLoad.cpp')
     if os.path.exists(dsm):
         dedupe_statics(dsm)

@@ -93,6 +93,42 @@ typedef D3DCAPS9                 D3DCAPS8;
 #ifndef D3DRS_SOFTWAREVERTEXPROCESSING
 #define D3DRS_SOFTWAREVERTEXPROCESSING ((D3DRENDERSTATETYPE)256)
 #endif
+// The 2007 STL still had bind2nd()/mem_fun(); VS2022 removed them outright, even in
+// /std:c++14 mode (_HAS_AUTO_PTR_ETC does not bring them back). SAnimation.cpp and
+// DebugSet.cpp use exactly the classic for_each(bind2nd(mem_fun(...), x)) idiom,
+// so supply just those two adaptors.
+#include <functional>
+#ifndef EP3_STL_ADAPTORS
+#define EP3_STL_ADAPTORS
+namespace std {
+    template<class F, class A>
+    struct _ep3_binder2nd {
+        F f; A a;
+        _ep3_binder2nd(const F& f_, const A& a_) : f(f_), a(a_) {}
+        template<class X> auto operator()(X x) const -> decltype(f(x, a)) { return f(x, a); }
+    };
+    template<class F, class A>
+    inline _ep3_binder2nd<F, A> bind2nd(const F& f, const A& a) { return _ep3_binder2nd<F, A>(f, a); }
+
+    template<class R, class T>
+    struct _ep3_mem_fun {
+        R (T::*p)();
+        explicit _ep3_mem_fun(R (T::*p_)()) : p(p_) {}
+        R operator()(T* o) const { return (o->*p)(); }
+    };
+    template<class R, class T>
+    inline _ep3_mem_fun<R, T> mem_fun(R (T::*p)()) { return _ep3_mem_fun<R, T>(p); }
+
+    template<class R, class T>
+    struct _ep3_mem_fun_c {
+        R (T::*p)() const;
+        explicit _ep3_mem_fun_c(R (T::*p_)() const) : p(p_) {}
+        R operator()(const T* o) const { return (o->*p)(); }
+    };
+    template<class R, class T>
+    inline _ep3_mem_fun_c<R, T> mem_fun(R (T::*p)() const) { return _ep3_mem_fun_c<R, T>(p); }
+}
+#endif
 '@
 Set-Content -Path (Join-Path $SrcRoot '_ep3compat.h') -Value $compat -Encoding ASCII
 
