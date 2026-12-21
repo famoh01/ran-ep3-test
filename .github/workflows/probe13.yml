@@ -1,0 +1,24 @@
+name: probe13
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cc
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: gamelogs
+        shell: pwsh
+        timeout-minutes: 20
+        continue-on-error: true
+        run: ./probe13.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe13
+          path: C:\ran\out\**
