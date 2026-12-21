@@ -66,9 +66,23 @@ $compat = @'
 #pragma once
 // DXMATERIAL member was renamed between D3DX versions (code uses the old name)
 #define d3dMaterial MatD3D
-// the engine still uses the DX8 interface typedefs (LPDIRECT3DDEVICE8 & co) even in
-// the D3D9 build; the 2007 DX SDK pulled them in implicitly, the Win10 SDK does not.
-#include <d3d8.h>
+// The engine still names its interfaces with the DX8 spellings (LPDIRECT3DDEVICE8 ...)
+// even in the D3D9 build, because the 2007 DX SDK happened to provide those typedefs.
+// Map them onto the D3D9 interfaces instead of pulling in the old d3d8types.h, which
+// redefines half of the D3D9 enums.
+#include <d3d9.h>
+#ifndef EP3_DX8_COMPAT_TYPES
+#define EP3_DX8_COMPAT_TYPES
+typedef IDirect3DDevice9*        LPDIRECT3DDEVICE8, *PDIRECT3DDEVICE8;
+typedef IDirect3DVertexBuffer9*  LPDIRECT3DVERTEXBUFFER8, *PDIRECT3DVERTEXBUFFER8;
+typedef IDirect3DIndexBuffer9*   LPDIRECT3DINDEXBUFFER8, *PDIRECT3DINDEXBUFFER8;
+typedef IDirect3DTexture9*       LPDIRECT3DTEXTURE8, *PDIRECT3DTEXTURE8;
+typedef IDirect3DBaseTexture9*   LPDIRECT3DBASETEXTURE8;
+typedef IDirect3DSurface9*       LPDIRECT3DSURFACE8, *PDIRECT3DSURFACE8;
+typedef IDirect3DVolume9*        LPDIRECT3DVOLUME8;
+typedef IDirect3DSwapChain9*     LPDIRECT3DSWAPCHAIN8;
+typedef IDirect3DCubeTexture9*   LPDIRECT3DCUBETEXTURE8;
+#endif
 '@
 Set-Content -Path (Join-Path $SrcRoot '_ep3compat.h') -Value $compat -Encoding ASCII
 
