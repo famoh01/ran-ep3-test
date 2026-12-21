@@ -42,7 +42,9 @@ EXTRA_INCS = ['$(SolutionDir)_dxsdk9', '$(SolutionDir)=Include',
               '$(SolutionDir)=TbbLib\\include', '$(SolutionDir)=Vorbislib',
               # EngineUILib\GUInterface\UIEditBox_Dx9.h includes "UITextControl.h", which
               # only exists in RanClientUILib\Interface.
-              '$(SolutionDir)RanClientUILib\\Interface']
+              '$(SolutionDir)RanClientUILib\\Interface',
+              # EngineUILib pulls "DxResponseMan.h" & friends straight out of enginelib\
+              '$(SolutionDir)enginelib']
 EXTRA_LIBDIRS = ['$(SolutionDir)=Library', '$(SolutionDir)=DX_Lib\\x86',
                  '$(SolutionDir)=ZLIB', '$(SolutionDir)=TbbLib\\lib',
                  '$(SolutionDir)=boost\\lib', '$(SolutionDir)=Include',
