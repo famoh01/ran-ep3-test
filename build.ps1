@@ -44,6 +44,22 @@ New-Item -ItemType Directory -Force -Path $dxsdk | Out-Null
 Copy-Item (Join-Path $SrcRoot '=DX_Include\d3dx9*.h') $dxsdk -Force
 Copy-Item (Join-Path $SrcRoot '=DX_Include\d3dx9*.inl') $dxsdk -Force -ErrorAction SilentlyContinue
 "d3dx9 headers = " + (Get-ChildItem $dxsdk -File).Count
+# the 2008-era copies of the D3D/DXGI headers clash with the Windows 10 SDK
+# (DXGI_FORMAT redefinition, wincodec.h syntax errors) -> let the SDK win
+$clash = @('DXGI.h','DXGIType.h','dxgiformat.h','dxgitype.h','D3D10.h','D3D10effect.h','D3D10shader.h',
+           'D3DX10.h','D3DX10core.h','D3DX10math.h','D3DX10math.inl','D3DX10mesh.h','D3DX10tex.h',
+           'd3d10.h','d3d10misc.h','d3d10sdklayers.h','d3dx10async.h','d3d9.h','d3d9caps.h','d3d9types.h',
+           'd3d8.h','d3d8caps.h','d3d8types.h','d3dcaps.h')
+$removed = 0
+foreach ($d in @('enginelib\DxCommon9','enginelib\DxCommon','enginelib\dxframe','=DX_Include')) {
+  $full = Join-Path $SrcRoot $d
+  if (-not (Test-Path $full)) { continue }
+  foreach ($c in $clash) {
+    $f = Join-Path $full $c
+    if (Test-Path $f) { Remove-Item $f -Force; $removed++ }
+  }
+}
+"clashing DX headers removed = $removed"
 
 "=== 3) install the VS2022 projects into the source tree"
 $map = Get-Content build\copymap.json -Raw | ConvertFrom-Json
@@ -64,6 +80,7 @@ if ($Target -and $Target -ne 'all') {
 
 "=== 4) build"
 $margs = @($buildTarget, '/m', '/nologo', '/p:Configuration=Release', '/p:Platform=Win32',
+           '/p:SolutionDir=' + $SrcRoot + '\',
            "/flp:logfile=$log;verbosity=normal", '/clp:ErrorsOnly;Summary')
 if ($Prop) { $margs += $Prop }
 & $msb @margs
