@@ -220,7 +220,8 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
     w('      <Optimization>%s</Optimization>' % OPT.get(a(cc, 'Optimization', '2'), 'MaxSpeed'))
     w('      <IntrinsicFunctions>true</IntrinsicFunctions>')
     w('      <LanguageStandard>stdcpp14</LanguageStandard>')
-    w('      <MultiProcessorCompilation>true</MultiProcessorCompilation>')
+    # /MP is incompatible with #import (DaumGameCrypt.h) -> single-processor compiles
+    w('      <MultiProcessorCompilation>false</MultiProcessorCompilation>')
     w('      <MinimalRebuild>false</MinimalRebuild>')
     w('      <ExceptionHandling>Sync</ExceptionHandling>')
     w('      <RuntimeTypeInfo>true</RuntimeTypeInfo>')

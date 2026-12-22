@@ -129,6 +129,14 @@ def main(root):
               '#endif',
               'HashCommon QWORD typedef guarded')
 
+    # the club alliance set only hands out const references
+    cu = os.path.join(root, 'RanClientUILib', 'Interface', 'ClubUnion.cpp')
+    if os.path.exists(cu):
+        patch(cu,
+              'GLCLUBALLIANCE& sClubAlliance = *iter;',
+              'const GLCLUBALLIANCE& sClubAlliance = *iter; // [ep3build] set holds const refs',
+              'ClubUnion const alliance ref')
+
     # DxResponseMan keeps the back-buffer description private and the UI edit boxes ask for
     # it through a getter that the 2007 sources never declared.
     drm = os.path.join(root, 'enginelib', 'DxResponseMan.h')
