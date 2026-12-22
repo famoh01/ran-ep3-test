@@ -34,6 +34,20 @@ if (-not (Test-Path (Join-Path $SrcRoot 'ep7.sln'))) {
 "ep7.sln    = " + (Test-Path (Join-Path $SrcRoot 'ep7.sln'))
 "cpp files  = " + (Get-ChildItem $SrcRoot -Include *.cpp,*.c -Recurse -File -ErrorAction SilentlyContinue).Count
 
+# --- DirectX link libraries: the 2007 tree expects them in =DX_Lib\x86
+$dxlib = Join-Path $SrcRoot '=DX_Lib\x86'
+"=DX_Lib\x86 exists = " + (Test-Path $dxlib)
+if (Test-Path $dxlib) { "  libs: " + ((Get-ChildItem $dxlib -Filter *.lib | Select-Object -Expand Name) -join ', ') }
+foreach ($need in @('d3dx9.lib','d3d9.lib','d3dxof.lib','dxguid.lib')) {
+  $hit = Get-ChildItem $SrcRoot -Recurse -File -Filter $need -ErrorAction SilentlyContinue | Select-Object -First 1
+  "  $need -> " + $(if ($hit) { $hit.FullName } else { 'MISSING' })
+  if ($hit -and -not (Test-Path (Join-Path $dxlib $need))) {
+    New-Item -ItemType Directory -Force -Path $dxlib | Out-Null
+    Copy-Item $hit.FullName (Join-Path $dxlib $need) -Force
+    "   -> copied into =DX_Lib\x86"
+  }
+}
+
 "=== 2) source patches (HackShield off)"
 python patches\fix_sources.py $SrcRoot
 if ($LASTEXITCODE -ne 0) { "PATCH FAILED"; exit 1 }
