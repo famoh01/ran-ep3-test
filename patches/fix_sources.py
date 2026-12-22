@@ -135,7 +135,7 @@ def main(root):
         patch(cu,
               'GLCLUBALLIANCE& sClubAlliance = *iter;',
               'const GLCLUBALLIANCE& sClubAlliance = *iter; // [ep3build] set holds const refs',
-              'ClubUnion const alliance ref')
+              'ClubUnion const alliance ref', count=2)
 
     # DxResponseMan keeps the back-buffer description private and the UI edit boxes ask for
     # it through a getter that the 2007 sources never declared.
