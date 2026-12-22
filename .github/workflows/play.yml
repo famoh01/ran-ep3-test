@@ -1,0 +1,25 @@
+name: play
+on: workflow_dispatch
+
+jobs:
+  p:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: C:\ran\client
+          key: ran-client-ep3-v2
+      - name: run our own build inside the client folder
+        shell: pwsh
+        timeout-minutes: 50
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./play.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: play
+          path: C:\ran\out\**
