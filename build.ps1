@@ -102,18 +102,18 @@ $stubs = @'
 // Only used for log text, never for control flow.
 #include <windows.h>
 extern "C" {
-    const char* WINAPI DXGetErrorStringA(HRESULT hr)          { return "D3D error"; }
-    const char* WINAPI DXGetErrorStringW(HRESULT hr)          { return L"D3D error"; }
-    const char* WINAPI DXGetErrorString9A(HRESULT hr)         { return "D3D9 error"; }
-    const char* WINAPI DXGetErrorString9W(HRESULT hr)         { return L"D3D9 error"; }
-    const char* WINAPI DXGetErrorString8A(HRESULT hr)         { return "D3D8 error"; }
-    const char* WINAPI DXGetErrorString8W(HRESULT hr)         { return L"D3D8 error"; }
-    const char* WINAPI DXGetErrorDescriptionA(HRESULT hr)     { return ""; }
-    const char* WINAPI DXGetErrorDescriptionW(HRESULT hr)     { return L""; }
-    const char* WINAPI DXGetErrorDescription9A(HRESULT hr)    { return ""; }
-    const char* WINAPI DXGetErrorDescription9W(HRESULT hr)    { return L""; }
-    const char* WINAPI DXGetErrorDescription8A(HRESULT hr)    { return ""; }
-    const char* WINAPI DXGetErrorDescription8W(HRESULT hr)    { return L""; }
+    const char*  WINAPI DXGetErrorStringA(HRESULT hr)       { return "D3D error"; }
+    const WCHAR* WINAPI DXGetErrorStringW(HRESULT hr)       { return L"D3D error"; }
+    const char*  WINAPI DXGetErrorString9A(HRESULT hr)      { return "D3D9 error"; }
+    const WCHAR* WINAPI DXGetErrorString9W(HRESULT hr)      { return L"D3D9 error"; }
+    const char*  WINAPI DXGetErrorString8A(HRESULT hr)      { return "D3D8 error"; }
+    const WCHAR* WINAPI DXGetErrorString8W(HRESULT hr)      { return L"D3D8 error"; }
+    const char*  WINAPI DXGetErrorDescriptionA(HRESULT hr)  { return ""; }
+    const WCHAR* WINAPI DXGetErrorDescriptionW(HRESULT hr)  { return L""; }
+    const char*  WINAPI DXGetErrorDescription9A(HRESULT hr) { return ""; }
+    const WCHAR* WINAPI DXGetErrorDescription9W(HRESULT hr) { return L""; }
+    const char*  WINAPI DXGetErrorDescription8A(HRESULT hr) { return ""; }
+    const WCHAR* WINAPI DXGetErrorDescription8W(HRESULT hr) { return L""; }
 }
 '@
 Set-Content -Path (Join-Path $SrcRoot '_ep3stubs.cpp') -Value $stubs -Encoding ASCII
