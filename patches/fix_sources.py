@@ -140,7 +140,8 @@ def main(root):
               'int CSetPetDualSkill::Execute(CServer* pServer)', 'CSetPetDualSkill::Execute return type')
     expc = os.path.join(root, 'RanClientLib', 'G-Logic', 'GLogixExPC.cpp')
     if os.path.exists(expc):
-        patch(expc, '\tconst dwDivCount)\r\n', '\tconst DWORD dwDivCount)\r\n',
+        # header declares the last parameter as `const int dwDivCount`
+        patch(expc, '\tconst dwDivCount)\r\n', '\tconst int dwDivCount)\r\n',
               'dwDivCount missing type', count=3)
 
     # editor-only helpers in the client library still open a CFileDialog
