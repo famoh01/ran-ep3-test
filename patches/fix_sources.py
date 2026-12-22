@@ -129,6 +129,27 @@ def main(root):
               '#endif',
               'HashCommon QWORD typedef guarded')
 
+    # implicit-int / missing-type leftovers that the 2007 compiler tolerated
+    club = os.path.join(root, 'RanClientLib', 'DbActionLogicClub.cpp')
+    if os.path.exists(club):
+        patch(club, 'CAddClubMember::Execute(CServer* pServer)',
+              'int CAddClubMember::Execute(CServer* pServer)', 'CAddClubMember::Execute return type')
+    pet = os.path.join(root, 'RanClientLib', 'DbActionLogicPet.cpp')
+    if os.path.exists(pet):
+        patch(pet, 'CSetPetDualSkill::Execute(CServer* pServer)',
+              'int CSetPetDualSkill::Execute(CServer* pServer)', 'CSetPetDualSkill::Execute return type')
+    expc = os.path.join(root, 'RanClientLib', 'G-Logic', 'GLogixExPC.cpp')
+    if os.path.exists(expc):
+        patch(expc, '\tconst dwDivCount)\r\n', '\tconst DWORD dwDivCount)\r\n',
+              'dwDivCount missing type', count=3)
+
+    # editor-only helpers in the client library still open a CFileDialog
+    for name, sub in (('GLCrowData.cpp', 'G-Logic'), ('GLItemMan.cpp', 'G-Logic'), ('GLSkill.cpp', 'G-Logic')):
+        f = os.path.join(root, 'RanClientLib', sub, name)
+        if os.path.exists(f):
+            patch(f, '#include "stdafx.h"', '#include "stdafx.h"\r\n#include <afxdlgs.h> // [ep3build] CFileDialog',
+                  'afxdlgs.h for CFileDialog (%s)' % name)
+
     # the club alliance set only hands out const references
     cu = os.path.join(root, 'RanClientUILib', 'Interface', 'ClubUnion.cpp')
     if os.path.exists(cu):
