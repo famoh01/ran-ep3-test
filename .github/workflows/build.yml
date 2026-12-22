@@ -24,7 +24,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: C:\src\ep7
-          key: ep7src-v3
+          key: ep7src-v4
 
       - name: build
         shell: pwsh
