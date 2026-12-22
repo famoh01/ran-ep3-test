@@ -138,7 +138,9 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
         raise SystemExit('no %s config in %s' % (CFG_SRC, vcproj))
     ptype = c.get('ConfigurationType')
     mfc = MFC.get(c.get('UseOfMFC') or '0', 'false')
-    charset = CHARSET.get(c.get('CharacterSet') or '1', 'MultiByte')
+    # a missing CharacterSet attribute means ANSI (the whole 2007 tree is MultiByte);
+    # defaulting to '1' (Unicode) here broke Basic.cpp on every LoadLibrary/MessageBox call
+    charset = CHARSET.get(c.get('CharacterSet') or '2', 'MultiByte')
     t = tools_of(c)
     cc, lk, lx = t.get('VCCLCompilerTool'), t.get('VCLinkerTool'), t.get('VCLibrarianTool')
 
