@@ -148,4 +148,12 @@ Get-ChildItem (Join-Path $SrcRoot '_bin') -Recurse -File -ErrorAction SilentlyCo
   Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize | Out-String
 Copy-Item (Join-Path $SrcRoot '_bin\Release\*.exe') $out -ErrorAction SilentlyContinue
 Copy-Item (Join-Path $SrcRoot '_bin\Release\*.dll') $out -ErrorAction SilentlyContinue
+# bundle whatever we managed to build so a separate job can drop it into a client folder
+$binDir = Join-Path $SrcRoot '_bin\Release'
+if (Test-Path $binDir) {
+  $zip = Join-Path $out 'clientbin.zip'
+  if (Test-Path $zip) { Remove-Item $zip -Force }
+  Compress-Archive -Path (Join-Path $binDir '*') -DestinationPath $zip -CompressionLevel Optimal -ErrorAction SilentlyContinue
+  "clientbin.zip = " + ((Get-Item $zip -ErrorAction SilentlyContinue).Length)
+}
 "done"
