@@ -92,8 +92,6 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include=".\Basic.rc" />
-    <ResourceCompile Include=".\Basic_CH.rc" />
-    <ResourceCompile Include=".\Basic_TW.rc" />
   </ItemGroup>
   <ItemGroup>
     <Image Include=".\res\Basic.ico" />

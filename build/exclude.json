@@ -16,5 +16,9 @@
  ],
  "NetClientLib": [
   "s_CHttpPatch.cpp"
+ ],
+ "Basic": [
+  "Basic_CH.rc",
+  "Basic_TW.rc"
  ]
 }
