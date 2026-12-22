@@ -155,10 +155,14 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
 
     libdirs = [x for x in [norm(a(lk, 'AdditionalLibraryDirectories'))] if x] + EXTRA_LIBDIRS
 
+    # the 2007 SDK shipped dxerr9.lib; the SDK we have name it DxErr9.lib (same exports)
+    LIB_RENAMES = {'dxerr9.lib': 'DxErr9.lib', 'dxerr8.lib': 'DxErr8.lib'}
+
     deps = []
     for d in a(lk, 'AdditionalDependencies').split():
         d = d.strip().strip('"')
         if d:
+            d = LIB_RENAMES.get(d.lower(), d)
             deps.append(norm(d))
 
     stdafx = None
