@@ -11,12 +11,15 @@ OK = 0
 FAILED = []
 
 
-def patch(path, old, new, note, count=1):
+def patch(path, old, new, note, count=1, marker=None):
     global OK
     with open(path, 'rb') as f:
         raw = f.read()
     txt = raw.decode('cp949', 'replace') if any(b > 0x7f for b in raw[:4096]) else raw.decode('utf-8', 'replace')
     encoding = 'cp949' if any(b > 0x7f for b in raw[:4096]) else 'utf-8'
+    if marker and marker in txt:
+        print('  [skip] already patched: %s (%s)' % (note, os.path.basename(path)))
+        return
     n = txt.count(old)
     if n == 0:
         if new in txt:
@@ -168,7 +171,7 @@ def main(root):
               'public:\r\n'
               '\tconst D3DSURFACE_DESC* GetD3DSurfaceDesc() { return &m_d3dsdBackBuffer; } // [ep3build]\r\n'
               'protected:\r\n\tDxResponseMan(void);',
-              'DxResponseMan::GetD3DSurfaceDesc getter')
+              'DxResponseMan::GetD3DSurfaceDesc getter', marker='GetD3DSurfaceDesc')
 
     # this DXUT revision renders a dialog from the elapsed time alone
     for name in ('UIEditBox_Dx9.cpp', 'UIEditBoxIME_Dx9.cpp'):
