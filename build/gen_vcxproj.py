@@ -156,14 +156,17 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
     libdirs = [x for x in [norm(a(lk, 'AdditionalLibraryDirectories'))] if x] + EXTRA_LIBDIRS
 
     # the 2007 SDK shipped dxerr9.lib; the SDK we have name it DxErr9.lib (same exports)
-    LIB_RENAMES = {'dxerr9.lib': 'DxErr9.lib', 'dxerr8.lib': 'DxErr8.lib'}
+    # the 2007 SDK shipped dxerr9.lib; the SDK copy in this tree calls it DxErr9.lib and it
+    # is not always present -> the DxErr* entry points are supplied by _ep3stubs.cpp instead
+    LIB_RENAMES = {'dxerr9.lib': '', 'dxerr8.lib': ''}
 
     deps = []
     for d in a(lk, 'AdditionalDependencies').split():
         d = d.strip().strip('"')
         if d:
             d = LIB_RENAMES.get(d.lower(), d)
-            deps.append(norm(d))
+            if d:
+                deps.append(norm(d))
 
     stdafx = None
     for f in sorted(os.listdir(projdir)):
@@ -310,6 +313,10 @@ def convert(vcproj, out_path, guid, name_override=None, excludes=()):
         elif ext in ('.txt', '.ini', '.xml', '.cfg'):
             tag = 'Text'
         groups[tag].append((rel.replace('/', '\\'), per, ext))
+
+    if ptype == '1':
+        # DxErr9.lib is missing from the SDK copy in this tree; provide the entry points here
+        groups['ClCompile'].append(('$(SolutionDir)_ep3stubs.cpp', None, '.cpp'))
 
     for tag in ('ClCompile', 'ClInclude', 'ResourceCompile', 'Image', 'Text', 'None'):
         items = groups[tag]

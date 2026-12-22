@@ -55,7 +55,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>dsound.lib;dinput8.lib;DxErr9.lib;d3dx9.lib;d3d9.lib;d3dxof.lib;dxguid.lib;winmm.lib;imm32.lib;ws2_32.lib;..\=Library\strsafe.lib;..\=Library\vorbisfile_static.lib;..\=Library\ogg_static.lib;..\=Library\dbghelp.lib;..\=Library\NPGameLib_MTDLL.lib;$(SolutionDir)\=Library\ggsrvlib.lib;$(SolutionDir)\=Library\lzo2.lib;$(SolutionDir)\=TbbLib\lib\tbb.lib;Version.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>dsound.lib;dinput8.lib;d3dx9.lib;d3d9.lib;d3dxof.lib;dxguid.lib;winmm.lib;imm32.lib;ws2_32.lib;..\=Library\strsafe.lib;..\=Library\vorbisfile_static.lib;..\=Library\ogg_static.lib;..\=Library\dbghelp.lib;..\=Library\NPGameLib_MTDLL.lib;$(SolutionDir)\=Library\ggsrvlib.lib;$(SolutionDir)\=Library\lzo2.lib;$(SolutionDir)\=TbbLib\lib\tbb.lib;Version.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(SolutionDir)\=TbbLib\lib;$(SolutionDir)=Library;$(SolutionDir)=DX_Lib\x86;$(SolutionDir)=ZLIB;$(SolutionDir)=TbbLib\lib;$(SolutionDir)=boost\lib;$(SolutionDir)=Include;$(SolutionDir)_bin\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LargeAddressAware>true</LargeAddressAware>
       <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
@@ -64,7 +64,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
     </Link>
     <Lib>
-      <AdditionalDependencies>dsound.lib;dinput8.lib;DxErr9.lib;d3dx9.lib;d3d9.lib;d3dxof.lib;dxguid.lib;winmm.lib;imm32.lib;ws2_32.lib;..\=Library\strsafe.lib;..\=Library\vorbisfile_static.lib;..\=Library\ogg_static.lib;..\=Library\dbghelp.lib;..\=Library\NPGameLib_MTDLL.lib;$(SolutionDir)\=Library\ggsrvlib.lib;$(SolutionDir)\=Library\lzo2.lib;$(SolutionDir)\=TbbLib\lib\tbb.lib;Version.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>dsound.lib;dinput8.lib;d3dx9.lib;d3d9.lib;d3dxof.lib;dxguid.lib;winmm.lib;imm32.lib;ws2_32.lib;..\=Library\strsafe.lib;..\=Library\vorbisfile_static.lib;..\=Library\ogg_static.lib;..\=Library\dbghelp.lib;..\=Library\NPGameLib_MTDLL.lib;$(SolutionDir)\=Library\ggsrvlib.lib;$(SolutionDir)\=Library\lzo2.lib;$(SolutionDir)\=TbbLib\lib\tbb.lib;Version.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Lib>
     <ResourceCompile>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_AFXDLL;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_HAS_ITERATOR_DEBUGGING=0;BOOST_ALL_NO_LIB;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;BOOST_ALLOW_DEPRECATED_HEADERS;BOOST_BIND_GLOBAL_PLACEHOLDERS;WIN32_LEAN_AND_MEAN;_SCL_SECURE_NO_WARNINGS;TBB_USE_EXCEPTIONS=0;_HAS_AUTO_PTR_ETC=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -79,6 +79,7 @@
     <ClCompile Include=".\ExceptionAttacher.cpp" />
     <ClCompile Include=".\Protection.cpp" />
     <ClCompile Include=".\StdAfx.cpp" />
+    <ClCompile Include="$(SolutionDir)_ep3stubs.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include=".\Basic.h" />
